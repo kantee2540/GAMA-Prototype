@@ -172,6 +172,28 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 .ev{display:grid;gap:14px}
 .ev a{display:flex;justify-content:space-between;align-items:center}
 .ev small{display:block;color:var(--muted);font-size:12px}
+.circ.nv{background:var(--brand)}.circ.nv img{filter:brightness(0) invert(1)}
+.dtot .big small{display:block;color:var(--muted);font-size:13px}
+.dtot .big b{font-size:40px}
+.dchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.dpill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.dpill.y{background:#fdf3d0;color:#8a6100}.dpill.g{background:#dcf3ec;color:#0f6b55}
+.dg.eq{grid-template-columns:1fr 1fr}
+.dh{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #e9dec6}
+.dh h3{margin:0}.dh .btn{margin-left:auto}
+.tasks a{color:var(--ink2)}
+.tasks a:hover{color:var(--blue)}
+.dsec{margin-bottom:16px}
+.dsub{margin:18px 0 10px;font-size:13px;font-weight:600;color:var(--ink2)}
+.pbars{display:grid;gap:12px}
+.pbars>div{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;align-items:center;gap:16px;font-size:13px;color:var(--ink2)}
+.pbars i{height:6px;border-radius:3px;background:#f1f4f8;overflow:hidden}
+.pbars em{display:block;height:100%;background:var(--brand);border-radius:3px}
+.pbars b{text-align:right;font-weight:600;color:var(--ink)}
+.dexp td:last-child,.dexp th:last-child{text-align:right}
+.dexp td{border-bottom-color:#efe7d3}
+.dfoot{margin:12px 0 0;color:var(--ink2);font-size:13px}
+@media(max-width:1100px){.dg,.dg.eq{grid-template-columns:1fr}.pbars>div{grid-template-columns:120px minmax(0,1fr) 96px}}
 /* misc */
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
@@ -302,16 +324,21 @@ const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.
 const CH={members:[95,112,128,104,140,152,137,160,148,170,155,120],apps:[[98,4],[112,6],[140,5],[150,3],[160,4],[150,6],[146,5],[155,3],[160,4],[170,12],[155,6],[120,5]],pays:[0.38,0.40,0.45,0.42,0.47,0.52,0.48,0.5,0.55,0.69,0.6,0.42],visit:[14,15.5,18,17,20.5,22,19.5,24.5,23,29,30.5,29.7]};
 P.dashboard=()=>{
   const ov=[['i-news','ใบสมัครรออนุมัติ',12,'members'],['i-card','หลักฐานชำระเงินรอตรวจ',8,'payments'],['i-award','รูปรางวัลรอตรวจ',5,'awards'],['i-mail','ข้อความติดต่อรอตอบ',4,'contact'],['i-calendar','กิจกรรมที่เปิดรับ',3,'events'],['i-bell','สมาชิกใกล้หมดอายุ',320,'members']];
+  const pk=[['สมาชิกรายปี',1020,57],['สมาชิกรายปี Premium',540,30],['สมาชิกองค์กร',240,13]];
+  const exp=[['สมชาย ใจดี','GM-00000','บริษัทประกันตัวอย่าง 2'],['สมาชิกตัวอย่าง B','GM-00001','บริษัทประกันตัวอย่าง 1'],['สมาชิกตัวอย่าง C','GM-00002','บริษัทประกันตัวอย่าง 3'],['สมาชิกตัวอย่าง E','GM-00005','บริษัทประกันตัวอย่าง 2'],['สมาชิกตัวอย่าง F','GM-00006','บริษัทประกันตัวอย่าง 1']];
   return head('แดชบอร์ด',{crumb:'หน้าหลัก',act:`${sel('ช่วงข้อมูล',['ข้อมูลปี','รายไตรมาส'])}${sel('ปี พ.ศ.',['2569','2568'])}<button class="btn" data-toast="รีเฟรชข้อมูลแล้ว" style="align-self:end"><img src="${A}btn-refresh.svg" alt="">รีเฟรช</button><button class="btn o" data-toast="ส่งออกข้อมูลแดชบอร์ดแล้ว (ตัวอย่าง)" style="align-self:end"><img src="${A}btn-export.svg" alt="">ส่งออกข้อมูล</button>`})+
-  `<div class="dg"><div class="card"><div class="big"><div class="circ"><img src="${A}i-users.svg" alt=""></div><div><small style="color:var(--muted)">สมาชิกใหม่ทั้งหมด (ปี 2569)</small><br><b>1,800</b></div></div><a href="#members" class="chip c-y" style="margin-top:16px">ใกล้หมดอายุ 320 ราย</a></div>
-  <div class="card"><h3>สถิติภาพรวม</h3><div class="ov6">${ov.map(([i,l,n,r])=>`<a href="#${r}"><div class="circ" style="width:40px;height:40px"><img src="${A}${i}.svg" alt=""></div><div><small>${l}</small><b>${n}</b></div></a>`).join('')}</div></div></div>
-  <div class="card" style="margin-bottom:16px"><div class="ch-h"><h3>สมาชิกใหม่รายเดือน (ปี 2569)</h3><div class="seg">${segBtns('dash.m')}</div></div><div class="lg"><span><i style="background:#0b2545"></i>สมาชิกใหม่</span></div><div class="fig" data-chart="line"></div></div>
-  <div class="dg" style="grid-template-columns:1fr 1fr"><div class="card"><h3>สถิติการสมัครสมาชิก (ปี 2569)</h3><div class="kpis"><div><small>ใบสมัครทั้งหมด</small><b>1,923</b></div><div><small>อนุมัติแล้ว</small><b style="color:#0f6b55">1,800</b></div><div><small>รออนุมัติ</small><b style="color:#a17a10">12</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>อนุมัติแล้ว</span><span><i style="background:#d6b36a"></i>ไม่ผ่าน / ส่งกลับแก้ไข</span></div><div class="fig" data-chart="stack"></div></div>
-  <div class="card"><h3>สถิติการชำระเงิน (ปี 2569)</h3><div class="kpis"><div><small>ยอดชำระรวม</small><b>฿6.22 ล้าน</b></div><div><small>ชำระแล้ว</small><b style="color:#0f6b55">1,742 รายการ</b></div><div><small>รอตรวจหลักฐาน</small><b style="color:#a17a10">8 รายการ</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>ยอดชำระ (ล้านบาท)</span></div><div class="fig" data-chart="bar"></div></div></div>
-  <div class="card" style="margin-bottom:16px"><div class="ch-h"><h3>จำนวนผู้เข้าชมเว็บไซต์ (ปี 2569)</h3><div class="seg">${segBtns('dash.v')}</div></div><div class="kpis"><div><small>ผู้เข้าชมทั้งหมด</small><b>263,400 ครั้ง</b></div><div><small>ผู้เข้าชมไม่ซ้ำ</small><b>98,700 คน</b></div><div><small>เฉลี่ยต่อวัน</small><b>722 ครั้ง</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>จำนวนผู้เข้าชม (พันครั้ง)</span></div><div class="fig" data-chart="area"></div></div>
-  <div class="dg" style="grid-template-columns:1fr 1fr"><div class="card"><h3>งานที่ต้องดำเนินการ</h3><div class="tasks"><a href="#members"><span>ตรวจใบสมัครสมาชิกใหม่ 12 รายการ</span><span>เปิด →</span></a><a href="#payments"><span>ตรวจหลักฐานการชำระเงิน 8 รายการ</span><span>เปิด →</span></a><a href="#awards"><span>ตรวจรูปผู้ได้รับรางวัล 5 รายการ</span><span>เปิด →</span></a><a href="#contact"><span>ตอบข้อความติดต่อ 4 รายการ</span><span>เปิด →</span></a></div></div>
-  <div class="card"><div class="ch-h"><h3>กิจกรรมใกล้ถึง</h3><a class="lnk" href="#events" style="margin-left:auto">ดูทั้งหมด</a></div><div class="ev">${D.events.slice(0,3).map((e,i)=>`<a href="#event-reg"><div><b>${e.n}</b><small>${e.d} · ${e.r??0}/${e.c??'-'} ที่นั่ง</small></div><span class="lnk">รายชื่อ</span></a>`).join('')}</div></div></div>
-  <div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div><h3 style="margin-bottom:4px">สมาชิกใกล้หมดอายุ (31 ธ.ค. 2569)</h3><span style="color:var(--ink2)">320 รายยังไม่ต่ออายุสำหรับปีถัดไป</span></div><a class="btn o" href="#notify-new" style="margin-left:auto">ส่งแจ้งเตือนต่ออายุ</a><a class="btn o" href="#members">ดูรายชื่อ</a></div>`;
+  `<div class="dg"><div class="card dtot"><div class="big"><div class="circ nv"><img src="${A}i-users.svg" alt=""></div><div><small>สมาชิกทั้งหมด (ปี 2569)</small><b>1,800</b></div></div><div class="dchips"><a href="#members" class="dpill y">ใกล้หมดอายุ 320 ราย</a><span class="dpill g">▲ 8.4% จากปี 2568</span></div></div>
+  <div class="card"><h3>สถิติภาพรวม</h3><div class="ov6">${ov.map(([i,l,n,r])=>`<a href="#${r}"><div class="circ nv" style="width:40px;height:40px"><img src="${A}${i}.svg" alt=""></div><div><small>${l}</small><b>${n}</b></div></a>`).join('')}</div></div></div>
+  <div class="dg eq"><div class="card"><div class="dh"><h3>งานที่ต้องดำเนินการ</h3><a class="btn o sm" href="#members">ดูทั้งหมด</a></div><div class="tasks"><a href="#members">ตรวจใบสมัครสมาชิกใหม่ 12 รายการ</a><a href="#payments">ตรวจหลักฐานการชำระเงิน 8 รายการ</a><a href="#awards">ตรวจรูปผู้ได้รับรางวัล 5 รายการ</a><a href="#contact">ตอบข้อความติดต่อ 4 รายการ</a></div></div>
+  <div class="card"><div class="dh"><h3>กิจกรรมใกล้ถึง</h3><a class="btn o sm" href="#events">ดูทั้งหมด</a></div><div class="ev">${D.events.slice(0,3).map(e=>`<a href="#event-reg"><div><b>${e.n}</b><small>${e.d} · ${e.r??0}/${e.c??'-'} ที่นั่ง</small></div></a>`).join('')}</div></div></div>
+  <div class="card dsec"><div class="ch-h"><h3>การต่ออายุสมาชิก (ปี 2569)</h3><span class="dpill g" style="margin-left:auto">▲ 3.2% จากปี 2568</span></div><div class="kpis"><div><small>อัตราการต่ออายุ</small><b>78.5%</b></div><div><small>ต่ออายุแล้ว</small><b style="color:#0f6b55">1,412 ราย</b></div><div><small>หมดอายุแล้ว · ยังไม่ต่อ</small><b style="color:#8a6100">186 ราย</b></div></div>
+  <p class="dsub">สมาชิกแยกตามแพ็กเกจ (1,800 ราย)</p><div class="pbars">${pk.map(([l,n,p])=>`<div><span>${l}</span><i><em style="width:${p}%"></em></i><b>${n.toLocaleString('en-US')} (${p}%)</b></div>`).join('')}</div></div>
+  <div class="card dsec"><div class="dh"><h3>รายชื่อสมาชิกใกล้หมดอายุ (31 ธ.ค. 2569)</h3></div><div class="ch-h" style="margin-bottom:12px"><span style="color:var(--ink2)">320 รายยังไม่ต่ออายุสำหรับปีถัดไป</span><a class="btn o sm" href="#members" style="margin-left:auto">ดูรายชื่อทั้งหมด</a></div>
+  <div class="tw"><table class="t dexp"><thead><tr><th>ชื่อ - นามสกุล</th><th>รหัสสมาชิก</th><th>สังกัดบริษัท</th><th>ปีที่เป็นสมาชิก</th></tr></thead><tbody>${exp.map(([n,c,co])=>`<tr><td class="b">${n}</td><td>${c}</td><td>${co}</td><td>2569</td></tr>`).join('')}</tbody></table></div><p class="dfoot">แสดง 5 จาก 320 รายการ</p></div>
+  <div class="card dsec"><div class="ch-h"><h3>สมาชิกใหม่รายเดือน (ปี 2569)</h3><div class="seg">${segBtns('dash.m')}</div></div><div class="lg"><span><i style="background:#0b2545"></i>สมาชิกใหม่</span></div><div class="fig" data-chart="line"></div></div>
+  <div class="card dsec"><h3>สถิติการสมัครสมาชิก (ปี 2569)</h3><div class="kpis"><div><small>ใบสมัครทั้งหมด</small><b>1,923</b></div><div><small>อนุมัติแล้ว</small><b style="color:#0f6b55">1,800</b></div><div><small>รออนุมัติ</small><b style="color:#8a6100">12</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>อนุมัติแล้ว</span><span><i style="background:#d6b36a"></i>ไม่ผ่าน / ส่งกลับแก้ไข</span></div><div class="fig" data-chart="stack"></div></div>
+  <div class="card dsec"><h3>สถิติการชำระเงิน (ปี 2569)</h3><div class="kpis"><div><small>ยอดชำระรวม</small><b>฿6.22 ล้าน</b></div><div><small>ชำระแล้ว</small><b style="color:#0f6b55">1,742 รายการ</b></div><div><small>รอตรวจหลักฐาน</small><b style="color:#8a6100">8 รายการ</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>ยอดชำระ (ล้านบาท)</span></div><div class="fig" data-chart="bar"></div></div>
+  <div class="card dsec"><div class="ch-h"><h3>จำนวนผู้เข้าชมเว็บไซต์ (ปี 2569)</h3><div class="seg">${segBtns('dash.v')}</div></div><div class="kpis"><div><small>ผู้เข้าชมทั้งหมด</small><b>263,400 ครั้ง</b></div><div><small>ผู้เข้าชมไม่ซ้ำ</small><b>98,700 คน</b></div><div><small>เฉลี่ยต่อวัน</small><b>722 ครั้ง</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>จำนวนผู้เข้าชม (ครั้ง)</span></div><div class="fig" data-chart="area"></div></div>`;
 };
 const segBtns=(k)=>[['day','รายวัน'],['week','รายสัปดาห์'],['month','รายเดือน']].reverse().map(([v,t])=>`<button data-seg="${k}" data-v="${v}" aria-pressed="${S.dash[k.split('.')[1]]===v}">${t}</button>`).join('');
 
@@ -513,10 +540,10 @@ function okDlg(){
 function drawCharts(){
   document.querySelectorAll('[data-chart]').forEach(fig=>{
     const W=fig.clientWidth,H=fig.clientHeight,L=34,R=8,T=10,B=24,iw=W-L-R,ih=H-T-B,k=fig.dataset.chart;
-    const cfg={line:[CH.members,250,50],area:[CH.visit,40,10],bar:[CH.pays,0.8,0.2],stack:[CH.apps.map(a=>a[0]+a[1]),200,50]}[k];
+    const cfg={line:[CH.members,200,50],area:[CH.visit,40,10],bar:[CH.pays,0.8,0.2],stack:[CH.apps.map(a=>a[0]+a[1]),200,50]}[k];
     const [vals,max,step]=cfg,x=i=>L+iw*(i+.5)/12,y=val=>T+ih*(1-val/max);
     let g='';
-    for(let t=0;t<=max+1e-9;t+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#e6ebf2"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${+t.toFixed(1)}</text>`}
+    for(let t=0;t<=max+1e-9;t+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#e6ebf2"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${k==='area'&&t?t+'K':k==='bar'?t.toFixed(1):+t.toFixed(1)}</text>`}
     MON.forEach((m,i)=>{g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`});
     const bw=Math.min(22,iw/12*.5);
     if(k==='line'||k==='area'){const pts=vals.map((v2,i)=>`${x(i)},${y(v2)}`).join(' ');if(k==='area')g+=`<polygon points="${x(0)},${y(0)} ${pts} ${x(11)},${y(0)}" fill="#e2e7ee"/>`;g+=`<polyline points="${pts}" fill="none" stroke="#0b2545" stroke-width="2"/>`+vals.map((v2,i)=>`<circle cx="${x(i)}" cy="${y(v2)}" r="4" fill="#fff" stroke="#0b2545" stroke-width="2"/>`).join('')}
