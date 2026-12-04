@@ -164,10 +164,20 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 .kpis b{font-size:24px}
 .lg{display:flex;gap:16px;font-size:12px;color:var(--ink2);margin:8px 0}
 .lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.fig{position:relative;height:220px}
+.fig{position:relative;height:240px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig svg text{font-size:11px;fill:#64748b}
-.tip{position:absolute;pointer-events:none;background:var(--head);color:#fff;font-size:12px;border-radius:8px;padding:6px 10px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--head);color:#fff;font-size:12px;line-height:1.5;border-radius:8px;padding:8px 12px;white-space:nowrap;opacity:0;transition:opacity .12s}
+.tip b{display:block;font-weight:600}
+.tip span{color:#cbd5e1}
+.tip.card{min-width:210px;padding:12px 14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.12)}
+.tip.card b{font-size:12.5px}
+.tip.card span{color:var(--ink2)}
+.tip .r{display:flex;justify-content:space-between;gap:20px;margin-top:6px;color:var(--ink2)}
+.tip .r b{display:inline;color:var(--ink)}
+.tip .r i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.tip small{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #eef1f5;color:var(--muted);font-size:11px}
+.fig svg text.vl{font-size:12px;fill:#334155;font-weight:500}
 .tasks{display:grid;gap:10px}
 .tasks a{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
 .tasks a span:last-child{color:var(--blue);font-weight:600}
@@ -323,7 +333,7 @@ P.login=()=>`<div class="login"><div class="lg"><img src="${A}logo-dark.svg" wid
 <form class="lcard" id="loginf"><h2>เข้าสู่ระบบ</h2><div style="display:grid;gap:14px">${inp('อีเมล','admin@example.org','admin@example.org','lemail','email')}${inp('รหัสผ่าน','','gama2026','lpw','password')}</div><button class="btn" type="submit" style="margin-top:18px">เข้าสู่ระบบ</button><small>ลืมรหัสผ่าน กรุณาติดต่อผู้ดูแลระบบ</small></form><p class="ft">© 2026 Clicknext Co.,Ltd. · v1.0.0</p></div>`;
 
 const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-const CH={members:[95,112,128,104,140,152,137,160,148,170,155,120],apps:[[98,4],[112,6],[140,5],[150,3],[160,4],[150,6],[146,5],[155,3],[160,4],[170,12],[155,6],[120,5]],pays:[0.38,0.40,0.45,0.42,0.47,0.52,0.48,0.5,0.55,0.69,0.6,0.42],visit:[14,15.5,18,17,20.5,22,19.5,24.5,23,29,30.5,29.7]};
+const CH={members:[95,112,128,104,140,152,137,160,148,170,155,120],apps:[[96,4],[112,6],[128,6],[104,5],[140,7],[152,8],[137,5],[146,4],[148,5],[170,12],[155,6],[120,6]],pays:[0.38,0.41,0.52,0.46,0.58,0.62,0.5,0.55,0.6,0.69,0.6,0.42],payn:[118,127,160,143,180,192,155,170,186,214,186,130],visit:[14.5,16,18,17,20.5,22,19.5,24.5,23,29,30.5,29.8]};
 P.dashboard=()=>{
   const ov=[['i-news','ใบสมัครรออนุมัติ',12,'members'],['i-card','หลักฐานชำระเงินรอตรวจ',8,'payments'],['i-award','รูปรางวัลรอตรวจ',5,'awards'],['i-mail','ข้อความติดต่อรอตอบ',4,'contact'],['i-calendar','กิจกรรมที่เปิดรับ',3,'events'],['i-bell','สมาชิกใกล้หมดอายุ',320,'members']];
   const pk=[['สมาชิกรายปี',1020,57],['สมาชิกรายปี Premium',540,30],['สมาชิกองค์กร',240,13]];
@@ -541,20 +551,35 @@ function okDlg(){
 /* ---------- charts ---------- */
 function drawCharts(){
   document.querySelectorAll('[data-chart]').forEach(fig=>{
-    const W=fig.clientWidth,H=fig.clientHeight,L=34,R=8,T=10,B=24,iw=W-L-R,ih=H-T-B,k=fig.dataset.chart;
+    const W=fig.clientWidth,H=fig.clientHeight,L=34,R=8,T=14,B=26,iw=W-L-R,ih=H-T-B,k=fig.dataset.chart,cw=iw/12;
     const cfg={line:[CH.members,200,50],area:[CH.visit,40,10],bar:[CH.pays,0.8,0.2],stack:[CH.apps.map(a=>a[0]+a[1]),200,50]}[k];
-    const [vals,max,step]=cfg,x=i=>L+iw*(i+.5)/12,y=val=>T+ih*(1-val/max);
-    let g='';
-    for(let t=0;t<=max+1e-9;t+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#e6ebf2"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${k==='area'&&t?t+'K':k==='bar'?t.toFixed(1):+t.toFixed(1)}</text>`}
+    const [vals,max,step]=cfg,x=i=>L+cw*(i+.5),y=val=>T+ih*(1-val/max),peak=vals.indexOf(Math.max(...vals)),cols=k==='bar'||k==='stack';
+    let g=cols?`<rect class="band" x="0" y="${T}" width="${cw}" height="${ih}" fill="#eef1f5" opacity="0"/>`:'';
+    for(let t=0;t<=max+1e-9;t+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#ece5d3"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${k==='area'&&t?t+'K':k==='bar'?t.toFixed(1):+t.toFixed(1)}</text>`}
     MON.forEach((m,i)=>{g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`});
-    const bw=Math.min(22,iw/12*.5);
-    if(k==='line'||k==='area'){const pts=vals.map((v2,i)=>`${x(i)},${y(v2)}`).join(' ');if(k==='area')g+=`<polygon points="${x(0)},${y(0)} ${pts} ${x(11)},${y(0)}" fill="#e2e7ee"/>`;g+=`<polyline points="${pts}" fill="none" stroke="#0b2545" stroke-width="2"/>`+vals.map((v2,i)=>`<circle cx="${x(i)}" cy="${y(v2)}" r="4" fill="#fff" stroke="#0b2545" stroke-width="2"/>`).join('')}
+    const bw=Math.min(52,cw*.6);
+    if(k==='line'||k==='area'){const pts=vals.map((v2,i)=>`${x(i)},${y(v2)}`).join(' ');if(k==='area')g+=`<polygon points="${x(0)},${y(0)} ${pts} ${x(11)},${y(0)}" fill="#e8eaee"/>`;g+=`<polyline points="${pts}" fill="none" stroke="#0b2545" stroke-width="2"/>`+vals.map((v2,i)=>`<circle cx="${x(i)}" cy="${y(v2)}" r="4" fill="#fff" stroke="#0b2545" stroke-width="2"/>`).join('');if(k==='area')g+=[...new Set([peak,11])].map(i=>`<text class="vl" x="${x(i)}" y="${y(vals[i])-11}" text-anchor="middle">${vals[i]}K</text>`).join('')}
     else if(k==='bar'){g+=vals.map((v2,i)=>`<rect x="${x(i)-bw/2}" y="${y(v2)}" width="${bw}" height="${y(0)-y(v2)}" rx="3" fill="#0b2545"/>`).join('')}
     else{g+=CH.apps.map(([a,b],i)=>`<rect x="${x(i)-bw/2}" y="${y(a)}" width="${bw}" height="${y(0)-y(a)}" fill="#0b2545"/><rect x="${x(i)-bw/2}" y="${y(a+b)}" width="${bw}" height="${y(a)-y(a+b)}" rx="2" fill="#d6b36a"/>`).join('')}
-    g+=vals.map((v2,i)=>`<rect class="hit" data-i="${i}" x="${L+iw*i/12}" y="${T}" width="${iw/12}" height="${ih}" fill="transparent"/>`).join('');
-    fig.innerHTML=`<svg>${g}</svg><div class="tip"></div>`;
-    const tip=fig.querySelector('.tip');
-    fig.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mouseenter',()=>{const i=+h.dataset.i,val=vals[i];tip.innerHTML=k==='stack'?`<b>${MON[i]} 69 · ${val} ใบสมัคร</b><br>อนุมัติแล้ว ${CH.apps[i][0]} · ไม่ผ่าน ${CH.apps[i][1]}`:k==='bar'?`<b>${MON[i]} 69</b><br>ยอดชำระ ฿${Math.round(val*1e6).toLocaleString()}`:k==='area'?`<b>${MON[i]} 69</b><br>ผู้เข้าชม ${(val*1000).toLocaleString()} ครั้ง`:`<b>${MON[i]} 2569</b><br>สมาชิกใหม่: ${val} ราย`;tip.style.left=x(i)+'px';tip.style.top=(k==='stack'?y(val):y(val))+'px';tip.style.opacity=1});h.addEventListener('mouseleave',()=>tip.style.opacity=0)});
+    g+=vals.map((v2,i)=>`<rect class="hit" data-i="${i}" x="${L+cw*i}" y="${T}" width="${cw}" height="${ih}" fill="transparent"/>`).join('');
+    fig.innerHTML=`<svg>${g}</svg><div class="tip ${cols?'card':''}"></div>`;
+    const tip=fig.querySelector('.tip'),band=fig.querySelector('.band'),pct=(n,t)=>(n/t*100).toFixed(1)+'%',dot=c=>`<i style="background:${c}"></i>`;
+    const html=i=>{
+      const val=vals[i];
+      if(k==='stack'){const [a,b]=CH.apps[i];return `<b>${MON[i]} 69 · ${a+b} ใบสมัคร</b><div class="r"><span>${dot('#0b2545')}อนุมัติแล้ว</span><b>${a} · ${pct(a,a+b)}</b></div><div class="r"><span>${dot('#d6b36a')}ไม่ผ่าน / ส่งกลับแก้ไข</span><b>${b} · ${pct(b,a+b)}</b></div>${i===peak?'<small>เดือนที่มีใบสมัครสูงสุดของปี 2569</small>':''}`}
+      if(k==='bar'){const n=CH.payn[i],d=i?((val-vals[i-1])/vals[i-1]*100):0;return `<b>${MON[i]} 69 · ${n} รายการ</b><div class="r"><span>${dot('#0b2545')}ยอดชำระ</span><b>฿${Math.round(val*1e6).toLocaleString('en-US')}</b></div><div class="r"><span>เฉลี่ยต่อรายการ</span><b>฿${Math.round(val*1e6/n).toLocaleString('en-US')}</b></div>${i?`<div class="r"><span>เทียบเดือนก่อน</span><b>${d>=0?'+':''}${d.toFixed(1)}%</b></div>`:''}${i===peak?'<small>เดือนที่มียอดชำระสูงสุดของปี 2569</small>':''}`}
+      if(k==='area')return `<b>${MON[i]} 2569</b><span>ผู้เข้าชม: ${(val*1000).toLocaleString('en-US')} ครั้ง</span>`;
+      return `<b>${MON[i]} 2569</b><span>สมาชิกใหม่: ${val} ราย</span>`;
+    };
+    const show=i=>{
+      tip.innerHTML=html(i);tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;
+      if(cols){band.setAttribute('x',L+cw*i);band.setAttribute('opacity',1);let lx=x(i)-cw/2-10-tw;if(lx<L)lx=x(i)+cw/2+10;tip.style.left=Math.min(lx,W-tw)+'px';tip.style.top=(T+6)+'px'}
+      else{let lx=Math.max(0,Math.min(x(i)-tw/2,W-tw)),ty=y(vals[i])+14;if(ty+th>T+ih)ty=y(vals[i])-14-th;tip.style.left=lx+'px';tip.style.top=ty+'px'}
+    };
+    const rest=()=>{tip.style.opacity=0;if(band)band.setAttribute('opacity',0)};
+    fig.querySelectorAll('.hit').forEach(h=>h.addEventListener('mouseenter',()=>show(+h.dataset.i)));
+    fig.onmouseleave=rest;
+    rest();
   });
 }
 const ro2=new ResizeObserver(()=>drawCharts());
