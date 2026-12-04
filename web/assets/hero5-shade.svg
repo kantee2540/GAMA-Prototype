@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2860" height="1470" viewBox="0 0 2860 1470" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 15">
+<ellipse id="&#224;&#185;&#129;&#224;&#184;&#170;&#224;&#184;&#135;&#224;&#184;&#158;&#224;&#184;&#183;&#224;&#185;&#137;&#224;&#184;&#153;&#224;&#184;&#171;&#224;&#184;&#165;&#224;&#184;&#177;&#224;&#184;&#135; &#194;&#183; CI GAMA" cx="2075" cy="1060.5" rx="785" ry="409.5" fill="url(#paint0_radial_0_100)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_100" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2075 1060.5) scale(785 409.5)">
+<stop stop-color="#F0CB59" stop-opacity="0.38"/>
+<stop offset="0.42" stop-color="#F0CB59" stop-opacity="0.2584"/>
+<stop offset="0.77" stop-color="#F0CB59" stop-opacity="0.0836"/>
+<stop offset="1" stop-color="#F0CB59" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

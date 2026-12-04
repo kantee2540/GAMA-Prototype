@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GAMA Back Office Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* GAMA Back Office (CMS) prototype · rebuilt from Figma GAMA-V2 › DESIGN › CMS (233:21778)
+   shell: navy sidebar 260px, dark header 64px with gold rule, page #f3f8ff, white cards */
+:root{color-scheme:light;--page:#f3f8ff;--brand:#0b2545;--head:#0f172a;--gold:#c9a961;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e6ebf2;--in:#d9cfb4;--blue:#035aa4;--th:"IBM Plex Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font:14px/1.5 var(--th);color:var(--ink);background:var(--page)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block}
+/* ---------- login ---------- */
+.login{display:grid;grid-template-columns:43% 1fr;min-height:100vh;min-height:100dvh}
+.login .l{background:var(--head);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 80px;position:relative;overflow:hidden}
+.login .l img{width:180px;height:auto;margin-bottom:40px}
+.login .l h1{margin:0;color:var(--gold);font-size:44px;line-height:1.4}
+.login .l p{margin:8px 0 0;color:#cbd5e1;font-size:16px}
+.login .r{display:grid;place-items:center;padding:40px 20px}
+.lcard{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.lcard h2{margin:0 0 18px;font-size:26px}
+.lcard .btn{width:100%;margin-top:6px}
+.lcard small{display:block;margin-top:14px;color:var(--blue);font-size:13px}
+@media(max-width:820px){.login{grid-template-columns:1fr}.login .l{padding:48px 28px}}
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:64px minmax(0,1fr);height:100%}
+.app.collapsed{grid-template-columns:72px minmax(0,1fr)}
+.brand{grid-row:1;background:var(--head);border-bottom:2px solid var(--gold);display:flex;align-items:center;padding:0 24px;overflow:hidden}
+.brand img{width:151px;height:auto;flex:none}
+.top{grid-row:1;background:var(--head);border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:14px;padding:0 24px}
+.top .tg{border:0;background:none;width:40px;height:40px;display:grid;place-items:center;border-radius:8px}
+.top .tg:hover{background:rgba(255,255,255,.08)}
+.top .tg img{width:24px;height:24px}
+.role{margin-left:auto;display:flex;align-items:center;gap:6px;background:#dff3ee;color:#0f6b55;font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px}
+.role::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+.who{display:flex;align-items:center;gap:12px;color:#fff;font-size:14px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:700}
+.side{grid-row:2;background:var(--brand);color:#fff;display:flex;flex-direction:column;overflow-y:auto;padding-top:12px;scrollbar-width:thin}
+.side a{display:flex;align-items:center;gap:14px;height:48px;padding:0 20px 0 24px;font-size:15px;white-space:nowrap;flex:none}
+.side a img{width:20px;height:20px;flex:none;filter:brightness(0) invert(1)}
+.side a:hover{background:rgba(255,255,255,.06)}
+.side a.on{background:var(--gold);color:var(--ink);font-weight:600}
+.side a.on img{filter:brightness(0)}
+.side .sp{flex:1}
+.side .cp{padding:10px 24px 18px;color:#cbd5e1;font-size:12px;line-height:1.6;white-space:nowrap}
+.app.collapsed .side a span,.app.collapsed .side .cp,.app.collapsed .brand img{display:none}
+.app.collapsed .brand::after{content:"";width:28px;height:28px;background:url(assets/logo-dark.svg) 0 50%/auto 28px no-repeat}
+.main{grid-row:2;overflow-y:auto;position:relative}
+.pg{padding:24px 24px 40px;max-width:1280px}
+.pg.page{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:8px}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.ph h1{margin:0;font-size:24px;line-height:1.35}
+.ph .act{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.back{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;flex:none}
+.back:hover{border-color:var(--brand)}
+/* ---------- primitives ---------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 14px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:8px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{filter:brightness(1.2)}
+.btn.o{background:#fff;color:var(--brand)}
+.btn.o:hover{filter:none;background:#f5f8fc}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;font-weight:500}
+.btn.red{background:#b42318;border-color:#b42318}
+.btn img,.btn svg{width:18px;height:18px}
+.btn.o img{filter:brightness(0) saturate(100%)}
+.lnk{color:var(--blue);font-weight:600;font-size:13px;background:none;border:0;padding:0}
+.lnk:hover{text-decoration:underline}
+.fld{display:block}
+.fld>span{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.inp{width:100%;height:42px;border:1px solid var(--in);border-radius:8px;background:#fff;padding:0 12px;font-size:14px;outline:0}
+textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical}
+select.inp{appearance:none;background:#fff url(assets/chev-down.svg) right 12px center/16px no-repeat;padding-right:36px}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(3,90,164,.12)}
+.inp[readonly]{background:#fff;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.span2{grid-column:1/-1}
+.filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.filters .fld{flex:1 1 180px;max-width:240px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-y{background:#fdf3d0;color:#8a6100}.c-g{background:#dcf3ec;color:#0f6b55}.c-r{background:#fde4e2;color:#b42318}.c-b{background:#e4efff;color:#1d4f91}.c-n{background:#eef1f5;color:#475569}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{color:var(--brand);border-color:var(--gold)}
+.tabs a{padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--brand);border-color:var(--gold)}
+.tabs button b{font-weight:600;background:#fdf3d0;color:#8a6100;border-radius:999px;padding:0 7px;margin-left:4px;font-size:12px}
+.seg{display:inline-flex;background:#f1f4f8;border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:5px 12px;border-radius:6px;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+/* table */
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.t th{background:#f6f8fb;text-align:left;font-weight:600;padding:12px;white-space:nowrap}
+.t th:first-child{border-radius:8px 0 0 8px}.t th:last-child{border-radius:0 8px 8px 0}
+.t td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t td.b{font-weight:600}
+.t tr:hover td{background:#fafcff}
+.ia{display:flex;gap:10px;align-items:center}
+.ib{border:0;background:none;padding:2px;border-radius:6px;display:grid;place-items:center;color:var(--ink2)}
+.ib:hover{background:#eef2f7}
+.ib.del{color:#d92d20}
+.ib svg{width:18px;height:18px}
+.pager{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:var(--ink2)}
+.pager select{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:#fff}
+.pager .pn{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--muted)}
+.pager .pn b{width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-weight:500}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat small{display:block;color:var(--muted);font-size:13px}
+.stat b{font-size:26px;line-height:1.3}
+.stat.warn b{color:#8a6100}
+/* footer action bar */
+.abar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;align-items:center;background:#fff;border-top:1px solid var(--line);padding:14px 24px;margin:20px -24px -40px}
+.abar .r{margin-left:auto;display:flex;gap:10px}
+/* banner */
+.ok{display:flex;align-items:center;gap:12px;background:#ecf9f3;border:1px solid #b7e4cf;color:#0f6b55;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-weight:600}
+.ok::before{content:"✓";width:24px;height:24px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.ok span{font-weight:400;color:#14532d}
+.note{background:#fffaeb;border:1px solid #f5e1a4;color:#7a5a00;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+/* dialog */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:20px;animation:fade .15s}
+.dlg{width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:16px;padding:22px 22px 20px;box-shadow:0 20px 50px rgba(15,23,42,.25)}
+.dlg.w{width:min(720px,100%)}
+.dlg header{display:flex;align-items:center;margin-bottom:16px}
+.dlg header h2{margin:0;font-size:19px}
+.dlg header button{margin-left:auto;border:0;background:none;font-size:24px;line-height:1;width:34px;height:34px;border-radius:8px}
+.dlg header button:hover{background:#f1f4f8}
+.dlg footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.drop{border:1.5px dashed var(--in);border-radius:10px;padding:22px;text-align:center;color:var(--muted);background:#fcfbf7}
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:200;background:var(--brand);color:#fff;padding:11px 18px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(11,37,69,.3);transition:.25s;pointer-events:none;max-width:calc(100% - 40px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* dashboard */
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;margin-bottom:16px}
+.big{display:flex;align-items:center;gap:16px}
+.circ{width:48px;height:48px;border-radius:50%;background:#eef3fa;display:grid;place-items:center;flex:none}
+.circ img{width:24px;height:24px}
+.big b{font-size:34px;line-height:1.1}
+.ov6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
+.ov6 a{display:flex;gap:12px;align-items:center;border-radius:10px;padding:4px}
+.ov6 a:hover{background:#f6f9fd}
+.ov6 small{display:block;color:var(--muted);font-size:12px}
+.ov6 b{font-size:22px;line-height:1.2}
+.ch-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ch-h h3{margin:0}
+.ch-h .seg{margin-left:auto}
+.kpis{display:flex;gap:32px;flex-wrap:wrap;margin:6px 0 4px}
+.kpis small{display:block;color:var(--muted);font-size:12px}
+.kpis b{font-size:24px}
+.lg{display:flex;gap:16px;font-size:12px;color:var(--ink2);margin:8px 0}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig svg text{font-size:11px;fill:#64748b}
+.tip{position:absolute;pointer-events:none;background:var(--head);color:#fff;font-size:12px;border-radius:8px;padding:6px 10px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+.tasks{display:grid;gap:10px}
+.tasks a{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.tasks a span:last-child{color:var(--blue);font-weight:600}
+.ev{display:grid;gap:14px}
+.ev a{display:flex;justify-content:space-between;align-items:center}
+.ev small{display:block;color:var(--muted);font-size:12px}
+/* misc */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.kv small{display:block;color:var(--muted);font-size:12.5px}
+.kv b{font-weight:600}
+.photo{border-radius:10px;overflow:hidden;background:#dfe5ee;aspect-ratio:369/295}
+.photo img{width:100%;height:100%;object-fit:cover}
+.slip{max-width:320px;margin:0 auto;border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center;background:linear-gradient(#f4fbf7,#fff 40%)}
+.slip .ck{width:46px;height:46px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:22px}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;text-align:left;font-size:13px;margin:14px 0 0}
+.slip dt{color:var(--muted)}.slip dd{margin:0;font-weight:600;text-align:right}
+.qcards{display:grid;gap:12px}
+.qc{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.qc .th{width:86px;height:64px;border-radius:8px;overflow:hidden;background:#e2e8f0;flex:none}
+.qc .th img{width:100%;height:100%;object-fit:cover}
+.qc .tx{flex:1}
+.qc small{display:block;color:var(--muted);font-size:13px}
+.qc .r{display:flex;gap:10px;align-items:center}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{border:1px solid var(--in);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px}
+.pick button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.split{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.list a,.list button{display:block;width:100%;text-align:left;border:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 16px}
+.list a.on,.list button.on{background:#f3f7fd;box-shadow:inset 3px 0 var(--gold)}
+.list small{display:block;color:var(--muted);font-size:12.5px}
+.list .chip{margin-top:6px}
+.msgs{display:grid;gap:10px;padding:6px 0 14px}
+.bub{max-width:70%;padding:10px 14px;border-radius:14px;background:#f1f4f8;font-size:14px}
+.bub.me{justify-self:end;background:var(--brand);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px}
+.chk input{width:16px;height:16px;accent-color:var(--brand)}
+.matrix td,.matrix th{text-align:center}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.matrix tr.grp td{background:#f6f8fb;font-weight:700;text-align:left}
+.prev{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.prev .im{height:150px;background:linear-gradient(135deg,#0b2545,#1d4f91);display:grid;place-items:center;color:#fff;font-size:40px}
+.prev .bd{padding:14px}
+.prev small{color:var(--muted)}
+.scan{width:260px;height:260px;margin:0 auto;border-radius:16px;background:#0f172a;position:relative;overflow:hidden}
+.scan::before{content:"";position:absolute;inset:30px;border:3px solid var(--gold);border-radius:12px}
+.scan::after{content:"";position:absolute;left:30px;right:30px;height:2px;background:#ef4444;top:50%;animation:sc 1.6s ease-in-out infinite alternate;box-shadow:0 0 10px #ef4444}
+@keyframes sc{from{top:34px}to{top:224px}}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cats div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;font-weight:600}
+.cats small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.dock{position:fixed;z-index:150;right:14px;bottom:14px;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(18,21,26,.78);backdrop-filter:blur(8px);opacity:.45;transition:opacity .2s}
+.dock:hover,.dock:focus-within{opacity:1}
+.dock a,.dock button{display:flex;align-items:center;gap:6px;border:0;background:none;color:#fff;border-radius:999px;padding:0 14px;min-height:34px;font-size:13px;font-weight:600}
+.dock a:hover,.dock button:hover{background:rgba(255,255,255,.14)}
+@media(max-width:1100px){.dg,.two,.split{grid-template-columns:1fr}.ov6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.app{grid-template-columns:72px minmax(0,1fr)}.app .side a span,.app .side .cp,.app .brand img{display:none}.role,.who span{display:none}.grid2,.grid3,.kv,.cats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pg.page,.ov,.scan::after{animation:none}}
+</style>
+
+<div id="root"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="dock"><a href="../index.html">← หน้าเลือกระบบ</a><button data-full>เต็มจอ</button></div>
+
+<script>
+{
+const A='assets/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>',
+ del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ back:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>'
+};
+const NAV=[['dashboard','แดชบอร์ด','m-home'],['members','จัดการข้อมูลสมาชิก','m-members'],['payments','การชำระเงิน','m-payment'],['events','กิจกรรม','m-events'],['awards','GAMA Awards','m-awards'],['winners','รายชื่อผู้ได้รับรางวัล','m-winners'],['tiers','หมวดและ Tier','m-tier'],['news','ข่าวสาร','m-news'],['learning','Learning Center','m-learning'],['sponsors','สปอนเซอร์และแบนเนอร์','m-sponsors'],['contact','ข้อความติดต่อ','m-contact'],['notify','การแจ้งเตือน','m-notify'],['tax','ใบกำกับภาษี','m-tax'],['line','LINE และแชท','m-line'],['perm','จัดการสิทธิ์ผู้ใช้งาน','m-perm']];
+const PARENT={'member-review':'members','member-request':'members','packages':'members','pay-review':'payments','receipt':'payments','pay-notify':'payments','event-edit':'events','event-reg':'events','event-group':'events','award-review':'awards','news-edit':'news','learning-edit':'learning','contact-reply':'contact','notify-new':'notify','tax-issue':'tax','line-verify':'line','perm-group':'perm'};
+
+/* ---------- data (sample, from Figma) ---------- */
+const D={
+ members:[['สมหญิง คงมาก','','บริษัทประกันตัวอย่าง 1','2570','p'],['สมชาย ใจดี','GM-00000','บริษัทประกันตัวอย่าง 2','2569','a'],['แก้วคำ สมปอง','GM-00001','บริษัทประกันตัวอย่าง 1','2569','a'],['สมพร ยิ่งรัก','GM-00002','บริษัทประกันตัวอย่าง 3','2568','x'],['วิชัย คงยิ่ง','','บริษัทประกันตัวอย่าง 2','2570','p'],['ปรีชา ศรีสุข','GM-00003','บริษัทประกันตัวอย่าง 2','2569','a'],['นภัส วงศ์ทอง','GM-00004','บริษัทประกันตัวอย่าง 3','2569','a'],['อรทัย มั่นคง','GM-00005','บริษัทประกันตัวอย่าง 1','2568','x'],['ธนากร เจริญสุข','','บริษัทประกันตัวอย่าง 3','2570','p'],['กมลชนก พิมพ์ดี','GM-00006','บริษัทประกันตัวอย่าง 1','2569','a']].map(([name,code,co,yr,st],i)=>({i,name,code,co,yr,st})),
+ packages:[{n:'Annual',p:'6,300',d:'1 ปี',e:'31 ธันวาคม ของทุกปี',b:'Learning Center, กิจกรรมสมาชิก, โปรไฟล์รางวัล',s:'open'},{n:'Lifetime',p:'รอกำหนดราคา',d:'ตลอดชีพ',e:'ไม่มีวันหมดอายุ',b:'Learning Center, กิจกรรมสมาชิก, โปรไฟล์รางวัล',s:'draft'}],
+ pays:[{id:'PAY-0001',m:'สมาชิกตัวอย่าง A',d:'25 พ.ย. 2569',a:'6,300',s:'wait'},{id:'PAY-0002',m:'สมาชิกตัวอย่าง D',d:'24 พ.ย. 2569',a:'6,300',s:'wait'},{id:'PAY-0003',m:'สมชาย ใจดี',d:'10 ม.ค. 2569',a:'6,300',s:'ok'},{id:'PAY-0004',m:'สมาชิกตัวอย่าง C',d:'05 ม.ค. 2569',a:'630',s:'short'}],
+ events:[{n:'LAMP ASIA 2026',d:'24 ธ.ค. 2569',r:258,c:300,s:'open'},{n:'GAMA Leadership Forum 2027',d:'15 ม.ค. 2570',r:96,c:200,s:'open'},{n:'อบรมผู้บริหารหน่วยงาน (ตัวอย่าง)',d:'20 ก.พ. 2570',r:80,c:80,s:'full'},{n:'สัมมนาภาคเหนือ (ตัวอย่าง)',d:'ยังไม่กำหนด',r:null,c:null,s:'draft'}],
+ regs:[{n:'สมชาย ใจดี',t:'GAMA-LAMP-00123',q:1,in:false},{n:'สมาชิกตัวอย่าง B',t:'GAMA-LAMP-00124',q:1,in:false},{n:'สมาชิกตัวอย่าง C',t:'GAMA-LAMP-00125',q:2,in:false}],
+ groups:[{id:'GRP-001',e:'LAMP ASIA 2026',c:'สมชาย ใจดี',q:3,ok:false},{id:'GRP-002',e:'LAMP ASIA 2026',c:'สมาชิกตัวอย่าง B',q:10,ok:true}],
+ photos:[{n:'สมชาย ใจดี',y:'GAMA Award 2026',s:'wait',img:'award-photo-1.png',code:'GM-00000',co:'บริษัทประกันตัวอย่าง 2'},{n:'สมาชิกตัวอย่าง B',y:'GAMA Award 2025',s:'wait',img:'award-photo-2.png',code:'GM-00001',co:'บริษัทประกันตัวอย่าง 1'},{n:'สมาชิกตัวอย่าง C',y:'GAMA Award 2024',s:'wait',img:'profile-member.png',code:'GM-00002',co:'บริษัทประกันตัวอย่าง 3'}],
+ winners:[{n:'รุ่งทิวา วัฒนกิจ',co:'บริษัทประกันตัวอย่าง 1',c:'Frontline Leader Award',t:'Diamond',y:'2026',s:'pub'},{n:'ผู้ได้รับรางวัลตัวอย่าง A',co:'บริษัทประกันตัวอย่าง 2',c:'Circle of Excellence',t:'Titanium',y:'2026',s:'pub'},{n:'ผู้ได้รับรางวัลตัวอย่าง B',co:'บริษัทประกันตัวอย่าง 1',c:'Master Agency Award',t:'Platinum',y:'2025',s:'draft'}],
+ cats:[['Circle of Excellence','CAT-01','รางวัลเกียรติยศสูงสุดของสมาคม',4],['Master Agency Award','CAT-02','รางวัลสำหรับเอเจนซี่ดีเด่น',3],['Master Firm Award','CAT-03','รางวัลสำหรับบริษัทดีเด่น',3],['International Management Award','CAT-04','รางวัลผู้บริหารระดับนานาชาติ',2],['Frontline Leader Award','CAT-05','รางวัลผู้นำทีมขาย',5],['Excellence Recruitment Award','CAT-06','รางวัลด้านการสรรหาตัวแทน',2]],
+ tiers:['Glory','Distinction','Honor','Master','Titanium','Diamond','Platinum','Gold','Silver','Bronze'],
+ news:[{t:'LAMP ASIA 2026',c:'ข่าวกิจกรรม',d:'18 พ.ย. 2569',s:'pub'},{t:'สัมมนาวิชาการภาคเหนือ',c:'ข่าวสมาคม',d:'12 พ.ย. 2569',s:'pub'},{t:'ประชุมแผนงานปี 2570',c:'ข่าวสมาคม',d:'05 พ.ย. 2569',s:'pub'},{t:'หัวข้อข่าวฉบับร่าง (ตัวอย่าง)',c:'ประกาศ',d:'-',s:'draft'}],
+ learn:[{t:'กลยุทธ์สร้างทีมขายยุคใหม่',k:'Video',a:'เฉพาะสมาชิก',v:'412',s:'pub'},{t:'Podcast: ผู้นำกับการโค้ช',k:'Podcast',a:'ทุกคน',v:'286',s:'pub'},{t:'E-Journal: แนวโน้มธุรกิจประกัน',k:'E-Journal',a:'เฉพาะสมาชิก',v:'158',s:'pub'},{t:'หลักสูตร: การบริหารผลงานทีม',k:'Classroom',a:'เฉพาะสมาชิก',v:'-',s:'draft'}],
+ banners:[{t:'ยกระดับผู้นำการขายสู่มาตรฐานสากล',o:1,w:'ตลอดเวลา',s:'on'},{t:'LAMP ASIA 2026',o:2,w:'ถึง 24 ธ.ค. 2569',s:'on'}],
+ sponsors:[{n:'ผู้สนับสนุนตัวอย่าง 1',l:'Platinum',e:'31 ธ.ค. 2569',s:'on'},{n:'ผู้สนับสนุนตัวอย่าง 2',l:'Gold',e:'31 ธ.ค. 2569',s:'on'},{n:'ผู้สนับสนุนตัวอย่าง 3',l:'Silver',e:'30 มิ.ย. 2569',s:'end'}],
+ msgs:[{n:'ผู้ติดต่อตัวอย่าง 1',e:'contact@example.org',t:'สอบถามการสมัครสมาชิก',d:'26 พ.ย. 2569',s:'wait',body:'ต้องการทราบขั้นตอนการสมัครสมาชิกและช่องทางชำระค่าสมาชิกรายปี'},{n:'ผู้ติดต่อตัวอย่าง 2',e:'sponsor@example.org',t:'สนใจเป็นผู้สนับสนุน',d:'25 พ.ย. 2569',s:'wait',body:'บริษัทของเราสนใจเป็นผู้สนับสนุนกิจกรรมของสมาคมในปี 2570 ขอรายละเอียดแพ็กเกจ'},{n:'ผู้ติดต่อตัวอย่าง 3',e:'lamp@example.org',t:'สอบถามกิจกรรม LAMP ASIA',d:'24 พ.ย. 2569',s:'wait',body:'ลงทะเบียนแบบกลุ่มได้กี่ที่นั่ง และต้องชำระเงินภายในวันไหน'},{n:'ผู้ติดต่อตัวอย่าง 4',e:'info@example.org',t:'ขอใบเสร็จรับเงิน',d:'22 พ.ย. 2569',s:'done',body:'ขอใบเสร็จรับเงินค่าสมาชิกปี 2569'}],
+ sends:[{t:'เตือนต่ออายุสมาชิก',c:'Email + SMS',g:'สมาชิกใกล้หมดอายุ',n:320,s:'sched'},{t:'e-Ticket LAMP ASIA 2026',c:'Email',g:'ผู้ลงทะเบียน',n:258,s:'sent'},{t:'ผลตรวจรูปรางวัล',c:'LINE',g:'ผู้ส่งรูป',n:5,s:'sent'}],
+ etax:[{id:'ETX-0001',b:'สมชาย ใจดี',x:'ค่าสมาชิกรายปี',a:'6,300',s:'done'},{id:'ETX-0002',b:'สมาชิกตัวอย่าง A',x:'ค่าสมาชิกรายปี',a:'6,300',s:'wait'}],
+ chats:[{n:'ผู้ติดต่อตัวอย่าง 1',ch:'LINE',t:'สอบถามต่ออายุ',s:'wait',log:[['u','ต้องการต่ออายุสมาชิกครับ'],['me','สามารถต่ออายุได้จากเมนู “ต่ออายุสมาชิก” ใน LINE ครับ'],['u','ขอบคุณครับ']]},{n:'ผู้ติดต่อตัวอย่าง 2',ch:'Website',t:'สอบถามกิจกรรม',s:'แอดมิน 1',log:[['u','กิจกรรม LAMP ASIA ยังรับสมัครอยู่ไหมคะ'],['me','ยังเปิดรับอยู่ครับ คงเหลือ 42 ที่นั่ง']]},{n:'ผู้ติดต่อตัวอย่าง 3',ch:'LINE',t:'ขอ Certificate',s:'แอดมิน 2',log:[['u','ขอไฟล์ Certificate GAMA Award 2025 ครับ']]}],
+ linev:[{n:'สมชาย ใจดี',c:'GM-00000',l:'somchai (ตัวอย่าง)',d:'20 พ.ย. 2569',s:'ok'},{n:'สมาชิกตัวอย่าง B',c:'GM-00001',l:'member-b (ตัวอย่าง)',d:'26 พ.ย. 2569',s:'bad'}],
+ users:[{n:'ผู้ดูแลระบบ',e:'admin@example.org',r:'Super Admin',s:'on'},{n:'เจ้าหน้าที่ตัวอย่าง 1',e:'member@example.org',r:'เจ้าหน้าที่สมาชิกและการเงิน',s:'on'},{n:'เจ้าหน้าที่ตัวอย่าง 2',e:'event@example.org',r:'เจ้าหน้าที่กิจกรรมและรางวัล',s:'on'},{n:'เจ้าหน้าที่ตัวอย่าง 3',e:'content@example.org',r:'ผู้ดูแลเนื้อหา',s:'invite'}],
+ roles:[{n:'Super Admin',d:'เข้าถึงทุกเมนูและตั้งค่าระบบ',u:1},{n:'สมาชิกและการเงิน',d:'สมาชิก การชำระเงิน และใบกำกับภาษี',u:1},{n:'กิจกรรมและรางวัล',d:'กิจกรรม GAMA Awards และรายชื่อผู้ได้รับรางวัล',u:1},{n:'ผู้ดูแลเนื้อหา',d:'ข่าวสาร Learning Center และแบนเนอร์',u:1}]
+};
+const CHIP={p:['c-y','รออนุมัติ'],a:['c-g','ใช้งานอยู่'],x:['c-r','หมดอายุ'],open:['c-g','เปิดรับสมัคร'],draft:['c-y','ฉบับร่าง'],full:['c-r','ที่นั่งเต็ม'],wait:['c-y','รอตรวจสอบ'],ok:['c-g','ยืนยันแล้ว'],short:['c-r','ยอดไม่ครบ'],pub:['c-g','เผยแพร่'],on:['c-g','แสดงอยู่'],end:['c-n','หมดสัญญา'],sched:['c-b','ตั้งเวลา'],sent:['c-g','ส่งแล้ว'],done:['c-g','ออกแล้ว'],bad:['c-r','ข้อมูลไม่ตรง'],invite:['c-y','รอตอบรับ'],back:['c-r','ส่งกลับแก้ไข'],appr:['c-g','อนุมัติแล้ว']};
+const chip=(k,txt)=>{const c=CHIP[k]||['c-n',k];return `<span class="chip ${c[0]}">${txt||c[1]}</span>`};
+
+let S={auth:false,route:'dashboard',p:{},collapsed:false,memTab:'all',memQ:'',dash:{m:'month',v:'month'},tierTab:'cat',lineTab:'chat',permTab:'users',notifyTab:'history',chat:0,msg:0,ch:{Email:true,SMS:false,LINE:false}};
+let DLG=null;
+
+/* ---------- helpers ---------- */
+const head=(title,{back,act='',crumb}={})=>`${crumb?`<div class="crumb">${crumb}</div>`:''}<div class="ph">${back?`<a class="back" href="#${back}" aria-label="ย้อนกลับ">${IC.back}</a>`:''}<h1>${title}</h1>${act?`<div class="act">${act}</div>`:''}</div>`;
+const sel=(label,opts,id='')=>`<label class="fld"><span>${label}</span><select class="inp" ${id?`id="${id}"`:''}>${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
+const inp=(label,ph='',val='',id='',type='text')=>`<label class="fld"><span>${label}</span><input class="inp" type="${type}" ${id?`id="${id}"`:''} placeholder="${esc(ph)}" value="${esc(val)}"></label>`;
+const ta=(label,ph='',val='',id='')=>`<label class="fld"><span>${label}</span><textarea class="inp" ${id?`id="${id}"`:''} placeholder="${esc(ph)}">${esc(val)}</textarea></label>`;
+const ro=(label,val)=>`<label class="fld"><span>${label}</span><input class="inp" readonly value="${esc(val)}"></label>`;
+const btn=(t,a='',cls='')=>`<button class="btn ${cls}" ${a}>${t}</button>`;
+const go=(t,r,cls='')=>`<a class="btn ${cls}" href="#${r}">${t}</a>`;
+const pager=(n)=>`<div class="pager">Show rows <select><option>10</option><option>20</option></select> Show 1 - ${n} of ${n}<span class="pn">Previous <b>1</b> Next</span></div>`;
+const table=(cols,rows,n)=>`<div class="tw"><table class="t"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${cols.length}"><div class="empty">ไม่พบข้อมูลตามเงื่อนไข</div></td></tr>`}</tbody></table></div>${pager(n??rows.length)}`;
+const icons=(k)=>`<div class="ia"><button class="ib" data-soon="ดูรายละเอียด" aria-label="ดู">${IC.eye}</button><button class="ib" data-soon="แก้ไข" aria-label="แก้ไข">${IC.edit}</button><button class="ib del" data-del="${k}" aria-label="ลบ">${IC.del}</button></div>`;
+const searchBtn=`<button class="btn" data-soon="ค้นหา">${IC.search}ค้นหา</button>`;
+const exportBtn=(t='ส่งออกรายชื่อ')=>`<button class="btn o" data-toast="ส่งออกไฟล์ Excel เรียบร้อย (ตัวอย่าง)"><img src="${A}btn-export.svg" alt="">${t}</button>`;
+const addBtn=(t,a)=>`<button class="btn" ${a}>${IC.plus}${t}</button>`;
+const okBanner=(t,s='')=>`<div class="ok">${t}${s?` <span>${s}</span>`:''}</div>`;
+
+/* ---------- pages ---------- */
+const P={};
+P.login=()=>`<div class="login"><div class="l"><img src="${A}logo-dark.svg" width="150" height="44" alt="GAMA Global Thailand"><h1>GAMA Back Office</h1><p>ระบบจัดการสมาชิก กิจกรรม รางวัล และเนื้อหาของสมาคม</p></div>
+<div class="r"><form class="lcard" id="loginf"><h2>เข้าสู่ระบบเจ้าหน้าที่</h2><div style="display:grid;gap:14px">${inp('อีเมล','admin@example.org','admin@example.org','lemail','email')}${inp('รหัสผ่าน','','gama2026','lpw','password')}</div><button class="btn" type="submit" style="margin-top:18px">เข้าสู่ระบบ</button><small>ลืมรหัสผ่าน กรุณาติดต่อผู้ดูแลระบบ</small></form></div></div>`;
+
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const CH={members:[95,112,128,104,140,152,137,160,148,170,155,120],apps:[[98,4],[112,6],[140,5],[150,3],[160,4],[150,6],[146,5],[155,3],[160,4],[170,12],[155,6],[120,5]],pays:[0.38,0.40,0.45,0.42,0.47,0.52,0.48,0.5,0.55,0.69,0.6,0.42],visit:[14,15.5,18,17,20.5,22,19.5,24.5,23,29,30.5,29.7]};
+P.dashboard=()=>{
+  const ov=[['i-news','ใบสมัครรออนุมัติ',12,'members'],['i-card','หลักฐานชำระเงินรอตรวจ',8,'payments'],['i-award','รูปรางวัลรอตรวจ',5,'awards'],['i-mail','ข้อความติดต่อรอตอบ',4,'contact'],['i-calendar','กิจกรรมที่เปิดรับ',3,'events'],['i-bell','สมาชิกใกล้หมดอายุ',320,'members']];
+  return head('แดชบอร์ด',{crumb:'หน้าหลัก',act:`${sel('ช่วงข้อมูล',['ข้อมูลปี','รายไตรมาส'])}${sel('ปี พ.ศ.',['2569','2568'])}<button class="btn" data-toast="รีเฟรชข้อมูลแล้ว" style="align-self:end"><img src="${A}btn-refresh.svg" alt="">รีเฟรช</button><button class="btn o" data-toast="ส่งออกข้อมูลแดชบอร์ดแล้ว (ตัวอย่าง)" style="align-self:end"><img src="${A}btn-export.svg" alt="">ส่งออกข้อมูล</button>`})+
+  `<div class="dg"><div class="card"><div class="big"><div class="circ"><img src="${A}i-users.svg" alt=""></div><div><small style="color:var(--muted)">สมาชิกใหม่ทั้งหมด (ปี 2569)</small><br><b>1,800</b></div></div><a href="#members" class="chip c-y" style="margin-top:16px">ใกล้หมดอายุ 320 ราย</a></div>
+  <div class="card"><h3>สถิติภาพรวม</h3><div class="ov6">${ov.map(([i,l,n,r])=>`<a href="#${r}"><div class="circ" style="width:40px;height:40px"><img src="${A}${i}.svg" alt=""></div><div><small>${l}</small><b>${n}</b></div></a>`).join('')}</div></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="ch-h"><h3>สมาชิกใหม่รายเดือน (ปี 2569)</h3><div class="seg">${segBtns('dash.m')}</div></div><div class="lg"><span><i style="background:#0b2545"></i>สมาชิกใหม่</span></div><div class="fig" data-chart="line"></div></div>
+  <div class="dg" style="grid-template-columns:1fr 1fr"><div class="card"><h3>สถิติการสมัครสมาชิก (ปี 2569)</h3><div class="kpis"><div><small>ใบสมัครทั้งหมด</small><b>1,923</b></div><div><small>อนุมัติแล้ว</small><b style="color:#0f6b55">1,800</b></div><div><small>รออนุมัติ</small><b style="color:#a17a10">12</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>อนุมัติแล้ว</span><span><i style="background:#d6b36a"></i>ไม่ผ่าน / ส่งกลับแก้ไข</span></div><div class="fig" data-chart="stack"></div></div>
+  <div class="card"><h3>สถิติการชำระเงิน (ปี 2569)</h3><div class="kpis"><div><small>ยอดชำระรวม</small><b>฿6.22 ล้าน</b></div><div><small>ชำระแล้ว</small><b style="color:#0f6b55">1,742 รายการ</b></div><div><small>รอตรวจหลักฐาน</small><b style="color:#a17a10">8 รายการ</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>ยอดชำระ (ล้านบาท)</span></div><div class="fig" data-chart="bar"></div></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="ch-h"><h3>จำนวนผู้เข้าชมเว็บไซต์ (ปี 2569)</h3><div class="seg">${segBtns('dash.v')}</div></div><div class="kpis"><div><small>ผู้เข้าชมทั้งหมด</small><b>263,400 ครั้ง</b></div><div><small>ผู้เข้าชมไม่ซ้ำ</small><b>98,700 คน</b></div><div><small>เฉลี่ยต่อวัน</small><b>722 ครั้ง</b></div></div><div class="lg"><span><i style="background:#0b2545"></i>จำนวนผู้เข้าชม (พันครั้ง)</span></div><div class="fig" data-chart="area"></div></div>
+  <div class="dg" style="grid-template-columns:1fr 1fr"><div class="card"><h3>งานที่ต้องดำเนินการ</h3><div class="tasks"><a href="#members"><span>ตรวจใบสมัครสมาชิกใหม่ 12 รายการ</span><span>เปิด →</span></a><a href="#payments"><span>ตรวจหลักฐานการชำระเงิน 8 รายการ</span><span>เปิด →</span></a><a href="#awards"><span>ตรวจรูปผู้ได้รับรางวัล 5 รายการ</span><span>เปิด →</span></a><a href="#contact"><span>ตอบข้อความติดต่อ 4 รายการ</span><span>เปิด →</span></a></div></div>
+  <div class="card"><div class="ch-h"><h3>กิจกรรมใกล้ถึง</h3><a class="lnk" href="#events" style="margin-left:auto">ดูทั้งหมด</a></div><div class="ev">${D.events.slice(0,3).map((e,i)=>`<a href="#event-reg"><div><b>${e.n}</b><small>${e.d} · ${e.r??0}/${e.c??'-'} ที่นั่ง</small></div><span class="lnk">รายชื่อ</span></a>`).join('')}</div></div></div>
+  <div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div><h3 style="margin-bottom:4px">สมาชิกใกล้หมดอายุ (31 ธ.ค. 2569)</h3><span style="color:var(--ink2)">320 รายยังไม่ต่ออายุสำหรับปีถัดไป</span></div><a class="btn o" href="#notify-new" style="margin-left:auto">ส่งแจ้งเตือนต่ออายุ</a><a class="btn o" href="#members">ดูรายชื่อ</a></div>`;
+};
+const segBtns=(k)=>[['day','รายวัน'],['week','รายสัปดาห์'],['month','รายเดือน']].reverse().map(([v,t])=>`<button data-seg="${k}" data-v="${v}" aria-pressed="${S.dash[k.split('.')[1]]===v}">${t}</button>`).join('');
+
+P.members=()=>{
+  const cnt=k=>D.members.filter(m=>m.st===k).length;
+  const rows=D.members.filter(m=>(S.memTab==='all'||m.st===S.memTab)&&(!S.memQ||m.name.includes(S.memQ))).map(m=>`<tr><td class="b">${m.name}</td><td>${m.code||'รอออกรหัส'}</td><td>${m.co}</td><td>${m.yr}</td><td>${chip(m.st)}</td><td>${m.st==='p'?`<a class="btn o sm" href="#member-review?i=${m.i}">ตรวจสอบ</a>`:icons('member:'+m.i)}</td></tr>`);
+  return head('จัดการข้อมูลสมาชิก',{act:go('แพ็กเกจสมาชิก','packages','o')})+
+  `<div class="filters"><label class="fld"><span>ชื่อ-นามสกุล</span><input class="inp" id="memq" placeholder="ค้นหาชื่อ-นามสกุล" value="${esc(S.memQ)}"></label>${sel('สังกัดบริษัท',['ทั้งหมด','บริษัทประกันตัวอย่าง 1','บริษัทประกันตัวอย่าง 2','บริษัทประกันตัวอย่าง 3'])}${sel('ปีที่เป็นสมาชิก',['ทั้งหมด','2570','2569','2568'])}${sel('สถานะ',['ทั้งหมด','รออนุมัติ','ใช้งานอยู่','หมดอายุ'])}${searchBtn}${exportBtn()}</div>
+  <div class="card"><div class="tabs">${[['all','ทั้งหมด'],['p','รออนุมัติ'],['a','ใช้งานอยู่'],['x','หมดอายุ']].map(([k,t])=>`<button data-memtab="${k}" aria-pressed="${S.memTab===k}">${t}${k==='p'?`<b>${cnt('p')}</b>`:''}</button>`).join('')}</div><div id="memrows">${table(['ชื่อ - นามสกุล','รหัสสมาชิก','สังกัดบริษัท','ปีที่เป็นสมาชิก','สถานะ','การจัดการ'],rows)}</div></div>`;
+};
+const curMember=()=>D.members[+(S.p.i??0)]||D.members[0];
+P['member-review']=()=>{
+  const m=curMember(),appr=m.st==='a';
+  return head('ใบสมัครสมาชิก',{back:'members'})+(appr?okBanner('อนุมัติสมาชิกแล้ว',`ออกรหัสสมาชิก ${m.code} และส่งอีเมลแจ้ง ${m.name} เรียบร้อย`):'')+(S.p.req?okBanner('ส่งคำขอข้อมูลเพิ่มเติมแล้ว','ระบบส่งอีเมลถึง member.a@example.org และเปลี่ยนสถานะเป็น “รอข้อมูลเพิ่มเติม”'):'')+
+  `<div class="two"><div class="card"><div class="ph" style="margin-bottom:14px"><h1 style="font-size:20px">${m.name}</h1><div class="act">${S.p.req?chip('wait','รอข้อมูลเพิ่มเติม'):chip(m.st,appr?'อนุมัติแล้ว':null)}</div></div><div class="grid2">${ro('ปีที่สมัคร',m.yr)}${ro('หมายเลขโทรศัพท์','08X-XXX-XXXX')}${ro('อีเมล','member.a@example.org')}${ro('จังหวัด','กรุงเทพมหานคร')}${ro('เลขที่ใบอนุญาตตัวแทน / นายหน้า','XXXXXXXXXX')}${ro('สังกัดบริษัท',m.co)}${ro('ตำแหน่งงาน','ผู้จัดการหน่วย')}${ro('ผู้แนะนำสมาชิก','สมชาย ใจดี')}</div></div>
+  <div style="display:grid;gap:16px"><div class="card"><h3>การชำระเงิน</h3><b>ค่าสมาชิกรายปี 6,300 บาท</b><p style="color:var(--muted);margin:6px 0 10px;font-size:13px">โอนเมื่อ 25 พ.ย. 2569 · แนบหลักฐานแล้ว</p>${chip('wait','รอตรวจสอบยอด')}<p style="margin:12px 0 0"><a class="lnk" href="#pay-review">เปิดหน้าการชำระเงิน →</a></p></div>
+  <div class="card"><h3>รูปโปรไฟล์</h3><div class="photo"><img src="${A}profile-member.png" alt="รูปโปรไฟล์ผู้สมัคร (ตัวอย่าง)"></div></div></div></div>
+  <div class="abar"><a class="btn o" href="#members">ยกเลิก</a><div class="r">${appr?go('กลับไปรายการสมาชิก','members'):`<a class="btn o" href="#member-request?i=${m.i}">ขอข้อมูลเพิ่มเติม</a>${btn('อนุมัติสมาชิก',`data-approve="${m.i}"`)}`}</div></div>`;
+};
+P['member-request']=()=>{
+  const m=curMember();
+  return head(`ขอข้อมูลเพิ่มเติม · ${m.name}`,{back:`member-review?i=${m.i}`})+
+  `<div class="two"><div class="card"><h3>ข้อมูลที่ต้องการให้สมาชิกส่งเพิ่ม</h3><div style="display:grid;gap:14px">${sel('ประเภทข้อมูลที่ต้องการขอ',['เลขที่ใบอนุญาตไม่ถูกต้อง','เอกสารไม่ชัดเจน','รูปโปรไฟล์ไม่ตรงเกณฑ์','อื่น ๆ'])}${ta('ข้อความถึงสมาชิก','','กรุณาตรวจสอบเลขที่ใบอนุญาตตัวแทน / นายหน้า และอัปโหลดเอกสารเพิ่มเติม')}<div class="note" style="margin:0">ระบบจะส่งอีเมลถึง member.a@example.org และเปลี่ยนสถานะใบสมัครเป็น "รอข้อมูลเพิ่มเติม"</div></div></div>
+  <div style="display:grid;gap:16px"><div class="card"><h3>ข้อมูลผู้สมัคร</h3><div class="kv"><div><small>ชื่อ</small><b>${m.name}</b></div><div><small>อีเมล</small><b>member.a@example.org</b></div><div><small>เลขที่ใบอนุญาตตัวแทน / นายหน้า</small><b>XXXXXXXXXX</b></div><div><small>สังกัดบริษัท</small><b>${m.co}</b></div></div><div style="margin-top:12px">${chip('p')}</div></div><div class="card"><h3>เอกสารแนบ</h3><div class="drop">ตัวอย่างเอกสารที่สมาชิกแนบ</div></div></div></div>
+  <div class="abar"><a class="btn o" href="#member-review?i=${m.i}">ยกเลิก</a><div class="r"><a class="btn" href="#member-review?i=${m.i}&req=1">ส่งคำขอ</a></div></div>`;
+};
+P.packages=()=>head('แพ็กเกจสมาชิก',{back:'members',act:addBtn('เพิ่มแพ็กเกจ','data-dlg="package"')})+`<div class="card">${table(['ชื่อแพ็กเกจ','ราคา (บาท)','ระยะเวลา','วันหมดอายุ','สิทธิประโยชน์','สถานะ',''],D.packages.map((p,i)=>`<tr><td class="b">${esc(p.n)}</td><td>${esc(p.p)}</td><td>${esc(p.d)}</td><td>${esc(p.e)}</td><td style="max-width:260px">${esc(p.b)}</td><td>${chip(p.s)}</td><td>${icons('package:'+i)}</td></tr>`))}</div>`;
+
+P.payments=()=>head('การชำระเงินค่าสมาชิก',{act:exportBtn('ส่งออกข้อมูล')})+`<div class="stats"><div class="stat warn"><small>รอตรวจสอบ</small><b>${D.pays.filter(p=>p.s==='wait').length}</b></div><div class="stat"><small>ชำระแล้ว ปี 2569</small><b>1,480</b></div><div class="stat"><small>ยอดรับ (บาท) ปี 2569</small><b>9,324,000</b></div><div class="stat"><small>ยังไม่ต่ออายุ</small><b>320</b></div></div>
+<div class="filters"><label class="fld" style="max-width:320px;flex-basis:280px"><span>ค้นหา</span><input class="inp" placeholder="ชื่อสมาชิก หรือเลขที่อ้างอิง"></label>${sel('สถานะ',['ทั้งหมด','รอตรวจสอบ','ยืนยันแล้ว','ยอดไม่ครบ'])}${sel('ช่วงวันที่',['ทั้งหมด','30 วันล่าสุด','ปี 2569'])}${searchBtn}</div>
+<div class="card">${table(['เลขที่รายการ','สมาชิก','วันที่โอน','ยอด (บาท)','สถานะ','การจัดการ'],D.pays.map((p,i)=>`<tr><td class="b">${p.id}</td><td>${p.m}</td><td>${p.d}</td><td>${p.a}</td><td>${chip(p.s)}</td><td>${p.s==='wait'?`<a class="btn o sm" href="#pay-review?i=${i}">ตรวจสลิป</a>`:p.s==='ok'?`<a class="btn o sm" href="#receipt?i=${i}">ใบเสร็จ</a>`:`<a class="btn o sm" href="#pay-notify?i=${i}">แจ้งสมาชิก</a>`}</td></tr>`))}</div>`;
+const curPay=()=>D.pays[+(S.p.i??0)]||D.pays[0];
+const payInfo=p=>`<div class="kv"><div><small>สมาชิก</small><b>${p.m}</b></div><div><small>วันที่โอน</small><b>${p.d} · 14:32 น.</b></div><div><small>รายการ</small><b>ค่าสมาชิกรายปี</b></div><div><small>ช่องทางชำระ</small><b>โอนผ่านธนาคาร</b></div><div><small>ยอดที่ต้องชำระ (บาท)</small><b>6,300</b></div><div><small>ยอดที่โอน (บาท)</small><b>${p.a}</b></div><div><small>ธนาคารผู้โอน</small><b>ธนาคารตัวอย่าง</b></div><div><small>เลขที่อ้างอิง</small><b>REF-20261125-000${D.pays.indexOf(p)+1}</b></div></div>`;
+const slip=p=>`<div class="slip"><div class="ck">✓</div><b>โอนเงินสำเร็จ</b><div style="color:var(--muted);font-size:13px">${p.d} · 14:32 น.</div><div style="font-size:26px;font-weight:700;margin-top:8px">${p.a}.00 บาท</div><dl><dt>จาก</dt><dd>${p.m}</dd><dt>ไปยัง</dt><dd>สมาคมตัวอย่าง (GAMA)</dd><dt>ธนาคาร</dt><dd>ธนาคารตัวอย่าง</dd><dt>เลขที่อ้างอิง</dt><dd>REF-20261125-000${D.pays.indexOf(p)+1}</dd></dl><small style="display:block;color:var(--muted);margin-top:12px">ตัวอย่างสลิป · ข้อมูลจำลอง</small></div>`;
+P['pay-review']=()=>{
+  const p=curPay(),i=D.pays.indexOf(p),done=p.s==='ok',match=p.a==='6,300';
+  return head('ตรวจหลักฐานการชำระเงิน',{back:'payments'})+(done?okBanner('ยืนยันการชำระเงินแล้ว','ระบบออกใบเสร็จและส่งอีเมลถึงสมาชิกแล้ว'):'')+
+  `<div class="two"><div style="display:grid;gap:16px"><div class="card"><div class="ph" style="margin-bottom:14px"><h1 style="font-size:20px">${p.id}</h1><div class="act">${chip(p.s)}</div></div>${payInfo(p)}<div class="${match?'ok':'note'}" style="margin:16px 0 0">${match?'ผลตรวจยอด <span>ยอดโอนตรงกับยอดที่ต้องชำระ</span>':'ยอดโอนไม่ครบ · ขาดอีก 5,670 บาท'}</div></div>
+  <div class="card"><h3>ใบสมัครที่เกี่ยวข้อง</h3>ค่าสมาชิกรายปี 6,300 บาท · โอนเมื่อ ${p.d}<div style="margin:10px 0">${chip(done?'ok':'wait',done?'ยืนยันแล้ว':'รอยืนยัน')}</div><a class="lnk" href="#member-review?i=0">เปิดใบสมัครสมาชิก →</a></div></div>
+  <div class="card"><h3>หลักฐานการโอน (สลิป)</h3>${slip(p)}</div></div>
+  <div class="abar"><a class="btn o" href="#payments">ยกเลิก</a><div class="r">${done?go('ดูใบเสร็จรับเงิน',`receipt?i=${i}`):`<a class="btn o" href="#pay-notify?i=${i}">แจ้งสมาชิก</a>${btn('ยืนยันการชำระเงิน',`data-paycfm="${i}"`)}`}</div></div>`;
+};
+P['pay-notify']=()=>{
+  const p=curPay(),i=D.pays.indexOf(p);
+  return head('แจ้งสมาชิกเรื่องการชำระเงิน',{back:`pay-review?i=${i}`})+(S.p.sent?okBanner('แจ้งสมาชิกแล้ว',`ส่งอีเมลถึง ${p.m} เรียบร้อย · สถานะคงเป็น “ยอดไม่ครบ” จนกว่าสมาชิกจะชำระเพิ่ม`):'')+
+  `<div class="two"><div class="card"><h3>ข้อความถึงสมาชิก</h3><div style="display:grid;gap:14px">${sel('เรื่อง',['ยอดโอนไม่ครบ','สลิปไม่ชัดเจน','ไม่พบรายการโอน'])}${ta('ข้อความ','',`เรียน ${p.m}\nยอดโอนค่าสมาชิกรายปียังไม่ครบ กรุณาชำระเพิ่มอีก 5,670 บาท และแนบหลักฐานในระบบ`)}<div class="pick"><button aria-pressed="true">Email</button><button aria-pressed="false" data-toggle>SMS</button><button aria-pressed="false" data-toggle>LINE</button></div></div></div><div class="card"><h3>รายการ ${p.id}</h3>${payInfo(p)}</div></div>
+  <div class="abar"><a class="btn o" href="#pay-review?i=${i}">ยกเลิก</a><div class="r">${S.p.sent?go('กลับไปรายการชำระเงิน','payments'):go('ส่งแจ้งสมาชิก',`pay-notify?i=${i}&sent=1`)}</div></div>`;
+};
+P.receipt=()=>{
+  const p=curPay(),i=D.pays.indexOf(p);
+  return head('ใบเสร็จรับเงิน',{back:'payments'})+okBanner('ใบเสร็จเลขที่ RC-2569-000'+(i+1),`ออกให้ ${p.m} เมื่อ 3 ธ.ค. 2569 · พร้อมดาวน์โหลดหรือส่งอีเมล`)+
+  `<div class="two"><div style="display:grid;gap:16px"><div class="card"><div class="ph" style="margin-bottom:14px"><h1 style="font-size:20px">${p.id}</h1><div class="act">${chip('ok','ออกใบเสร็จแล้ว')}</div></div>${payInfo(p)}</div><div class="card"><h3>รายละเอียดใบเสร็จ</h3><p style="margin:0 0 4px">ยอดรวมสุทธิ 6,300 บาท (รวมภาษีมูลค่าเพิ่ม)</p><p style="margin:0 0 10px;color:var(--muted)">เลขที่อ้างอิงชำระเงิน ${p.id}</p>${chip('ok','ยืนยันยอดแล้ว')}<p style="margin:12px 0 0"><a class="lnk" href="#payments">เปิดรายการชำระเงิน →</a></p></div></div>
+  <div class="card"><h3>ตัวอย่างใบเสร็จ (PDF)</h3><div style="border:1px solid var(--line);border-radius:8px;padding:22px;font-size:13px;line-height:1.8"><b style="font-size:16px">ใบเสร็จรับเงิน</b><br>สมาคม GAMA Thailand<br>เลขที่ RC-2569-000${i+1} · 3 ธ.ค. 2569<hr style="border:0;border-top:1px solid var(--line)">ได้รับเงินจาก ${p.m}<br>ค่าสมาชิกรายปี 2570 ............ 6,300.00 บาท<hr style="border:0;border-top:1px solid var(--line)"><b>รวมทั้งสิ้น 6,300.00 บาท</b><br><span style="color:var(--muted)">ตัวอย่างใบเสร็จรับเงิน</span></div></div></div>
+  <div class="abar"><a class="btn o" href="#payments">กลับ</a><div class="r"><button class="btn o" data-toast="ส่งอีเมลใบเสร็จถึงสมาชิกแล้ว (ตัวอย่าง)">ส่งอีเมล</button><button class="btn" data-toast="ดาวน์โหลดไม่ทำงานใน Prototype">ดาวน์โหลด PDF</button></div></div>`;
+};
+
+P.events=()=>head('จัดการกิจกรรม',{act:`<a class="btn o" href="#event-group">ลงทะเบียนแบบกลุ่ม →</a>${go(IC.plus+'สร้างกิจกรรม','event-edit')}`})+(S.p.pub?okBanner('เผยแพร่กิจกรรมแล้ว','GAMA Leadership Forum 2027 แสดงบนหน้าเว็บไซต์และเปิดรับลงทะเบียน'):'')+
+`<div class="filters"><label class="fld"><span>ชื่อกิจกรรม</span><input class="inp" placeholder="ค้นหาชื่อกิจกรรม"></label>${sel('ช่วงวันที่',['ทั้งหมด','เดือนนี้','ไตรมาสนี้'])}${sel('สถานะ',['ทั้งหมด','เปิดรับสมัคร','ที่นั่งเต็ม','ฉบับร่าง'])}${searchBtn}</div>
+<div class="card">${table(['ชื่อกิจกรรม','วันที่','ผู้ลงทะเบียน','สถานะ','การจัดการ'],D.events.map((e,i)=>`<tr><td class="b">${e.n}</td><td>${e.d}</td><td>${e.r==null?'-':e.r+' / '+e.c}</td><td>${chip(e.s)}</td><td><div class="ia">${e.r==null?'<span style="color:var(--muted)">-</span>':`<a class="btn o sm" href="#event-reg?i=${i}">ดูรายชื่อ</a>`}<a class="ib" href="#event-edit?i=${i}" aria-label="แก้ไข">${IC.edit}</a></div></td></tr>`))}</div>`;
+P['event-edit']=()=>head('สร้างหรือแก้ไขกิจกรรม',{back:'events'})+`<div class="two"><div class="card"><h3>ข้อมูลกิจกรรม</h3><div class="grid2"><div class="span2">${inp('ชื่อกิจกรรม','','GAMA Leadership Forum 2027')}</div>${inp('วันที่','','15 ม.ค. 2570')}${inp('เวลา','','13:00 - 17:00 น.')}${inp('สถานที่','','กรุงเทพฯ')}${inp('จำนวนที่นั่ง','','200')}${sel('ประเภท',['สัมมนา · ออนไซต์','สัมมนา · ออนไลน์','อบรม'])}${sel('ค่าลงทะเบียน',['ฟรีสำหรับสมาชิก','มีค่าใช้จ่าย'])}<div class="span2">${ta('รายละเอียดและกำหนดการ','พิมพ์รายละเอียดกิจกรรม')}</div></div></div><div class="card"><h3>ภาพปก</h3><div class="drop" style="padding:60px 20px">ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์<br><small>1920 × 1080 px · JPG/PNG</small></div></div></div>
+<div class="abar"><a class="btn o" href="#events">ยกเลิก</a><div class="r"><button class="btn o" data-toast="บันทึกฉบับร่างแล้ว">บันทึกฉบับร่าง</button>${go('เผยแพร่กิจกรรม','events?pub=1')}</div></div>`;
+P['event-reg']=()=>{
+  const e=D.events[+(S.p.i??0)]||D.events[0],inN=D.regs.filter(r=>r.in).reduce((a,r)=>a+r.q,0);
+  return head(`${e.n} · ผู้ลงทะเบียน`,{back:'events',act:`<button class="btn" data-dlg="scan">${IC.qr}สแกน QR เช็คอิน</button>${exportBtn()}`})+
+  `<div class="stats"><div class="stat"><small>ลงทะเบียน</small><b>${e.r}</b></div><div class="stat"><small>เช็คอินแล้ว</small><b style="color:#0f6b55">${inN}</b></div><div class="stat"><small>ที่นั่งคงเหลือ</small><b>${e.c-e.r}</b></div></div>
+  <div class="card"><div class="note">สแกน QR จาก e-Ticket หรือค้นหาชื่อเพื่อเช็คอิน</div>${table(['ผู้เข้าร่วม','รหัสบัตร','จำนวน','สถานะ','การจัดการ'],D.regs.map((r,i)=>`<tr><td class="b">${r.n}</td><td>${r.t}</td><td>${r.q}</td><td>${r.in?chip('ok','เช็คอินแล้ว'):chip('n','ยังไม่เช็คอิน')}</td><td>${r.in?'<span style="color:var(--muted)">เช็คอิน 09:12 น.</span>':btn('เช็คอิน',`data-checkin="${i}"`,'o sm')}</td></tr>`))}</div>`;
+};
+P['event-group']=()=>head('ลงทะเบียนแบบกลุ่ม',{back:'events'})+`<div class="card">${table(['เลขที่กลุ่ม','กิจกรรม','ผู้ประสานงาน','จำนวน','สถานะ','QR'],D.groups.map((g,i)=>`<tr><td class="b">${g.id}</td><td>${g.e}</td><td>${g.c}</td><td>${g.q}</td><td>${chip(g.ok?'ok':'wait')}</td><td>${g.ok?btn('ส่ง QR อีกครั้ง','data-toast="ส่ง QR ให้ผู้ประสานงานอีกครั้งแล้ว"','o sm'):btn('ยืนยันยอดและออก QR',`data-grp="${i}"`,'sm')}</td></tr>`))}</div>`;
+
+P.awards=()=>head('ตรวจรูปผู้ได้รับรางวัล')+(S.p.saved?okBanner('บันทึกผลตรวจแล้ว',S.p.saved==='back'?'ส่งกลับให้สมาชิกแก้ไขพร้อมเหตุผลแล้ว':'อนุมัติรูปและแสดงบนโปรไฟล์รางวัลแล้ว'):'')+
+`<div class="filters"><label class="fld" style="max-width:320px;flex-basis:280px"><span>ค้นหา</span><input class="inp" placeholder="ชื่อสมาชิก หรือชื่อรางวัล"></label>${sel('สถานะ',['รอตรวจสอบ','อนุมัติแล้ว','ส่งกลับแก้ไข','ทั้งหมด'])}${sel('ปีรางวัล',['ทั้งหมด','2026','2025','2024'])}${searchBtn}</div>
+<div class="qcards">${D.photos.map((p,i)=>`<div class="qc"><div class="th"><img src="${A}${p.img}" alt=""></div><div class="tx"><b>${p.n}</b><small>${p.y} · ส่งเมื่อ 26 พ.ย. 2569</small></div><div class="r">${chip(p.s)}${p.s==='wait'?go('ตรวจรูป',`award-review?i=${i}`,'o sm'):''}</div></div>`).join('')}</div>`;
+P['award-review']=()=>{
+  const i=+(S.p.i??0),p=D.photos[i]||D.photos[0];
+  return head(`ตรวจรูป · ${p.n}`,{back:'awards'})+`<div class="two"><div class="card"><div class="photo" style="aspect-ratio:4/3;max-height:520px"><img src="${A}${p.img}" alt="รูปที่สมาชิกส่ง (ตัวอย่าง)"></div><p style="color:var(--muted);font-size:13px;margin:10px 0 0">ไฟล์ JPG · 2.4 MB · ผ่านเกณฑ์ขนาดไฟล์</p></div>
+  <div class="card"><h3>ข้อมูลรางวัล</h3><div class="kv" style="grid-template-columns:1fr"><div><small>ปีรางวัล</small><b>${p.y}</b></div><div><small>ประเภทรางวัล</small><b>ประเภทรางวัลตัวอย่าง</b></div><div><small>คำบรรยายภาพ</small><b>ชื่อ ตำแหน่ง และปีที่ได้รับรางวัล</b></div><div><small>รหัสสมาชิก</small><b>${p.code}</b></div><div><small>สังกัดบริษัท</small><b>${p.co}</b></div></div></div></div>
+  <div class="abar"><a class="btn o" href="#awards">ยกเลิก</a><div class="r">${btn('ส่งกลับแก้ไข',`data-dlg="sendback" data-i="${i}"`,'o')}${btn('อนุมัติรูป',`data-photo="${i}"`)}</div></div>`;
+};
+
+P.winners=()=>head('ฐานข้อมูลผู้ได้รับรางวัล',{act:`<button class="btn o" data-dlg="import">นำเข้าหลายรายการ</button>${addBtn('เพิ่มรางวัล','data-dlg="award"')}`})+
+`<div class="filters"><label class="fld"><span>ค้นหา</span><input class="inp" placeholder="ชื่อหรือบริษัท"></label>${sel('ปี',['ทั้งหมด','2026','2025'])}${sel('Tier',['ทั้งหมด',...D.tiers])}${sel('หมวดรางวัล',['ทุกหมวด',...D.cats.map(c=>c[0])])}${searchBtn}</div>
+<div class="card">${table(['ชื่อผู้ได้รับรางวัล','บริษัท','หมวดรางวัล','Tier','สถานะ','การจัดการ'],D.winners.map((w,i)=>`<tr><td class="b">${esc(w.n)}</td><td>${esc(w.co)}</td><td>${esc(w.c)}</td><td>${esc(w.t)}</td><td>${chip(w.s)}</td><td>${icons('winner:'+i)}</td></tr>`))}</div>`;
+P.tiers=()=>head('หมวดรางวัลและ Tier',{act:S.tierTab==='cat'?addBtn('เพิ่มหมวดรางวัล','data-dlg="cat"'):addBtn('เพิ่ม Tier','data-dlg="tier"')})+
+`<div class="card"><div class="tabs"><button data-tiertab="cat" aria-pressed="${S.tierTab==='cat'}">หมวดรางวัล <b style="background:#eef1f5;color:#475569">${D.cats.length}</b></button><button data-tiertab="tier" aria-pressed="${S.tierTab==='tier'}">Tier <b style="background:#eef1f5;color:#475569">${D.tiers.length}</b></button></div>
+${S.tierTab==='cat'?table(['ชื่อหมวดรางวัล','รหัสหมวด','คำอธิบาย','จำนวนรางวัล','สถานะ','การจัดการ'],D.cats.map((c,i)=>`<tr><td class="b">${esc(c[0])}</td><td>${c[1]}</td><td>${esc(c[2])}</td><td>${c[3]}</td><td>${chip('a')}</td><td>${icons('cat:'+i)}</td></tr>`)):table(['ลำดับ','ชื่อ Tier','จำนวนผู้ได้รับรางวัล','สถานะ','การจัดการ'],D.tiers.map((t,i)=>`<tr><td>${i+1}</td><td class="b">${esc(t)}</td><td>${[2,3,4,1,6,9,12,15,10,8][i]??0}</td><td>${chip('a')}</td><td>${icons('tier:'+i)}</td></tr>`))}</div>`;
+
+P.news=()=>head('จัดการข่าวสาร',{act:go(IC.plus+'เขียนข่าว','news-edit')})+(S.p.pub?okBanner('เผยแพร่ข่าวแล้ว','ข่าวแสดงบนหน้าแรกและหน้าข่าวสารของเว็บไซต์'):'')+
+`<div class="filters"><label class="fld"><span>ชื่อข่าว</span><input class="inp" placeholder="ค้นหาชื่อข่าว"></label>${sel('สถานะ',['ทั้งหมด','เผยแพร่','ฉบับร่าง'])}${searchBtn}</div>
+<div class="card">${table(['หัวข้อข่าว','หมวด','วันที่','สถานะ','การจัดการ'],D.news.map((n,i)=>`<tr><td class="b">${esc(n.t)}</td><td>${n.c}</td><td>${n.d}</td><td>${chip(n.s)}</td><td><div class="ia"><button class="ib" data-soon="ดูตัวอย่างข่าว">${IC.eye}</button><a class="ib" href="#news-edit?i=${i}">${IC.edit}</a><button class="ib del" data-del="news:${i}">${IC.del}</button></div></td></tr>`))}</div>`;
+P['news-edit']=()=>head('แก้ไขข่าว',{back:'news'})+`<div class="two"><div class="card"><div style="display:grid;gap:14px">${inp('หัวข้อข่าว','','หัวข้อข่าวตัวอย่างจากสมาคม GAMA Thailand')}${ta('คำโปรย','สรุปสาระสำคัญของข่าว')}<label class="fld"><span>เนื้อหา</span><div style="border:1px solid var(--in);border-radius:8px"><div style="display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--line)">${['B','I','U','H2','•','1.','🔗','🖼'].map(t=>`<button class="ib" type="button" style="width:30px;height:28px;font-weight:700">${t}</button>`).join('')}</div><textarea class="inp" style="border:0;min-height:220px" placeholder="พิมพ์เนื้อหาข่าว"></textarea></div></label></div></div>
+<div style="display:grid;gap:16px"><div class="card"><h3>การเผยแพร่</h3><div style="display:grid;gap:14px">${sel('หมวดข่าว',['ข่าวสมาคม','ข่าวกิจกรรม','ประกาศ'])}${inp('วันที่เผยแพร่','','27 พ.ย. 2569')}</div></div><div class="card"><h3>ภาพปก</h3><div class="drop">ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์</div></div></div></div>
+<div class="abar"><a class="btn o" href="#news">ยกเลิก</a><div class="r"><button class="btn o" data-toast="บันทึกฉบับร่างแล้ว">บันทึกฉบับร่าง</button>${go('เผยแพร่ข่าว','news?pub=1')}</div></div>`;
+
+P.learning=()=>head('จัดการ Learning Center',{act:go(IC.plus+'เพิ่มเนื้อหา','learning-edit')})+(S.p.pub?okBanner('บันทึกเนื้อหาแล้ว'):'')+
+`<div class="filters"><label class="fld"><span>ชื่อเนื้อหา</span><input class="inp" placeholder="ค้นหาชื่อเนื้อหา"></label>${sel('ประเภท',['ทั้งหมด','Video','Podcast','E-Journal','Classroom'])}${searchBtn}</div>
+<div class="card">${table(['ชื่อเนื้อหา','ประเภท','ผู้เข้าชมได้','เข้าชม','สถานะ','การจัดการ'],D.learn.map((l,i)=>`<tr><td class="b">${esc(l.t)}</td><td>${l.k}</td><td>${l.a}</td><td>${l.v}</td><td>${chip(l.s)}</td><td><div class="ia"><button class="ib" data-soon="ดูตัวอย่าง">${IC.eye}</button><a class="ib" href="#learning-edit?i=${i}">${IC.edit}</a><button class="ib del" data-del="learn:${i}">${IC.del}</button></div></td></tr>`))}</div>`;
+P['learning-edit']=()=>head('เพิ่มหรือแก้ไขเนื้อหา',{back:'learning'})+`<div class="two"><div class="card"><h3>ข้อมูลเนื้อหา</h3><div class="grid2"><div class="span2">${inp('ชื่อเนื้อหา','','กลยุทธ์สร้างทีมขายยุคใหม่','lt')}</div>${sel('ประเภท',['Video','Podcast','E-Journal','Classroom'],'lk')}${sel('ผู้เข้าชมได้',['เฉพาะสมาชิก','ทุกคน'],'la')}<div class="span2">${inp('ลิงก์หรือไฟล์','วางลิงก์วิดีโอ หรืออัปโหลดไฟล์')}</div><div class="span2">${ta('คำอธิบาย','พิมพ์คำอธิบายเนื้อหา','','ld')}</div></div></div>
+<div style="display:grid;gap:16px"><div class="card"><h3>ตัวอย่างบนหน้าสมาชิก</h3><div class="prev"><div class="im">▶</div><div class="bd"><div style="display:flex;gap:6px;margin-bottom:6px"><span class="chip c-b" id="pk">Video</span><span class="chip c-y" id="pa">เฉพาะสมาชิก</span></div><b id="pt">กลยุทธ์สร้างทีมขายยุคใหม่</b><br><small id="pd">คำอธิบายเนื้อหาจะแสดงที่นี่</small></div></div></div>
+<div class="card"><h3>การเผยแพร่</h3><div style="display:grid;gap:14px">${sel('สถานะ',['ฉบับร่าง','เผยแพร่'])}${inp('วันที่เผยแพร่','เลือกวันที่')}<small style="color:var(--muted)">ยังไม่เคยเผยแพร่ · แก้ไขล่าสุดโดย ผู้ดูแลระบบ</small></div></div></div></div>
+<div class="abar"><a class="btn o" href="#learning">ยกเลิก</a><div class="r">${go('บันทึก','learning?pub=1')}</div></div>`;
+
+P.sponsors=()=>head('สปอนเซอร์และแบนเนอร์')+`<div class="card" style="margin-bottom:16px"><div class="ch-h" style="margin-bottom:14px"><h3>แบนเนอร์หน้าแรก</h3><div style="margin-left:auto">${addBtn('เพิ่มแบนเนอร์','data-dlg="banner"')}</div></div>${table(['ข้อความแบนเนอร์','ลำดับ','ช่วงแสดงผล','สถานะ','การจัดการ'],D.banners.map((b,i)=>`<tr><td class="b">${esc(b.t)}</td><td>${b.o}</td><td>${esc(b.w)}</td><td>${chip(b.s)}</td><td>${icons('banner:'+i)}</td></tr>`))}</div>
+<div class="card"><div class="ch-h" style="margin-bottom:14px"><h3>ผู้สนับสนุน</h3><div style="margin-left:auto">${addBtn('เพิ่มผู้สนับสนุน','data-dlg="sponsor"')}</div></div>${table(['ชื่อผู้สนับสนุน','ระดับ','สัญญาถึง','สถานะ','การจัดการ'],D.sponsors.map((s,i)=>`<tr><td class="b">${esc(s.n)}</td><td>${s.l}</td><td>${s.e}</td><td>${chip(s.s)}</td><td>${icons('sponsor:'+i)}</td></tr>`))}</div>`;
+
+P.contact=()=>head('ข้อความจากฟอร์มติดต่อ')+`<div class="filters"><label class="fld" style="max-width:340px;flex-basis:300px"><span>ค้นหา</span><input class="inp" placeholder="ชื่อผู้ติดต่อ อีเมล หรือหัวข้อ"></label>${sel('สถานะ',['ทั้งหมด','รอตอบ','ตอบแล้ว'])}${searchBtn}</div>
+<div class="card">${table(['ผู้ติดต่อ','อีเมล','หัวข้อ','วันที่ส่ง','สถานะ','การจัดการ'],D.msgs.map((m,i)=>`<tr><td class="b">${m.n}</td><td>${m.e}</td><td>${m.t}</td><td>${m.d}</td><td>${m.s==='wait'?chip('wait','รอตอบ'):chip('ok','ตอบแล้ว')}</td><td><a class="btn o sm" href="#contact-reply?i=${i}">${m.s==='wait'?'ตอบกลับ':'ดูข้อความ'}</a></td></tr>`))}</div>`;
+P['contact-reply']=()=>{
+  const i=+(S.p.i??0),m=D.msgs[i]||D.msgs[0];
+  return head('ข้อความจากฟอร์มติดต่อ',{back:'contact'})+(m.s==='done'&&S.p.sent?okBanner('ส่งคำตอบแล้ว',`ส่งอีเมลตอบกลับถึง ${m.e} เรียบร้อย`):'')+
+  `<div class="split"><div class="card list" style="padding:0;overflow:hidden">${D.msgs.map((x,j)=>`<a href="#contact-reply?i=${j}" class="${j===i?'on':''}"><b>${x.n}</b><small>${x.t}</small>${x.s==='wait'?chip('wait','รอตอบ'):chip('ok','ตอบแล้ว')}</a>`).join('')}</div>
+  <div class="card"><h3 style="font-size:20px;margin-bottom:4px">${m.t}</h3><small style="color:var(--muted)">จาก ${m.n} · ${m.e} · ${m.d}</small><p style="margin:16px 0;padding:14px;background:#f6f8fb;border-radius:10px">${m.body}</p>
+  ${m.s==='done'?`<div class="note" style="background:#ecf9f3;border-color:#b7e4cf;color:#0f6b55">ตอบกลับแล้ว · ${esc(m.reply||'ส่งใบเสร็จรับเงินทางอีเมลเรียบร้อยครับ')}</div>`:`<form id="replyf" data-i="${i}">${ta('ข้อความตอบกลับ','พิมพ์คำตอบ','','reply')}<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" type="submit">ส่งคำตอบ</button></div></form>`}</div></div>`;
+};
+
+P.notify=()=>head('การแจ้งเตือน Email และ SMS',{act:go(IC.plus+'สร้างการแจ้งเตือน','notify-new')})+(S.p.sent?okBanner('สร้างการแจ้งเตือนแล้ว','ระบบจะส่งตามเวลาที่กำหนด'):'')+
+`<div class="stats"><div class="stat"><small>โควตาอีเมลต่อปี</small><b>2,000</b></div><div class="stat"><small>อีเมลคงเหลือ</small><b>${S.p.sent?'1,330':'1,650'}</b></div><div class="stat"><small>โควตา SMS ต่อปี</small><b>2,000</b></div><div class="stat"><small>SMS คงเหลือ</small><b>1,820</b></div></div>
+<div class="card"><div class="tabs">${[['history','ประวัติการส่ง'],['sched','ตั้งเวลาไว้'],['auto','ส่งอัตโนมัติ']].map(([k,t])=>`<button data-ntab="${k}" aria-pressed="${S.notifyTab===k}">${t}</button>`).join('')}</div>${table(['หัวข้อ','ช่องทาง','กลุ่มผู้รับ','จำนวน','สถานะ'],D.sends.filter(s=>S.notifyTab==='history'||(S.notifyTab==='sched'?s.s==='sched':s.c==='LINE')).map(s=>`<tr><td class="b">${s.t}</td><td>${s.c}</td><td>${s.g}</td><td>${s.n}</td><td>${chip(s.s)}</td></tr>`))}</div>`;
+P['notify-new']=()=>{
+  const n=320,left=1650;
+  return head('สร้างการแจ้งเตือน',{back:'notify'})+`<div class="two"><div class="card"><div style="display:grid;gap:14px"><label class="fld"><span>ช่องทาง</span><div class="pick">${['Email','SMS','LINE'].map(c=>`<button type="button" data-chan="${c}" aria-pressed="${!!S.ch[c]}">${c}</button>`).join('')}</div></label>${sel('กลุ่มผู้รับ',['สมาชิกใกล้หมดอายุ (320 ราย)','สมาชิกทั้งหมด (1,800 ราย)','ผู้ลงทะเบียน LAMP ASIA 2026 (258 ราย)'])}${inp('หัวข้อ','','เตือนต่ออายุสมาชิก')}${ta('ข้อความ','','สมาชิกของคุณจะหมดอายุ 31 ธ.ค. 2569')}${sel('เวลาส่ง',['ส่งทันที','ตั้งเวลา'])}</div></div>
+  <div class="card"><h3>ประมาณการใช้โควตา</h3><div style="display:grid;gap:10px">${S.ch.Email?`<div>อีเมล <b>${n}</b> จาก ${left.toLocaleString()} ที่เหลือ<br><small style="color:var(--muted)">คงเหลือหลังส่ง ${(left-n).toLocaleString()}</small></div>`:''}${S.ch.SMS?`<div>SMS <b>${n}</b> จาก 1,820 ที่เหลือ<br><small style="color:var(--muted)">คงเหลือหลังส่ง 1,500</small></div>`:''}${S.ch.LINE?'<div>LINE <b>ไม่ใช้โควตา</b><br><small style="color:var(--muted)">ส่งถึงสมาชิกที่เชื่อม LINE แล้วเท่านั้น</small></div>':''}${!S.ch.Email&&!S.ch.SMS&&!S.ch.LINE?'<span style="color:var(--muted)">เลือกอย่างน้อย 1 ช่องทาง</span>':''}</div></div></div>
+  <div class="abar"><a class="btn o" href="#notify">ยกเลิก</a><div class="r">${go('ยืนยันการส่ง','notify?sent=1')}</div></div>`;
+};
+
+P.tax=()=>head('E-Tax Invoice')+`<div class="stats"><div class="stat"><small>โควตา Transaction ต่อปี</small><b>2,500</b></div><div class="stat"><small>ออกแล้ว</small><b>${142+D.etax.filter(x=>x.s==='done').length-1}</b></div><div class="stat"><small>คงเหลือ</small><b>${2358-(D.etax.filter(x=>x.s==='done').length-1)}</b></div></div><div class="note">รอยืนยันจากสมาคม: บริการใดบ้างที่ออกใบกำกับภาษีได้</div>
+<div class="card">${table(['เลขที่เอกสาร','ผู้ซื้อ','รายการ','ยอด (บาท)','สถานะ','การจัดการ'],D.etax.map((x,i)=>`<tr><td class="b">${x.id}</td><td>${x.b}</td><td>${x.x}</td><td>${x.a}</td><td>${x.s==='done'?chip('done'):chip('wait','รอออกเอกสาร')}</td><td>${x.s==='done'?btn('ดูเอกสาร','data-soon="ดูเอกสาร E-Tax"','o sm'):go('ออกใบกำกับ',`tax-issue?i=${i}`,'sm')}</td></tr>`))}</div>`;
+P['tax-issue']=()=>{
+  const i=+(S.p.i??1),x=D.etax[i]||D.etax[1];
+  return head('ออกใบกำกับภาษี',{back:'tax'})+`<div class="two"><div class="card"><div class="grid2">${ro('ชื่อผู้ซื้อ',x.b)}${inp('เลขประจำตัวผู้เสียภาษี','X-XXXX-XXXXX-XX-X')}<div class="span2">${ta('ที่อยู่','ที่อยู่ตัวอย่าง')}</div>${ro('รายการ','ค่าสมาชิกรายปี 2570')}${ro('ยอดชำระ (บาท)','6,300')}${sel('ภาษีมูลค่าเพิ่ม',['รวม VAT 7% ในยอดชำระ','รอยืนยันวิธีคิด'])}</div></div>
+  <div class="card"><h3>สรุปยอดใบกำกับภาษี</h3><div class="kv" style="grid-template-columns:1fr auto;gap:10px"><small>อ้างอิงใบเสร็จ</small><b>RC-2569-0001</b><small>ยอดก่อนภาษี</small><b>5,887.85 บาท</b><small>ภาษีมูลค่าเพิ่ม 7%</small><b>412.15 บาท</b><small style="color:var(--ink);font-weight:600">ยอดรวมสุทธิ</small><b style="font-size:20px">6,300 บาท</b></div></div></div>
+  <div class="abar"><a class="btn o" href="#tax">ยกเลิก</a><div class="r">${btn('ออกใบกำกับภาษี',`data-etax="${i}"`)}</div></div>`;
+};
+
+P.line=()=>{
+  const c=D.chats[S.chat]||D.chats[0];
+  return head('LINE และแชท')+`<div class="tabs"><a href="#line" aria-current="page">แชท</a><a href="#line-verify">ยืนยันตัวตน LINE</a></div>
+  <div class="split"><div class="card list" style="padding:0;overflow:hidden">${D.chats.map((x,j)=>`<button data-chat="${j}" class="${j===S.chat?'on':''}"><b>${x.n}</b><small>${x.ch} · ${x.t}</small>${x.s==='wait'?chip('wait','รอตอบ'):chip('n',x.s)}</button>`).join('')}</div>
+  <div class="card"><h3>${c.n} · ${c.ch}${c.ch==='LINE'?' (ยืนยันตัวตนแล้ว)':''}</h3><div class="msgs" id="msgs">${c.log.map(([w,t])=>`<div class="bub ${w==='me'?'me':''}">${esc(t)}</div>`).join('')}</div><form id="chatf" style="display:flex;gap:10px"><input class="inp" id="chatin" placeholder="พิมพ์ข้อความตอบกลับ" aria-label="ข้อความ"><button class="btn">ส่ง</button></form></div></div>`;
+};
+P['line-verify']=()=>head('การยืนยันตัวตนผ่าน LINE')+`<div class="tabs"><a href="#line">แชท</a><a href="#line-verify" aria-current="page">ยืนยันตัวตน LINE</a></div><div class="stats"><div class="stat"><small>เชื่อมบัญชีแล้ว</small><b>1,120</b></div><div class="stat"><small>ยังไม่เชื่อม</small><b>680</b></div><div class="stat warn"><small>ต้องตรวจสอบ</small><b>${D.linev.filter(x=>x.s==='bad').length+2}</b></div></div>
+<div class="card">${table(['สมาชิก','รหัสสมาชิก','ชื่อบัญชี LINE','วันที่','สถานะ','การจัดการ'],D.linev.map((x,i)=>`<tr><td class="b">${x.n}</td><td>${x.c}</td><td>${x.l}</td><td>${x.d}</td><td>${x.s==='un'?chip('n','ยกเลิกแล้ว'):chip(x.s)}</td><td>${x.s==='ok'?btn('ยกเลิกการเชื่อม',`data-dlg="unlink" data-i="${i}"`,'o sm'):x.s==='bad'?btn('ตรวจสอบ',`data-dlg="lcheck" data-i="${i}"`,'sm'):'-'}</td></tr>`))}</div>`;
+
+P.perm=()=>head('จัดการสิทธิ์ผู้ใช้งาน',{act:S.permTab==='users'?addBtn('เพิ่มผู้ใช้งาน','data-dlg="user"'):go(IC.plus+'เพิ่มกลุ่มผู้ใช้งาน','perm-group')})+
+`<div class="card"><div class="tabs"><button data-ptab="users" aria-pressed="${S.permTab==='users'}">รายชื่อผู้ใช้งาน</button><button data-ptab="roles" aria-pressed="${S.permTab==='roles'}">กลุ่มผู้ใช้งาน</button></div>
+${S.permTab==='users'?table(['ชื่อผู้ใช้','อีเมล','บทบาท','สถานะ','การจัดการ'],D.users.map((u,i)=>`<tr><td class="b">${esc(u.n)}</td><td>${esc(u.e)}</td><td>${esc(u.r)}</td><td>${u.s==='on'?chip('a','ใช้งาน'):chip('invite')}</td><td>${i?icons('user:'+i):'<span style="color:var(--muted)">-</span>'}</td></tr>`)):table(['ชื่อกลุ่ม','คำอธิบาย','ผู้ใช้','การจัดการ'],D.roles.map((r,i)=>`<tr><td class="b">${esc(r.n)}</td><td>${esc(r.d)}</td><td>${r.u}</td><td><div class="ia"><a class="ib" href="#perm-group?i=${i}&view=1">${IC.eye}</a>${i?`<a class="ib" href="#perm-group?i=${i}">${IC.edit}</a>`:''}</div></td></tr>`))}</div>`;
+const PERM=[['สมาชิกและการเงิน',['สมาชิก','การชำระเงิน','ใบกำกับภาษี']],['กิจกรรมและรางวัล',['กิจกรรม','GAMA Awards','รายชื่อผู้ได้รับรางวัล','หมวดและ Tier']],['เนื้อหาและการติดต่อ',['ข่าวสารและ Learning Center','สปอนเซอร์และแบนเนอร์','ข้อความติดต่อ','LINE และแชท']],['ระบบ',['การแจ้งเตือน','จัดการสิทธิ์ผู้ใช้งาน']]];
+P['perm-group']=()=>{
+  const i=+(S.p.i??1),r=D.roles[i]||D.roles[1],view=!!S.p.view,own=PERM[Math.max(0,i-1)]?.[0];
+  return head(view?'ดูสิทธิ์กลุ่มผู้ใช้งาน':'แก้ไขสิทธิ์กลุ่มผู้ใช้งาน',{back:'perm'})+`<div class="card" style="margin-bottom:16px"><div class="grid2">${view?ro('ชื่อกลุ่ม',r.n)+ro('คำอธิบาย',r.d):inp('ชื่อกลุ่ม *','',r.n)+inp('คำอธิบาย *','',r.d)}</div></div>
+  <div class="card"><div class="ch-h" style="margin-bottom:12px"><h3>สิทธิ์การเข้าใช้งานระบบ</h3>${view?'':`<label class="chk" style="margin-left:auto"><input type="checkbox" id="pall">เลือกทั้งหมด</label>`}</div><div class="tw"><table class="t matrix"><thead><tr><th>เมนู</th><th>การเข้าถึง</th><th>เพิ่มข้อมูล</th><th>แก้ไขข้อมูล</th><th>ลบข้อมูล</th><th>ส่งออกข้อมูล</th></tr></thead><tbody>${PERM.map(([g,ms])=>`<tr class="grp"><td colspan="6">${g}</td></tr>`+ms.map(m=>`<tr><td>${m}</td>${[0,1,2,3,4].map(k=>{const on=i===0||(g===own&&k!==3);return `<td>${view?(on?'✓':'–'):`<input type="checkbox" class="pc" ${on?'checked':''} aria-label="${m}">`}</td>`}).join('')}</tr>`).join('')).join('')}</tbody></table></div></div>
+  <div class="abar"><a class="btn o" href="#perm">${view?'กลับ':'ยกเลิก'}</a><div class="r">${view?(i?go('แก้ไขสิทธิ์',`perm-group?i=${i}`):''):btn('บันทึก','data-toast="บันทึกสิทธิ์กลุ่มผู้ใช้งานแล้ว" data-after="perm"')}</div></div>`;
+};
+
+/* ---------- dialogs ---------- */
+const DL={
+ package:()=>[`เพิ่มแพ็กเกจสมาชิก`,`<div class="grid2">${inp('ชื่อแพ็กเกจ','เช่น Annual, Lifetime','','dn')}${inp('ราคา (บาท)','ระบุราคา เช่น 6,300','','dp')}${inp('ระยะเวลาสมาชิก','เช่น 1 ปี หรือ ตลอดชีพ','','dd')}${inp('วันหมดอายุ','เช่น 31 ธันวาคม ของทุกปี','','de')}<div class="span2">${sel('สถานะ',['ฉบับร่าง','เปิดรับสมัคร'],'ds')}</div><div class="span2">${ta('สิทธิประโยชน์','ระบุสิทธิประโยชน์ที่สมาชิกแพ็กเกจนี้ได้รับ','','db')}</div></div>`,'บันทึก'],
+ award:()=>[`เพิ่มรางวัล`,`<div class="tabs"><button aria-pressed="true">เพิ่มทีละราย</button><button data-dlg="import">นำเข้าหลายรายการ</button></div><div class="grid2"><div class="span2">${inp('สมาชิก (ผูกกับโปรไฟล์)','เลือกสมาชิก · ค้นหาชื่อหรือรหัส GM','','an')}</div>${sel('ปี',['2026','2025','2024'],'ay')}${sel('Tier',D.tiers,'at')}${sel('หมวดรางวัล',D.cats.map(c=>c[0]),'ac')}${sel('บริษัท',['บริษัทประกันตัวอย่าง 1','บริษัทประกันตัวอย่าง 2','บริษัทประกันตัวอย่าง 3'],'aco')}<div class="span2"><span style="display:block;font-weight:600;font-size:13px;margin-bottom:6px">ไฟล์ Certificate</span><div class="drop">อัปโหลด PDF</div></div></div>`,'บันทึก','w'],
+ import:()=>[`เพิ่มรางวัล`,`<div class="tabs"><button data-dlg="award">เพิ่มทีละราย</button><button aria-pressed="true">นำเข้าหลายรายการ</button></div><p style="margin:0 0 12px;color:var(--muted)">อัปโหลดไฟล์ Excel/CSV แล้วตรวจสอบก่อนเผยแพร่</p><span style="display:block;font-weight:600;font-size:13px;margin-bottom:6px">ไฟล์รายชื่อ</span><label class="drop" style="display:block;cursor:pointer"><input type="file" accept=".csv,.xlsx" hidden id="impf">เลือกไฟล์ Excel/CSV<br><small id="impn">ยังไม่ได้เลือกไฟล์</small></label><p style="margin:12px 0 0"><button class="lnk" data-toast="ดาวน์โหลดไม่ทำงานใน Prototype">ดาวน์โหลดเทมเพลต</button></p>`,'นำเข้า','w'],
+ cat:()=>[`เพิ่มหมวดรางวัล`,`<div style="display:grid;gap:14px">${inp('ชื่อหมวดรางวัล','เช่น Circle of Excellence','','cn')}${inp('รหัสหมวด','',`CAT-0${D.cats.length+1}`,'cc')}${ta('คำอธิบาย','ระบุคำอธิบายหมวดรางวัล','','cd')}${sel('สถานะ',['ใช้งานอยู่','ปิดใช้งาน'])}</div>`,'บันทึก'],
+ tier:()=>[`เพิ่ม Tier`,`<div style="display:grid;gap:14px">${inp('ชื่อ Tier','เช่น Gold','','tn')}${inp('ลำดับ','',String(D.tiers.length+1))}${sel('สถานะ',['ใช้งานอยู่','ปิดใช้งาน'])}</div>`,'บันทึก'],
+ banner:()=>[`เพิ่มแบนเนอร์`,`<div class="grid2"><div class="span2">${inp('ข้อความแบนเนอร์ *','เช่น ยกระดับผู้นำการขายสู่มาตรฐานสากล','','bt')}</div>${inp('เริ่มแสดง','','01 ธ.ค. 2569')}${inp('สิ้นสุด','','ตลอดเวลา','bw')}${inp('ลำดับการแสดง','',String(D.banners.length+1))}${sel('สถานะ',['แสดงอยู่','ซ่อน'])}<div class="span2">${inp('ลิงก์ปลายทาง','https://')}</div><div class="span2"><span style="display:block;font-weight:600;font-size:13px;margin-bottom:6px">รูปแบนเนอร์</span><div class="drop">ลากไฟล์มาวาง หรือคลิกเพื่อเลือกไฟล์<br><small>ขนาดแนะนำ 1920 × 600 px · JPG หรือ PNG ไม่เกิน 2 MB</small></div></div></div>`,'บันทึก','w'],
+ sponsor:()=>[`เพิ่มผู้สนับสนุน`,`<div class="grid2"><div class="span2">${inp('ชื่อผู้สนับสนุน *','ชื่อบริษัท','','sn')}</div>${sel('ระดับ',['Platinum','Gold','Silver','Blue'],'sl')}${inp('สัญญาถึง','','31 ธ.ค. 2570','se')}<div class="span2">${inp('ลิงก์เว็บไซต์','https://')}</div><div class="span2"><span style="display:block;font-weight:600;font-size:13px;margin-bottom:6px">โลโก้</span><div class="drop">PNG พื้นหลังโปร่งใส · ไม่เกิน 1 MB</div></div></div>`,'บันทึก','w'],
+ user:()=>[`เพิ่มผู้ใช้งาน`,`<div style="display:grid;gap:14px">${inp('ชื่อ - นามสกุล','ชื่อเจ้าหน้าที่','','un')}${inp('อีเมล','name@example.org','','ue','email')}${sel('บทบาท',D.roles.slice(1).map(r=>r.n),'ur')}<div class="note" style="margin:0">ขอบเขตสิทธิ์: สมาชิก การชำระเงิน และใบกำกับภาษี · ระบบส่งอีเมลเชิญให้ผู้ใช้ตั้งค่าบัญชีเอง</div></div>`,'ส่งคำเชิญ'],
+ sendback:(i)=>[`ส่งกลับแก้ไข · ${D.photos[i].n}`,`<span style="display:block;font-weight:600;font-size:13px;margin-bottom:8px">เหตุผลที่ส่งกลับ</span><div class="pick" style="margin-bottom:14px">${['ภาพไม่คมชัด','การแต่งกายไม่ตรงเกณฑ์','ข้อมูลไม่ครบ'].map((t,k)=>`<button type="button" data-toggle aria-pressed="${!k}">${t}</button>`).join('')}</div>${ta('ข้อความถึงสมาชิก','','ภาพไม่คมชัด กรุณาอัปโหลดไฟล์ความละเอียดสูงขึ้น')}`,'ส่งกลับ'],
+ scan:()=>[`สแกน QR เช็คอิน`,`<div class="scan"></div><p style="text-align:center;color:var(--muted);margin:14px 0 0">หันกล้องไปที่ QR บน e-Ticket ของผู้เข้าร่วม<br><small>Prototype: กด “จำลองการสแกน” เพื่อเช็คอินผู้ลงทะเบียนคนถัดไป</small></p>`,'จำลองการสแกน'],
+ unlink:(i)=>[`ยืนยันยกเลิกการเชื่อม`,`<p style="margin:0">ยกเลิกการเชื่อมบัญชี LINE “${D.linev[i].l}” ของ <b>${D.linev[i].n}</b> ใช่หรือไม่? สมาชิกจะต้องยืนยันตัวตนใหม่ผ่าน LINE</p>`,'ยกเลิกการเชื่อม','','red'],
+ lcheck:(i)=>[`ตรวจสอบข้อมูล LINE`,`<div class="kv"><div><small>ข้อมูลในระบบ</small><b>${D.linev[i].n} · ${D.linev[i].c}</b></div><div><small>ข้อมูลจาก LINE</small><b>${D.linev[i].l}</b></div><div><small>เบอร์โทรในระบบ</small><b>08X-XXX-1234</b></div><div><small>เบอร์โทรที่กรอกใน LINE</small><b style="color:#b42318">08X-XXX-9876</b></div></div><div class="note" style="margin:14px 0 0">เบอร์โทรไม่ตรงกัน · ตรวจสอบกับสมาชิกก่อนยืนยัน</div>`,'ยืนยันการเชื่อม'],
+ del:(k)=>[`ยืนยันการลบ`,`<p style="margin:0">ต้องการลบรายการนี้ใช่หรือไม่? การลบไม่สามารถย้อนกลับได้</p>`,'ลบ','','red']
+};
+function openDlg(name,arg){
+  const r=DL[name](arg);DLG={name,arg};
+  $('#dlg')?.remove();
+  const el=document.createElement('div');el.className='ov';el.id='dlg';
+  el.innerHTML=`<div class="dlg ${r[3]||''}" role="dialog" aria-modal="true" aria-label="${esc(r[0])}"><header><h2>${r[0]}</h2><button data-close aria-label="ปิด">×</button></header>${r[1]}<footer><button class="btn o" data-close>ยกเลิก</button><button class="btn ${r[4]||''}" data-ok>${r[2]}</button></footer></div>`;
+  document.body.appendChild(el);
+  const f=el.querySelector('input:not([type=file]),select,textarea');if(f)f.focus();
+}
+const closeDlg=()=>{$('#dlg')?.remove();DLG=null};
+const v=id=>(document.getElementById(id)?.value||'').trim();
+function okDlg(){
+  const {name,arg}=DLG;
+  if(name==='package'){D.packages.push({n:v('dn')||'แพ็กเกจใหม่',p:v('dp')||'-',d:v('dd')||'-',e:v('de')||'-',b:v('db')||'-',s:v('ds')==='เปิดรับสมัคร'?'open':'draft'});toast('เพิ่มแพ็กเกจแล้ว')}
+  else if(name==='award'){D.winners.unshift({n:v('an')||'ผู้ได้รับรางวัลใหม่ (ตัวอย่าง)',co:v('aco'),c:v('ac'),t:v('at'),y:v('ay'),s:'draft'});toast('เพิ่มรางวัลเป็นฉบับร่างแล้ว')}
+  else if(name==='import'){toast('นำเข้า 12 รายการ · รอตรวจสอบก่อนเผยแพร่ (ตัวอย่าง)')}
+  else if(name==='cat'){D.cats.push([v('cn')||'หมวดรางวัลใหม่',v('cc'),v('cd')||'-',0]);toast('เพิ่มหมวดรางวัลแล้ว')}
+  else if(name==='tier'){D.tiers.push(v('tn')||'Tier ใหม่');toast('เพิ่ม Tier แล้ว')}
+  else if(name==='banner'){D.banners.push({t:v('bt')||'แบนเนอร์ใหม่',o:D.banners.length+1,w:v('bw')||'ตลอดเวลา',s:'on'});toast('เพิ่มแบนเนอร์แล้ว')}
+  else if(name==='sponsor'){D.sponsors.push({n:v('sn')||'ผู้สนับสนุนใหม่',l:v('sl'),e:v('se'),s:'on'});toast('เพิ่มผู้สนับสนุนแล้ว')}
+  else if(name==='user'){D.users.push({n:v('un')||'เจ้าหน้าที่ใหม่',e:v('ue')||'new@example.org',r:'เจ้าหน้าที่'+v('ur'),s:'invite'});toast('ส่งอีเมลเชิญผู้ใช้งานแล้ว')}
+  else if(name==='sendback'){D.photos[arg].s='back';closeDlg();location.hash='awards?saved=back';return}
+  else if(name==='scan'){const r=D.regs.find(x=>!x.in);if(r){r.in=true;toast(`เช็คอิน ${r.n} แล้ว`);closeDlg();render(true);openDlg('scan');return}toast('ผู้ลงทะเบียนเช็คอินครบแล้ว')}
+  else if(name==='unlink'){D.linev[arg].s='un';toast('ยกเลิกการเชื่อมบัญชี LINE แล้ว')}
+  else if(name==='lcheck'){D.linev[arg].s='ok';toast('ยืนยันการเชื่อมบัญชี LINE แล้ว')}
+  else if(name==='del'){const [k,i]=arg.split(':');const map={member:'members',package:'packages',winner:'winners',cat:'cats',tier:'tiers',news:'news',learn:'learn',banner:'banners',sponsor:'sponsors',user:'users'};const arr=D[map[k]];if(arr){arr.splice(+i,1);if(k==='member')arr.forEach((m,j)=>m.i=j)}toast('ลบรายการแล้ว')}
+  closeDlg();render(true);
+}
+
+/* ---------- charts ---------- */
+function drawCharts(){
+  document.querySelectorAll('[data-chart]').forEach(fig=>{
+    const W=fig.clientWidth,H=fig.clientHeight,L=34,R=8,T=10,B=24,iw=W-L-R,ih=H-T-B,k=fig.dataset.chart;
+    const cfg={line:[CH.members,250,50],area:[CH.visit,40,10],bar:[CH.pays,0.8,0.2],stack:[CH.apps.map(a=>a[0]+a[1]),200,50]}[k];
+    const [vals,max,step]=cfg,x=i=>L+iw*(i+.5)/12,y=val=>T+ih*(1-val/max);
+    let g='';
+    for(let t=0;t<=max+1e-9;t+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="#e6ebf2"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${+t.toFixed(1)}</text>`}
+    MON.forEach((m,i)=>{g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`});
+    const bw=Math.min(22,iw/12*.5);
+    if(k==='line'||k==='area'){const pts=vals.map((v2,i)=>`${x(i)},${y(v2)}`).join(' ');if(k==='area')g+=`<polygon points="${x(0)},${y(0)} ${pts} ${x(11)},${y(0)}" fill="#e2e7ee"/>`;g+=`<polyline points="${pts}" fill="none" stroke="#0b2545" stroke-width="2"/>`+vals.map((v2,i)=>`<circle cx="${x(i)}" cy="${y(v2)}" r="4" fill="#fff" stroke="#0b2545" stroke-width="2"/>`).join('')}
+    else if(k==='bar'){g+=vals.map((v2,i)=>`<rect x="${x(i)-bw/2}" y="${y(v2)}" width="${bw}" height="${y(0)-y(v2)}" rx="3" fill="#0b2545"/>`).join('')}
+    else{g+=CH.apps.map(([a,b],i)=>`<rect x="${x(i)-bw/2}" y="${y(a)}" width="${bw}" height="${y(0)-y(a)}" fill="#0b2545"/><rect x="${x(i)-bw/2}" y="${y(a+b)}" width="${bw}" height="${y(a)-y(a+b)}" rx="2" fill="#d6b36a"/>`).join('')}
+    g+=vals.map((v2,i)=>`<rect class="hit" data-i="${i}" x="${L+iw*i/12}" y="${T}" width="${iw/12}" height="${ih}" fill="transparent"/>`).join('');
+    fig.innerHTML=`<svg>${g}</svg><div class="tip"></div>`;
+    const tip=fig.querySelector('.tip');
+    fig.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mouseenter',()=>{const i=+h.dataset.i,val=vals[i];tip.innerHTML=k==='stack'?`<b>${MON[i]} 69 · ${val} ใบสมัคร</b><br>อนุมัติแล้ว ${CH.apps[i][0]} · ไม่ผ่าน ${CH.apps[i][1]}`:k==='bar'?`<b>${MON[i]} 69</b><br>ยอดชำระ ฿${Math.round(val*1e6).toLocaleString()}`:k==='area'?`<b>${MON[i]} 69</b><br>ผู้เข้าชม ${(val*1000).toLocaleString()} ครั้ง`:`<b>${MON[i]} 2569</b><br>สมาชิกใหม่: ${val} ราย`;tip.style.left=x(i)+'px';tip.style.top=(k==='stack'?y(val):y(val))+'px';tip.style.opacity=1});h.addEventListener('mouseleave',()=>tip.style.opacity=0)});
+  });
+}
+const ro2=new ResizeObserver(()=>drawCharts());
+
+/* ---------- render ---------- */
+function parse(){const [r,q]=location.hash.slice(1).split('?');const p={};new URLSearchParams(q||'').forEach((v2,k)=>p[k]=v2);return [r,p]}
+function render(keep){
+  const root=$('#root');
+  if(!S.auth||S.route==='login'){root.innerHTML=P.login();return}
+  const act=PARENT[S.route]||S.route;
+  const prevTop=keep?($('.main')?.scrollTop||0):0;
+  root.innerHTML=`<div class="app ${S.collapsed?'collapsed':''}"><div class="brand"><img src="${A}logo-dark.svg" width="151" height="44" alt="GAMA Global Thailand"></div>
+  <header class="top"><button class="tg" data-collapse aria-label="ย่อ/ขยายเมนู"><img src="${A}menu.svg" alt=""></button><span class="role">Super Admin</span><div class="who"><div class="av">ผ</div><span>ผู้ดูแลระบบ</span></div></header>
+  <nav class="side">${NAV.map(([r,t,i])=>`<a href="#${r}" class="${act===r?'on':''}" title="${t}"><img src="${A}${i}.svg" alt=""><span>${t}</span></a>`).join('')}<div class="sp"></div><a href="#login" data-logout title="ออกจากระบบ"><img src="${A}m-logout.svg" alt=""><span>ออกจากระบบ</span></a><div class="cp">v1.0.0 - Copyright © 2026<br>Clicknext Co.,Ltd.</div></nav>
+  <main class="main"><div class="pg page">${(P[S.route]||P.dashboard)()}</div></main></div>`;
+  const m=$('.main');m.scrollTop=prevTop;
+  ro2.disconnect();document.querySelectorAll('[data-chart]').forEach(f=>ro2.observe(f));
+  const lt=$('#lt');if(lt){const up=()=>{$('#pt').textContent=v('lt')||'ชื่อเนื้อหา';$('#pk').textContent=v('lk');$('#pa').textContent=v('la');$('#pd').textContent=v('ld')||'คำอธิบายเนื้อหาจะแสดงที่นี่'};['lt','lk','la','ld'].forEach(id=>{const e=document.getElementById(id);e.addEventListener('input',up);e.addEventListener('change',up)})}
+  const msgs=$('#msgs');if(msgs)msgs.scrollTop=1e6;
+}
+function route(){
+  const [r,p]=parse();S.p=p;
+  if(r==='login'){S.auth=false;S.route='login';render();return}
+  S.route=P[r]?r:'dashboard';
+  if(!S.auth){S.next=S.route;S.route='login'}
+  closeDlg();render();
+}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2300)}
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='dlg'){closeDlg();return}
+  const el=e.target.closest('button,a');if(!el)return;
+  const d=el.dataset;
+  if(el.hasAttribute('data-close')||(e.target.id==='dlg')){closeDlg();return}
+  if(el.hasAttribute('data-ok')){okDlg();return}
+  if(el.hasAttribute('data-full')){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}return}
+  if(d.dlg){e.preventDefault();openDlg(d.dlg,d.i!=null?+d.i:undefined);return}
+  if(d.del){openDlg('del',d.del);return}
+  if(el.hasAttribute('data-soon')){e.preventDefault();toast(`“${d.soon||el.textContent.trim()}” เป็นตัวอย่างใน Prototype`);return}
+  if(d.toast){toast(d.toast);if(d.after)location.hash=d.after;return}
+  if(el.hasAttribute('data-collapse')){S.collapsed=!S.collapsed;$('.app').classList.toggle('collapsed',S.collapsed);setTimeout(drawCharts,50);return}
+  if(el.hasAttribute('data-logout')){S.auth=false;toast('ออกจากระบบแล้ว');return}
+  if(d.memtab){S.memTab=d.memtab;render(true);return}
+  if(d.tiertab){S.tierTab=d.tiertab;render(true);return}
+  if(d.ptab){S.permTab=d.ptab;render(true);return}
+  if(d.ntab){S.notifyTab=d.ntab;render(true);return}
+  if(d.seg){const k=d.seg.split('.')[1];S.dash[k]=d.v;el.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));return}
+  if(d.chat){S.chat=+d.chat;render(true);return}
+  if(d.chan){S.ch[d.chan]=!S.ch[d.chan];render(true);return}
+  if(el.hasAttribute('data-toggle')){el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');return}
+  if(d.approve!=null){const m=D.members[+d.approve];m.st='a';m.code='GM-'+String(7+ +d.approve).padStart(5,'0');toast('อนุมัติสมาชิกแล้ว');render(true);return}
+  if(d.paycfm!=null){D.pays[+d.paycfm].s='ok';toast('ยืนยันการชำระเงินแล้ว');render(true);return}
+  if(d.checkin!=null){D.regs[+d.checkin].in=true;toast(`เช็คอิน ${D.regs[+d.checkin].n} แล้ว`);render(true);return}
+  if(d.grp!=null){D.groups[+d.grp].ok=true;toast(`ออก QR ${D.groups[+d.grp].q} ใบและส่งให้ผู้ประสานงานแล้ว`);render(true);return}
+  if(d.photo!=null){D.photos[+d.photo].s='appr';location.hash='awards?saved=ok';return}
+  if(d.etax!=null){D.etax[+d.etax].s='done';toast('ออกใบกำกับภาษีอิเล็กทรอนิกส์แล้ว');location.hash='tax';return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='memq'){S.memQ=e.target.value;const rows=D.members.filter(m=>(S.memTab==='all'||m.st===S.memTab)&&(!S.memQ||m.name.includes(S.memQ)));const box=$('#memrows');const tmp=P.members();const doc=new DOMParser().parseFromString(tmp,'text/html');box.innerHTML=doc.querySelector('#memrows').innerHTML;void rows}
+  if(e.target.id==='pall'){document.querySelectorAll('.pc').forEach(c=>c.checked=e.target.checked)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='impf'){const n=e.target.files[0];$('#impn').textContent=n?n.name:'ยังไม่ได้เลือกไฟล์'}});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='loginf'){S.auth=true;toast('เข้าสู่ระบบแล้ว');const n=S.next&&S.next!=='login'?S.next:'dashboard';S.next=null;if(location.hash.slice(1).split('?')[0]===n){S.route=n;render()}else location.hash=n;return}
+  if(f.id==='replyf'){const i=+f.dataset.i,txt=v('reply');D.msgs[i].s='done';D.msgs[i].reply=txt||'ขอบคุณที่ติดต่อมา เจ้าหน้าที่จะส่งรายละเอียดทางอีเมลครับ';location.hash=`contact-reply?i=${i}&sent=1`;return}
+  if(f.id==='chatf'){const t=v('chatin');if(!t)return;D.chats[S.chat].log.push(['me',t]);D.chats[S.chat].s='แอดมิน';render(true);return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DLG)closeDlg()});
+addEventListener('hashchange',route);
+route();
+}
+</script>
