@@ -86,6 +86,8 @@ select.inp{appearance:none;background:#fff url(assets/chev-down.svg) right 12px 
 .span2{grid-column:1/-1}
 .filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .filters .fld{flex:1 1 180px;max-width:240px}
+.filters.mf .fld{max-width:none}
+.filters.mf .btn{height:42px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:600;font-size:12.5px;white-space:nowrap}
 .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .c-y{background:#fdf3d0;color:#8a6100}.c-g{background:#dcf3ec;color:#0f6b55}.c-r{background:#fde4e2;color:#b42318}.c-b{background:#e4efff;color:#1d4f91}.c-n{background:#eef1f5;color:#475569}
@@ -345,9 +347,9 @@ const segBtns=(k)=>[['day','รายวัน'],['week','รายสัปด�
 P.members=()=>{
   const cnt=k=>D.members.filter(m=>m.st===k).length;
   const rows=D.members.filter(m=>(S.memTab==='all'||m.st===S.memTab)&&(!S.memQ||m.name.includes(S.memQ))).map(m=>`<tr><td class="b">${m.name}</td><td>${m.code||'รอออกรหัส'}</td><td>${m.co}</td><td>${m.yr}</td><td>${chip(m.st)}</td><td>${m.st==='p'?`<a class="btn o sm" href="#member-review?i=${m.i}">ตรวจสอบ</a>`:icons('member:'+m.i)}</td></tr>`);
-  return head('จัดการข้อมูลสมาชิก',{act:go('แพ็กเกจสมาชิก','packages','o')})+
-  `<div class="filters"><label class="fld"><span>ชื่อ-นามสกุล</span><input class="inp" id="memq" placeholder="ค้นหาชื่อ-นามสกุล" value="${esc(S.memQ)}"></label>${sel('สังกัดบริษัท',['ทั้งหมด','บริษัทประกันตัวอย่าง 1','บริษัทประกันตัวอย่าง 2','บริษัทประกันตัวอย่าง 3'])}${sel('ปีที่เป็นสมาชิก',['ทั้งหมด','2570','2569','2568'])}${sel('สถานะ',['ทั้งหมด','รออนุมัติ','ใช้งานอยู่','หมดอายุ'])}${searchBtn}${exportBtn()}</div>
-  <div class="card"><div class="tabs">${[['all','ทั้งหมด'],['p','รออนุมัติ'],['a','ใช้งานอยู่'],['x','หมดอายุ']].map(([k,t])=>`<button data-memtab="${k}" aria-pressed="${S.memTab===k}">${t}${k==='p'?`<b>${cnt('p')}</b>`:''}</button>`).join('')}</div><div id="memrows">${table(['ชื่อ - นามสกุล','รหัสสมาชิก','สังกัดบริษัท','ปีที่เป็นสมาชิก','สถานะ','การจัดการ'],rows)}</div></div>`;
+  return head('จัดการข้อมูลสมาชิก')+
+  `<div class="filters mf"><label class="fld"><span>ชื่อ-นามสกุล</span><input class="inp" id="memq" placeholder="ค้นหาชื่อ-นามสกุล" value="${esc(S.memQ)}"></label>${sel('สังกัดบริษัท',['ทั้งหมด','บริษัทประกันตัวอย่าง 1','บริษัทประกันตัวอย่าง 2','บริษัทประกันตัวอย่าง 3'])}${sel('ปีที่เป็นสมาชิก',['ทั้งหมด','2570','2569','2568'])}<label class="fld"><span>สถานะ</span><select class="inp" id="memst">${[['all','ทั้งหมด'],['p','รออนุมัติ'],['a','ใช้งานอยู่'],['x','หมดอายุ']].map(([k,t])=>`<option value="${k}" ${S.memTab===k?'selected':''}>${t}</option>`).join('')}</select></label>${searchBtn}${exportBtn()}</div>
+  <div class="card"><div id="memrows">${table(['ชื่อ - นามสกุล','รหัสสมาชิก','สังกัดบริษัท','ปีที่เป็นสมาชิก','สถานะ','การจัดการ'],rows)}</div></div>`;
 };
 const curMember=()=>D.members[+(S.p.i??0)]||D.members[0];
 P['member-review']=()=>{
@@ -614,7 +616,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='memq'){S.memQ=e.target.value;const rows=D.members.filter(m=>(S.memTab==='all'||m.st===S.memTab)&&(!S.memQ||m.name.includes(S.memQ)));const box=$('#memrows');const tmp=P.members();const doc=new DOMParser().parseFromString(tmp,'text/html');box.innerHTML=doc.querySelector('#memrows').innerHTML;void rows}
   if(e.target.id==='pall'){document.querySelectorAll('.pc').forEach(c=>c.checked=e.target.checked)}
 });
-document.addEventListener('change',e=>{if(e.target.id==='impf'){const n=e.target.files[0];$('#impn').textContent=n?n.name:'ยังไม่ได้เลือกไฟล์'}});
+document.addEventListener('change',e=>{if(e.target.id==='memst'){S.memTab=e.target.value;render(true);return}if(e.target.id==='impf'){const n=e.target.files[0];$('#impn').textContent=n?n.name:'ยังไม่ได้เลือกไฟล์'}});
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='loginf'){S.auth=true;toast('เข้าสู่ระบบแล้ว');const n=S.next&&S.next!=='login'?S.next:'dashboard';S.next=null;if(location.hash.slice(1).split('?')[0]===n){S.route=n;render()}else location.hash=n;return}
