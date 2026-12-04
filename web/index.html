@@ -367,8 +367,8 @@ a{color:inherit;text-decoration:none}
 .mem{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;text-align:center;padding-bottom:16px}
 .mem .ph{background:#e2e5ea;height:186px;display:flex;justify-content:center}
 .mem .ph img{width:186px;height:186px;object-fit:cover}
-.mem b{display:block;margin:13px 8px 4px;font-size:20px;line-height:1.4;color:var(--navy)}
-.mem span{display:block;margin:0 10px;color:var(--muted);font-size:16px;line-height:1.36}
+.board .mem b{display:block;margin:13px 8px 4px;font-size:20px;line-height:1.4;color:var(--navy)}
+.board .mem span{display:block;margin:0 10px;color:var(--muted);font-size:16px;line-height:1.36}
 .org-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .org-h a{color:var(--blue);font-weight:700;font-size:17px}
 .org-top{width:min(328px,100%);margin:48px auto 0;background:var(--navy);color:#fff;border-radius:11px;text-align:center;font-weight:700;font-size:23px;padding:13px}
@@ -384,7 +384,7 @@ a{color:inherit;text-decoration:none}
 .org-wm{position:absolute;left:-10px;top:120px;width:clamp(120px,15cqi,296px);height:auto;pointer-events:none}
 @container site (max-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container site (max-width:900px){.intro,.vmv{grid-template-columns:1fr}.intro .pic{order:-1}.org-row{grid-template-columns:1fr;padding-top:24px}.org-row::before,.org-row::after,.org-box::before{display:none}.org-top{margin-top:28px}.org-wm{display:none}}
-@container site (max-width:640px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mem .ph{height:150px}.mem .ph img{width:150px;height:150px}.mem b{font-size:15px}.mem span{font-size:13px}.pres{grid-template-columns:1fr}.pres .ph img{width:200px;height:200px}.pres .tx{padding:22px 22px 26px}.ahead .eb::before,.ahead .eb::after{width:30px}.org-box ul{font-size:16px}}
+@container site (max-width:640px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mem .ph{height:150px}.mem .ph img{width:150px;height:150px}.board .mem b{font-size:15px}.board .mem span{font-size:13px}.pres{grid-template-columns:1fr}.pres .ph img{width:200px;height:200px}.pres .tx{padding:22px 22px 26px}.ahead .eb::before,.ahead .eb::after{width:30px}.org-box ul{font-size:16px}}
 /* ---------- awards page ---------- */
 .awh{position:relative;overflow:hidden;background:#f9fbfd;min-height:clamp(420px,30cqi,570px)}
 .awh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
