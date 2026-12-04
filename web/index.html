@@ -748,6 +748,41 @@ a{color:inherit;text-decoration:none}
 @container site (max-width:1180px){.ngrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container site (max-width:900px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.nfeat{grid-template-columns:1fr}.nfeat .ph{min-height:0;aspect-ratio:16/7}.nfeat .bd{align-self:stretch;padding:20px 20px 24px}.nfeat h3{font-size:clamp(22px,3.4cqi,28px);margin:6px 0 8px}.nfeat h3 br,.ncard h3 br{display:none}.nfeat p{margin-bottom:14px}.lhd{gap:16px}.ltools{flex:0 1 440px}.ltools .sinput{max-width:none}.datef{min-width:0;font-size:15px}.ltabs{flex-wrap:wrap;gap:8px;border-bottom:0;overflow:visible}.ltabs button{flex:1 1 0;min-width:0;height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font-size:15px;white-space:nowrap}.ltabs button[aria-selected=true]{border-color:var(--gold2);background:#faf5ea}}
 @container site (max-width:640px){.lsec{padding-top:32px}.ngrid{grid-template-columns:1fr}.lhd{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:16px}.ltools{flex:none;justify-content:stretch}.datef{flex:0 0 auto;padding:0 12px}.nfeat .ph{aspect-ratio:16/9}.ltabs{margin-bottom:18px}.ltabs button{flex:1 1 calc(25% - 6px);height:42px;font-size:14px}.pgr{font-size:14px}.pgr button{width:38px;height:38px}}
+.ctsec{background:var(--bg2);padding-block:clamp(36px,3.6cqi,56px) clamp(48px,4cqi,56px)}
+.ctg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"info form" "map form";column-gap:clamp(32px,3cqi,56px);align-items:start}
+.cti{grid-area:info}.ctf{grid-area:form}.ctm{grid-area:map}
+.cti h2{margin:0;font-size:clamp(28px,1.75cqi,34px);line-height:1.35;color:var(--navy)}
+.cti>p{margin:6px 0 24px;color:var(--muted2);font-size:clamp(16px,1cqi,18px)}
+.cit{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:22px}
+.cit .ic{width:38px;height:38px;border-radius:8px;background:#faf3e3;display:grid;place-items:center;color:#a87a2a}
+.cit .ic svg{width:18px;height:18px}
+.cit small{display:block;font-weight:600;font-size:13px;color:var(--navy)}
+.cit p{margin:2px 0 0;color:var(--body);font-size:16px;line-height:1.55}
+.cit a{display:inline-block;margin-top:2px;color:var(--blue);font-weight:700;font-size:17px}
+.cit2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ctm{margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.ctm>img{display:block;width:100%;aspect-ratio:700/270;object-fit:cover}
+.ctm>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px 18px;border-top:1px solid var(--line)}
+.ctm b{display:block;font-size:17px;color:var(--navy)}
+.ctm small{color:var(--muted2);font-size:13px}
+.ctm .btn{min-height:40px;min-width:170px;padding:0 18px;font-size:15px}
+.ctf{padding:clamp(26px,2cqi,32px);border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(11,37,69,.06)}
+.ctf::before{content:"";display:block;width:37px;height:2px;background:var(--gold2);margin-bottom:18px}
+.ctf h2{margin:0;font-size:clamp(26px,1.7cqi,32px);line-height:1.35;color:var(--navy)}
+.ctf>p{margin:4px 0 22px;color:var(--muted2);font-size:15px}
+.ctf .fld{margin-bottom:16px}
+.ctf .fld>span{font-size:15px;margin-bottom:6px}
+.ctf .fld>span i{color:var(--gtext)}
+.ctf .fld input,.ctf .fld textarea{height:48px;border-radius:8px}
+.fld textarea{display:block;width:100%;height:124px;min-height:124px;resize:vertical;border:1px solid var(--line2);border-radius:7px;background:var(--bg2);padding:11px;font:16px/1.5 var(--th);color:var(--navy);outline:0}
+.ctf .fld textarea{height:124px}
+.fld textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(3,90,164,.12);background:#fff}
+.fld.err textarea{border-color:#c2410c}
+.ct2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ctreq{margin:-4px 0 18px;color:var(--muted2);font-size:13px}
+.ctf .btn{min-width:178px;min-height:48px}
+@container site (max-width:900px){.ctg{grid-template-columns:1fr;grid-template-areas:"info" "form" "map"}.ctf{margin-top:24px}.ctm{margin-top:24px}}
+@container site (max-width:640px){.cit2,.ct2{grid-template-columns:1fr;gap:0}.cit2 .cit{margin-bottom:16px}.ctf{padding:20px 20px 24px}.ctf .btn{width:100%}.ctm>div{padding:14px 14px 16px}.ctm .btn{min-width:0}}
 </style>
 
 <div class="dock" id="dock"><button data-mode="desktop" title="Desktop">Desktop</button><button data-mode="tablet" title="Tablet">Tablet</button><button data-mode="mobile" title="Mobile">Mobile</button><button data-mode="liff" title="LINE LIFF">LINE LIFF</button><button data-picker title="กลับหน้าเลือกระบบ"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="14" height="9" rx="1.5"/><path d="M5 14h6"/></svg>หน้าเลือก</button><button data-full title="เต็มจอ (F)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg>เต็มจอ</button></div>
@@ -770,7 +805,7 @@ a{color:inherit;text-decoration:none}
           <button class="lc-t" data-liff="awards"><i>3</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h18v9a9 9 0 01-18 0z" fill="#c9a961" stroke="#966b23" /><path d="M15 9H9c0 6 3 9 7 9M33 9h6c0 6-3 9-7 9" stroke="#966b23" /><path d="M24 24v8M17 40h14l-2-8H19z" stroke="#0b2545" /><rect x="14" y="40" width="20" height="4" rx="1" fill="#0b2545" stroke="none" /></svg><b>คุณวุฒิ GAMA Awards</b><span>GAMA Awards</span><small>Annual Recognition</small></button>
           <button class="lc-t" data-liff="learning"><i>4</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c6-2 13-2 19 2v26c-6-4-13-4-19-2zM44 12c-6-2-13-2-19 2v26c6-4 13-4 19-2z" stroke="#0b2545" /><rect x="9" y="17" width="9" height="11" rx="1.5" fill="#035aa4" stroke="none" /><circle cx="37" cy="36" r="7" fill="#fff" stroke="#035aa4" /><path d="M30 36h14M37 29c-3 4-3 10 0 14M37 29c3 4 3 10 0 14" stroke="#035aa4" stroke-width="1.6" /></svg><b>คลังความรู้ &amp; E-Journal</b><span>Knowledge</span><small>Resource Center</small></button>
           <button class="lc-t" data-liff="news"><i>5</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="30" height="30" rx="3" stroke="#0b2545" /><path d="M4 18h30M12 6v8M26 6v8" stroke="#0b2545" /><path d="M10 25h4M17 25h4M24 25h4M10 32h4M17 32h4" stroke="#035aa4" /><rect x="30" y="4" width="15" height="8" rx="4" fill="#c9a961" stroke="none" /><rect x="35" y="22" width="7" height="13" rx="3.5" stroke="#0b2545" /><path d="M32 31a6.5 6.5 0 0013 0M38.5 38v4" stroke="#0b2545" /></svg><b>ข่าวสารและสัมมนา</b><span>News &amp; Events</span><small>Workshops &amp; Live</small></button>
-          <button class="lc-t" data-soon="ติดต่อเรา / แจ้งปัญหา"><i>6</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28v-6a14 14 0 0128 0v6" stroke="#0b2545" /><rect x="5" y="26" width="7" height="11" rx="3" fill="#c9a961" stroke="none" /><rect x="32" y="26" width="7" height="11" rx="3" fill="#c9a961" stroke="none" /><path d="M35 37c0 4-4 6-9 6" stroke="#0b2545" /><rect x="28" y="4" width="17" height="11" rx="3" fill="#035aa4" stroke="none" /><path d="M32 9.5h.01M36.5 9.5h.01M41 9.5h.01" stroke="#fff" stroke-width="2.6" /></svg><b>ติดต่อเรา / แจ้งปัญหา</b><span>Contact Us</span><small>Live Chat</small></button>
+          <button class="lc-t" data-liff="contact"><i>6</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28v-6a14 14 0 0128 0v6" stroke="#0b2545" /><rect x="5" y="26" width="7" height="11" rx="3" fill="#c9a961" stroke="none" /><rect x="32" y="26" width="7" height="11" rx="3" fill="#c9a961" stroke="none" /><path d="M35 37c0 4-4 6-9 6" stroke="#0b2545" /><rect x="28" y="4" width="17" height="11" rx="3" fill="#035aa4" stroke="none" /><path d="M32 9.5h.01M36.5 9.5h.01M41 9.5h.01" stroke="#fff" stroke-width="2.6" /></svg><b>ติดต่อเรา / แจ้งปัญหา</b><span>Contact Us</span><small>Live Chat</small></button>
         </div>
         <div class="lc-ft">
           <button data-soon="พิมพ์ข้อความ" aria-label="พิมพ์ข้อความ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" stroke-width="2" /></svg></button>
@@ -792,8 +827,8 @@ a{color:inherit;text-decoration:none}
 const A='assets/';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ROUTES=[['home','หน้าแรก'],['about','เกี่ยวกับเรา'],['awards','GAMA Awards'],['membership','สมาชิก'],['news','ข่าวสาร'],['learning','ศูนย์การเรียนรู้'],['register','สมัคร · 1 เลือกแพ็กเกจ'],['register-info','สมัคร · 2 ข้อมูลและชำระเงิน'],['register-confirm','สมัคร · 3 ยืนยันข้อมูล'],['pay-card','ชำระด้วยบัตรเครดิต'],['pay-qr','ชำระด้วย QR PromptPay'],['done-card','ชำระสำเร็จ · บัตรเครดิต'],['done-qr','ชำระสำเร็จ · QR PromptPay']];
-const NAV=[['home','หน้าแรก'],['about','เกี่ยวกับเรา'],['membership','สมาชิก'],['awards','GAMA Awards'],[null,'กิจกรรม'],['news','ข่าวสาร'],['learning','ศูนย์การเรียนรู้'],[null,'ติดต่อเรา']];
+const ROUTES=[['home','หน้าแรก'],['about','เกี่ยวกับเรา'],['awards','GAMA Awards'],['membership','สมาชิก'],['news','ข่าวสาร'],['learning','ศูนย์การเรียนรู้'],['contact','ติดต่อเรา'],['register','สมัคร · 1 เลือกแพ็กเกจ'],['register-info','สมัคร · 2 ข้อมูลและชำระเงิน'],['register-confirm','สมัคร · 3 ยืนยันข้อมูล'],['pay-card','ชำระด้วยบัตรเครดิต'],['pay-qr','ชำระด้วย QR PromptPay'],['done-card','ชำระสำเร็จ · บัตรเครดิต'],['done-qr','ชำระสำเร็จ · QR PromptPay']];
+const NAV=[['home','หน้าแรก'],['about','เกี่ยวกับเรา'],['membership','สมาชิก'],['awards','GAMA Awards'],[null,'กิจกรรม'],['news','ข่าวสาร'],['learning','ศูนย์การเรียนรู้'],['contact','ติดต่อเรา']];
 const NEWS=[['news-227','GAMA Thailand และอลิอันซ์ อยุธยา หารือแผนพัฒนาผู้นำปี 2570','18 พ.ย. 2569'],['news-224','GAMA Thailand พบชับบ์ ไลฟ์ เดินหน้าพัฒนาผู้นำรุ่นใหม่','12 พ.ย. 2569'],['news-225','สัมมนาภาคเหนือ Challenging Leaders เสริมทักษะผู้นำ','8 พ.ย. 2569'],['news-223','ผู้นำไทยถ่ายทอดกลยุทธ์การสร้างทีมบนเวที LAMP Asia 2026','4 ต.ค. 2569']];
 const BOARD=[['คุณวรวรรณ รักษ์แก้ว','รองนายกสมาคมฯ และอุปนายกฝ่ายต่างประเทศ'],['คุณประภัสรา ราชวัตร์','เลขาธิการ และอุปนายกฝ่ายวิจัยและพัฒนา'],['คุณวิทยา นพศิริวงศ์','เหรัญญิก และอุปนายกฝ่ายกิจการทั่วไป'],['คุณณรังสรรค์ สุรเจริญชัยกุล','อุปนายกฝ่ายกิจกรรม'],['คุณอนิรุทธิ์ ไชยอินทร์','อุปนายกฝ่ายดิจิตอล ไอที'],['คุณรวิ ศรีสโมสร','อุปนายกฝ่ายสื่อสารและภาพลักษณ์องค์กร'],['คุณกรัณยพร ถนอมทรัพย์','อุปนายกฝ่ายวิชาการ'],['คุณวัชระ อินทรชาติ','อุปนายกฝ่ายสมาชิก'],['คุณนิธิโรจน์ บวรสิทธิรักษ์','อุปนายกฝ่ายภูมิภาค'],['คุณสุรเชษฐ์ ชลตระกูล','รองอุปนายกฝ่ายวิจัยและพัฒนา']];
 const YEARS=['2026','2025','2024','2023','2022'];
@@ -804,10 +839,10 @@ const PATTERN=[['FLA','Gold'],['IMA','Diamond'],['MAA','Platinum'],['FLA','Silve
 const SAMPLE=YEARS.flatMap((y,yi)=>PATTERN.slice(0,8-yi).map((p,i)=>({year:y,name:'ผู้ได้รับรางวัลตัวอย่าง '+String(i+1).padStart(2,'0'),type:p[0],level:p[1]})));
 const SAMPLE_FORM={first:'สมชาย',last:'ใจดี',phone:'080-000-0000',email:'somchai@example.com',pw:'gama2026',pw2:'gama2026',license:'0000000000',company:'บริษัทประกันชีวิต (ตัวอย่าง)'};
 
-let S={route:'home',mode:null,form:{first:'',last:'',phone:'',email:'',pw:'',pw2:'',license:'',company:'',method:'card'},aw:{year:'2026',type:'',level:'',q:''},menu:false,liff:'chat',rmOff:false,nw:{page:1,q:''},lc:{cat:'',q:''}};
+let S={route:'home',mode:null,form:{first:'',last:'',phone:'',email:'',pw:'',pw2:'',license:'',company:'',method:'card'},aw:{year:'2026',type:'',level:'',q:''},menu:false,liff:'chat',rmOff:false,nw:{page:1,q:''},lc:{cat:'',q:''},ct:{name:'',email:'',phone:'',msg:''},ctErr:{}};
 
 /* ---------- shared parts ---------- */
-const group=r=>r==='news'||r==='learning'?r:r==='home'?'home':r==='about'?'about':r==='awards'||r==='award'?'awards':'membership';
+const group=r=>r==='news'||r==='learning'||r==='contact'?r:r==='home'?'home':r==='about'?'about':r==='awards'||r==='award'?'awards':'membership';
 function header(){
   const g=group(S.route);
   return `<header class="hdr"><div class="hdr-in">
@@ -824,7 +859,7 @@ function footer(){
   <div><div class="foot-brand"><img src="${A}footer-mark.svg" width="40" height="39" alt=""><div><b>GAMA</b><small>GLOBAL THAILAND</small></div></div>
   <p>องค์กรเพื่อการพัฒนาผู้นำและมาตรฐานวิชาชีพ<br>ในธุรกิจบริการทางการเงิน</p><p>02 631 8908 &nbsp;·&nbsp; info@gamathailand.com</p></div>
   <div class="vr"></div>
-  ${col('เกี่ยวกับเรา',[['ภาพรวมองค์กร','about'],['วิสัยทัศน์และพันธกิจ','about'],['ติดต่อเรา ↗︎']])}
+  ${col('เกี่ยวกับเรา',[['ภาพรวมองค์กร','about'],['วิสัยทัศน์และพันธกิจ','about'],['ติดต่อเรา ↗︎','contact']])}
   ${col('สมาชิก',[['สิทธิประโยชน์สมาชิก','membership'],['วิธีการสมัคร','membership'],['ร่วมเป็นสมาชิก','register']])}
   ${col('รางวัล',[['GAMA Awards','awards'],['การยกย่องความสำเร็จ','awards']])}
   ${col('GAMA Live',[['วิดีโอย้อนหลัง'],['กิจกรรมที่ผ่านมา']])}
@@ -1097,7 +1132,21 @@ function learning(){
   <div class="ltabs" role="tablist" aria-label="ประเภทบทเรียน">${['',...LCATS].map(c=>`<button role="tab" data-lc="${c}" aria-selected="${S.lc.cat===c}">${c||'ทั้งหมด'}</button>`).join('')}</div>
   <div id="lcbody">${learnBody()}</div></div></section>`;
 }
-const PAGES={home,about,awards,award,membership,news,learning,register,'register-info':registerInfo,'register-confirm':registerConfirm,'pay-card':payCard,'pay-qr':payQr,'done-card':()=>done('card'),'done-qr':()=>done('qr')};
+const CT_IC={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 6.1 6.1l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>',mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>'};
+const ctf=(k,label,ph,req,type='text')=>`<label class="fld ${S.ctErr[k]?'err':''}"><span>${label}${req?' <i>*</i>':''}</span>${k==='msg'?`<textarea data-ct="msg" placeholder="${ph}">${esc(S.ct.msg)}</textarea>`:`<input data-ct="${k}" type="${type}" value="${esc(S.ct[k])}" placeholder="${ph}" ${type==='email'?'autocomplete="email"':''}>`}${S.ctErr[k]?`<em>${S.ctErr[k]}</em>`:''}</label>`;
+function contact(){
+  return mhero('CONTACT US','ติดต่อเรา<span>GAMA Thailand</span>','สอบถามข้อมูล หรือติดต่อสมาคม GAMA Thailand',true,crumbs('HOME','CONTACT US'))+`
+  <section class="ctsec"><div class="wrap ctg">
+  <div class="cti"><h2>ช่องทางติดต่อ</h2><p>สมาคมผู้บริหารธุรกิจประกันชีวิตและที่ปรึกษาการเงิน</p>
+  <div class="cit"><span class="ic">${CT_IC.pin}</span><div><small>ที่อยู่สำนักงาน</small><p>388 อาคารอามีโก้ ชั้น 21 โซนบี/3 ถนนสี่พระยา<br>แขวงมหาพฤฒาราม เขตบางรัก กรุงเทพมหานคร 10500</p></div></div>
+  <div class="cit2"><div class="cit"><span class="ic">${CT_IC.tel}</span><div><small>โทรศัพท์</small><a href="tel:026318908">02 631 8908</a></div></div><div class="cit"><span class="ic">${CT_IC.mail}</span><div><small>อีเมล</small><a href="mailto:info@gamathailand.com">info@gamathailand.com</a></div></div></div></div>
+  <form class="ctf" id="ctform" novalidate><h2>ส่งข้อความถึงเรา</h2><p>กรอกข้อมูลด้านล่างเพื่อให้เราติดต่อกลับ</p>
+  ${ctf('name','ชื่อ–นามสกุล','กรอกชื่อและนามสกุล',1)}<div class="ct2">${ctf('email','อีเมล','name@example.com',1,'email')}${ctf('phone','หมายเลขโทรศัพท์','ไม่บังคับ',0,'tel')}</div>${ctf('msg','ข้อความ','พิมพ์รายละเอียดที่ต้องการติดต่อ',1)}
+  <p class="ctreq">* จำเป็นต้องกรอก</p><button class="btn" type="submit">ส่งข้อความ</button></form>
+  <div class="ctm"><img src="${A}contact-map.jpg" alt="แผนที่อาคารอามีโก้ ทาวเวอร์ ถนนสี่พระยา" loading="lazy"><div><div><b>อาคารอามีโก้</b><small>ถนนสี่พระยา กรุงเทพฯ</small></div><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Amigo+Tower+Si+Phraya+Bangkok" target="_blank" rel="noopener">เปิดแผนที่ ↗</a></div></div>
+  </div></section>`;
+}
+const PAGES={home,about,awards,award,membership,news,learning,contact,register,'register-info':registerInfo,'register-confirm':registerConfirm,'pay-card':payCard,'pay-qr':payQr,'done-card':()=>done('card'),'done-qr':()=>done('qr')};
 
 /* ---------- render ---------- */
 const sc=$('#scroller'),menu=$('#menu');
@@ -1109,7 +1158,7 @@ function render(keepScroll){
 }
 function go(){
   const h=location.hash.slice(1);
-  S.route=PAGES[h]?h:'home';S.menu=false;errs={};render();
+  S.route=PAGES[h]?h:'home';S.menu=false;errs={};S.ctErr={};render();
   if(S.awBack&&S.route==='awards'){const t=sc.querySelector('#aw-search');if(t){sc.style.scrollBehavior='auto';sc.scrollTop=t.offsetTop-70;sc.style.scrollBehavior=''}}
   S.awBack=false;
 }
@@ -1160,10 +1209,17 @@ document.addEventListener('input',e=>{
   if(t.id==='nwq'){S.nw.q=t.value;refreshNews();return}
   if(t.id==='lcq'){S.lc.q=t.value;refreshLearn();return}
   if(t.id==='awq'){S.aw.q=t.value;const r=sc.querySelector('#awrows');if(r)r.innerHTML=awardRows();return}
+  if(t.dataset.ct){S.ct[t.dataset.ct]=t.value;return}
   if(t.dataset.f){S.form[t.dataset.f]=t.value;return}
   if(t.name==='pm'){S.form.method=t.value}
 });
 document.addEventListener('submit',e=>{
+  if(e.target.id==='ctform'){e.preventDefault();const c=S.ct,er={};
+    if(!c.name.trim())er.name='กรุณากรอกชื่อ–นามสกุล';
+    if(!c.email.trim())er.email='กรุณากรอกอีเมล';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim()))er.email='รูปแบบอีเมลไม่ถูกต้อง';
+    if(!c.msg.trim())er.msg='กรุณากรอกข้อความ';
+    S.ctErr=er;if(Object.keys(er).length){render(true);const f=sc.querySelector('.ctf .fld.err input,.ctf .fld.err textarea');if(f)f.focus({preventScroll:true});return}
+    S.ct={name:'',email:'',phone:'',msg:''};render(true);toast('ส่งข้อความเรียบร้อย เจ้าหน้าที่จะติดต่อกลับโดยเร็ว');return}
   if(e.target.id!=='regform')return;e.preventDefault();
   if(validate()){location.hash='register-confirm'}else{render(true);const f=sc.querySelector('.fld.err input');if(f){f.focus({preventScroll:true});sc.scrollTo({top:f.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-120})}}
 });
