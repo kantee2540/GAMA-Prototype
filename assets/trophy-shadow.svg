@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128" height="15" viewBox="0 0 128 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="&#224;&#185;&#128;&#224;&#184;&#135;&#224;&#184;&#178;&#224;&#184;&#150;&#224;&#185;&#137;&#224;&#184;&#167;&#224;&#184;&#162;" cx="64" cy="7.5" rx="64" ry="7.5" fill="url(#paint0_radial_0_145)"/>
+<defs>
+<radialGradient id="paint0_radial_0_145" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(64 7.5) scale(64 7.5)">
+<stop stop-color="#65451E" stop-opacity="0.23"/>
+<stop offset="1" stop-color="#65451E" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
