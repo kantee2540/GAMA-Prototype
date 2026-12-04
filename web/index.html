@@ -500,6 +500,138 @@ a{color:inherit;text-decoration:none}
 .receipt .rt{text-align:right}
 .receipt .logos2{display:flex;gap:8px;align-items:center}
 .receipt .logos2 img{height:22px;width:auto}
+
+/* ---------- membership & register · desktop per FONT END READY › DESKTOP ---------- */
+.mcrumb{display:none;position:relative}
+.mcrumb .crumb{padding-top:20px}
+.mcrumb a:hover{color:var(--gtext)}
+.mem-in{display:grid;gap:18px}
+.mem-btns{display:grid;gap:12px;margin-top:18px}
+.mem-btns .btn{min-height:46px;font-size:14px}
+.mem-pic{border-radius:12px;overflow:hidden;aspect-ratio:350/215}
+.mem-pic img{width:100%;height:100%;object-fit:cover}
+.mhero.mem .in{padding-bottom:36px}
+.msub{margin:4px 0 0;color:var(--muted2)}
+.mcards{margin-top:22px}
+.mcards .bcard .tag{margin-bottom:-4px}
+.ract{display:flex;flex-direction:column-reverse;gap:10px;margin-top:24px}
+.ract .btn{width:100%;min-height:46px;font-size:14px}
+.rg{display:grid;gap:0}
+.fg{display:grid;gap:0}
+.fld>span i{font-style:normal;color:#d92d20}
+.agent{background:#f2f7fc;border-radius:9px;padding:14px 16px 4px;margin:4px -8px 0}
+.agent h3{margin:0 0 12px;font-size:20px;color:var(--navy)}
+.pay{height:auto;min-height:54px;padding:10px 14px}
+.pay>span{display:grid;margin-right:auto;line-height:1.3}
+.pay>span small{font-weight:400;font-size:12px;color:var(--muted2)}
+.pkg{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start}
+.pkg b::before{display:none}
+.pkg .rad{width:16px;height:16px;border-radius:50%;border:2px solid var(--navy);box-shadow:inset 0 0 0 3px #f6f2ea;background:var(--navy);margin-top:5px}
+.pkg .pk-t{display:grid}
+.pkg .pk-t em,.pkg .pk-p small{display:none}
+.pkg .pk-p{grid-column:2}
+.pkg .pk-p strong{margin-top:6px}
+.steb{margin:0 0 4px;color:var(--gtext);font-weight:600;font-size:13px}
+.sum .exp{margin:8px 0 4px}
+.sum .btn.txt{background:none;border-color:transparent}
+.sum .btn.wht{background:#fff;border-color:#fff;color:var(--navy)}
+.sum .meth{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lg2{display:inline-flex;gap:8px;align-items:center}
+.lg2 img{width:auto}
+.sum .lg2{background:#fff;border-radius:6px;padding:4px 10px}
+.qrg{display:grid;gap:14px;justify-items:center;text-align:center}
+.qtx{display:grid;gap:4px}
+.qtx b{font-size:20px;color:var(--navy)}
+.qtx span{color:var(--muted2);font-size:14px}
+.qtx strong{font-size:26px;color:var(--navy);margin-top:8px}
+.qtx small{color:#89601c;font-weight:600;font-size:13px;margin-top:6px}
+.dact{display:grid;gap:10px}
+.dact .btn{min-height:46px;font-size:14px}
+.dact .btn.ghost{order:2}
+.rmod{position:absolute;inset:0;z-index:70;background:rgba(6,17,36,.5);display:grid;place-items:center;padding:16px}
+.device.phone .rmod{top:47px}
+.rbox{width:min(860px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:18px;padding:clamp(18px,3vw,44px);text-align:center}
+.rbox h2{margin:0;text-align:left;font-size:clamp(22px,3vw,30px);color:var(--navy)}
+.rbox p{margin:6px 0 0;text-align:left;color:var(--muted2);font-size:14px}
+.rbox .receipt{margin:20px 0}
+.rbox .btn{min-width:min(184px,100%);min-height:50px}
+@container site (min-width:901px){
+.mcrumb{display:block}
+.mhero.sm .in{padding:4px 20px 74px}
+.mhero.sm .eb::before,.mhero.sm .eb::after{width:48px}
+.mhero.sm .eb{font-size:15px;letter-spacing:.2em}
+.mhero.sm h1{font-size:clamp(40px,2.9cqi,56px);line-height:1.25}
+.mhero.sm p{font-size:clamp(16px,1.15cqi,22px);margin-top:14px}
+.mhero .wm{width:clamp(300px,30cqi,580px);left:-6cqi;top:-6cqi}
+.mhero .curve{height:auto}
+.mhero.mem .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4cqi,80px);align-items:center;text-align:left;width:min(1288px,100% - 48px);margin:0 auto;padding:clamp(20px,2cqi,40px) 0 clamp(60px,5cqi,96px)}
+.mhero.mem .eb{font-size:15px;letter-spacing:.1em}
+.mhero.mem .eb::before,.mhero.mem .eb::after{display:none}
+.mhero.mem h1{font-size:clamp(44px,3.4cqi,64px);line-height:1.3}
+.mhero.mem p{margin:14px 0 0;font-size:clamp(16px,1.1cqi,21px)}
+.mem-btns{display:flex;gap:14px;margin-top:clamp(24px,2.4cqi,46px)}
+.mem-btns .btn{min-width:200px;min-height:54px;font-size:16px}
+.mem-pic{border-radius:18px;aspect-ratio:665/430}
+.mwrap{width:min(1288px,100% - 48px)}
+.mcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.mcards .bcard h3{font-size:clamp(19px,1.3cqi,25px)}
+.mcards .bcard p{font-size:clamp(15px,.95cqi,18px)}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.steps li{border-bottom:1px solid var(--line);padding-bottom:22px}
+.price{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:clamp(24px,4cqi,80px);align-items:center;padding:clamp(36px,3cqi,56px) clamp(30px,3cqi,56px);border-radius:20px}
+.price::before{left:clamp(30px,3cqi,56px);top:clamp(26px,2.2cqi,42px);width:44px}
+.price::after{content:"";grid-column:2;grid-row:1;align-self:stretch;background:#e5d9ba}
+.price .pl{grid-column:1;grid-row:1}.price .pr{grid-column:3;grid-row:1;max-width:320px}
+.price h3{font-size:clamp(19px,1.3cqi,25px);margin-top:8px}
+.price .amt{border:0;margin:0;padding:0;gap:clamp(20px,2.2cqi,40px)}
+.price .amt b{font-size:clamp(56px,4.6cqi,88px)}
+.price .amt span{font-size:clamp(21px,1.5cqi,28px)}
+.price small{font-size:15px}
+.price strong{font-size:clamp(20px,1.35cqi,26px);margin-bottom:20px}
+.price .wm{width:360px;right:auto;left:40%;top:-40px;opacity:.6}
+.reg{width:min(1288px,100% - 48px);padding:0 0 clamp(48px,4cqi,80px)}
+.reg.rp{padding-top:24px}
+.reg h2{font-size:clamp(28px,2cqi,38px)}
+.reg .sub{font-size:clamp(15px,.95cqi,18px);margin-bottom:22px}
+.stepper{display:flex;justify-content:center;align-items:center;gap:14px;padding:40px 0 28px;margin-bottom:28px}
+.stepper div{display:flex;align-items:center;gap:12px;font-size:15px;white-space:nowrap}
+.stepper div+div::before{position:static;content:"";width:clamp(60px,6cqi,120px);height:1px;background:var(--line2);margin-right:6px}
+.stepper i{width:46px;height:46px;font-size:17px}
+.pkg{grid-template-columns:auto minmax(0,1fr) auto;padding:26px 30px;border-radius:14px;align-items:center}
+.pkg .rad{align-self:start;margin-top:8px}
+.pkg b{font-size:clamp(20px,1.4cqi,26px)}
+.pkg .pk-t span{font-size:16px;margin-top:8px}
+.pkg .pk-t em{display:block;width:40px;height:2px;background:var(--gold2);margin-top:18px}
+.pkg .pk-p{grid-column:3;text-align:right}
+.pkg .pk-p strong{font-size:clamp(32px,2.4cqi,46px);color:var(--navy);margin:0}
+.pkg .pk-p small{display:block;color:#89601c;font-size:14px;margin-top:6px}
+.ract{flex-direction:row;justify-content:space-between;margin-top:34px}
+.ract .btn{width:auto;min-width:220px;min-height:52px;font-size:16px}
+.ract .btn:only-child,.ract .btn.mob+.btn{margin-left:auto}
+.ract .mob{display:none}
+.rg{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(16px,1.6cqi,32px);align-items:start}
+.rg .box,.rg .sum{margin-bottom:0}
+.rg>div>.box+.box{margin-top:clamp(14px,1.1cqi,20px)}
+.box{border-radius:14px;padding:clamp(16px,1.3cqi,24px)}
+.pbox{padding-bottom:0;overflow:hidden}
+.fg{grid-template-columns:1fr 1fr;column-gap:18px}
+.agent{margin:12px calc(-1*clamp(16px,1.3cqi,24px)) 0;border-radius:0;padding:16px clamp(16px,1.3cqi,24px) 6px}
+.sum{border-radius:14px;padding:clamp(18px,1.4cqi,26px)}
+.sum h3{font-size:clamp(20px,1.4cqi,26px)}
+.sum p{font-size:clamp(17px,1.15cqi,21px)}
+.sum .amt b{font-size:clamp(28px,2.2cqi,40px)}
+.qrg{grid-template-columns:minmax(0,1fr) auto;justify-items:start;text-align:left;align-items:center;border-top:1px solid var(--line2);padding-top:18px}
+.qtx b{font-size:clamp(20px,1.4cqi,26px)}
+.qtx strong{font-size:clamp(28px,2cqi,38px)}
+.note{margin-top:16px}
+.done{width:min(800px,100% - 48px);padding-top:24px}
+.done h2{font-size:clamp(32px,2.6cqi,50px)}
+.done .receipt{padding:22px 30px 34px}
+.dact{display:flex;justify-content:center;gap:14px}
+.dact .btn{min-width:220px;min-height:54px;font-size:16px}
+.dact .btn.ghost{order:0}
+}
+@container site (min-width:1181px){.aw-cta{display:none}}
 .page{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.page,.live-t img{animation:none}.scroller{scroll-behavior:auto}}
@@ -513,6 +645,7 @@ a{color:inherit;text-decoration:none}
       <div class="scroller" id="scroller"></div>
       <div class="hbar" aria-hidden="true"></div>
       <div class="menu" id="menu" hidden></div>
+      <div class="rmod" id="rmod" hidden></div>
       <div class="toast" id="toast" role="status"></div>
     </div>
   </div>
@@ -672,43 +805,46 @@ function awards(){
   <section class="sec tint" id="aw-search"><div class="wrap"><h2 class="h2">ค้นหาผู้ได้รับรางวัล</h2><p style="margin:2px 0 0;color:var(--muted);font-size:clamp(16px,1.1cqi,21px)">เลือกปี แล้วกรองตามประเภทรางวัลหรือระดับรางวัล</p>
   <div class="search" id="awsearch">${awardsSearch()}</div></div></section>
 
-  <section class="sec" style="padding-top:clamp(40px,3cqi,57px)"><div class="wrap"><div class="cta"><div><h3>สนใจสมัครรับรางวัล GAMA Awards?</h3><p>ดูสิทธิประโยชน์และขั้นตอนสมัครสมาชิก GAMA Thailand</p></div><a class="btn" href="#membership">ดูข้อมูลสมาชิก</a></div></div></section>`;
+  <section class="sec aw-cta" style="padding-top:clamp(40px,3cqi,57px)"><div class="wrap"><div class="cta"><div><h3>สนใจสมัครรับรางวัล GAMA Awards?</h3><p>ดูสิทธิประโยชน์และขั้นตอนสมัครสมาชิก GAMA Thailand</p></div><a class="btn" href="#membership">ดูข้อมูลสมาชิก</a></div></div></section>`;
 }
 
-const mhero=(eb,t,sub,sm)=>`<section class="mhero ${sm?'sm':''}"><img class="wm" src="${A}mem-watermark.svg" width="230" height="223" alt=""><img class="curve" src="${A}mem-curve.svg" width="390" height="49" alt=""><div class="in"><span class="eb">${eb}</span><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div></section>`;
+const crumbs=(...c)=>`<div class="wrap mcrumb"><div class="crumb">${c.map((x,i)=>i===c.length-1?`<b>${x}</b>`:`<a href="#${i?'membership':'home'}">${x}</a><span>›</span>`).join('')}</div></div>`;
+const mhero=(eb,t,sub,sm,cr)=>`<section class="mhero ${sm?'sm':''}"><img class="wm" src="${A}mem-watermark.svg" width="230" height="223" alt=""><img class="curve" src="${A}mem-curve.svg" width="390" height="49" alt="">${cr||''}<div class="in"><span class="eb">${eb}</span><h1>${t}</h1>${sub?`<p>${sub}</p>`:''}</div></section>`;
 function membership(){
-  return mhero('GAMA MEMBERSHIP','สมาชิก<span>GAMA Thailand</span>','เข้าร่วมเป็นสมาชิกรายปีเพื่อพัฒนาทักษะและรับสิทธิประโยชน์จาก GAMA Thailand')+
-  `<section class="wrap mtop"><div><h2>เริ่มต้นกับ GAMA Thailand</h2><p>สมัครออนไลน์ได้ในไม่กี่ขั้นตอน ชำระด้วยบัตรเครดิตหรือ QR PromptPay</p><div class="btns"><a class="btn block" href="#register">สมัครสมาชิก</a><button class="btn ghost block" data-soon="ตรวจสอบสถานะสมาชิก">ตรวจสอบสถานะสมาชิก</button></div></div>
-  <div class="pic"><img src="${A}membership-hero.png" alt="สมาชิกพูดคุยในงานสัมมนา" loading="lazy"></div></section>
-  <section class="sec tint"><div class="wrap"><h2 class="h2">สิทธิประโยชน์สำหรับสมาชิก</h2><p style="margin:4px 0 0;color:var(--muted2)">ใช้สิทธิประโยชน์เพื่อพัฒนาทักษะและสร้างความน่าเชื่อถือในวิชาชีพ</p>
-  <div class="bcards" style="margin-top:22px">${bcard('','สมัครรับรางวัล GAMA Awards','สมาชิกสามารถยื่นสมัครเพื่อรับการพิจารณารางวัล GAMA Awards','mem-card-mark.svg','mem-gold-emblem.svg')}${bcard('','ใช้ตรา GAMA บนนามบัตร','สมาชิกที่ได้รับรางวัลมีสิทธิ์ใช้ตรา GAMA บนนามบัตรของตน','mem-card-mark.svg','mem-gold-emblem.svg')}${bcard('','เข้าร่วมสัมมนาตลอดปี','สมัครเข้าร่วมสัมมนาของ GAMA Thailand ได้ตลอดปีสมาชิก','mem-card-mark.svg','mem-gold-emblem.svg')}</div></div></section>
-  <section class="sec"><div class="wrap steps-price"><div><h2 class="h2">สมัครสมาชิกอย่างไร</h2><ol class="steps"><li><b>เลือกแพ็กเกจรายปี</b><span>เลือกแพ็กเกจสมาชิก 6,300 บาท</span></li><li><b>กรอกข้อมูลและเลือกวิธีชำระเงิน</b><span>ชำระด้วยบัตรเครดิตหรือ QR PromptPay</span></li><li><b>ตรวจสอบและยืนยัน</b><span>ตรวจสอบข้อมูลก่อนดำเนินการชำระเงิน</span></li></ol></div>
-  <div class="price"><img class="wm" src="${A}mem-price-mark.svg" width="196" height="190" alt=""><h3>ค่าบริการสมาชิกรายปี</h3><div class="amt"><b>6,300</b><span>บาท/ปี</span></div><small>สมาชิกหมดอายุวันที่</small><strong>31 ธันวาคมของทุกปี</strong><a class="btn block" href="#register">เริ่มสมัครสมาชิก</a></div></div></section>`;
+  return `<section class="mhero mem"><img class="wm" src="${A}mem-watermark.svg" width="230" height="223" alt=""><img class="curve" src="${A}mem-curve.svg" width="390" height="49" alt="">${crumbs('HOME','MEMBERSHIP')}
+  <div class="in mem-in"><div class="mem-tx"><span class="eb">GAMA MEMBERSHIP</span><h1>สมาชิก<span>GAMA Thailand</span></h1><p>เข้าร่วมเป็นสมาชิกรายปีเพื่อพัฒนาทักษะและรับสิทธิประโยชน์จาก GAMA Thailand</p>
+  <div class="mem-btns"><a class="btn" href="#register">สมัครสมาชิก</a><button class="btn ghost" data-soon="ตรวจสอบสถานะสมาชิก">ตรวจสอบสถานะสมาชิก</button></div></div>
+  <div class="mem-pic"><img src="${A}membership-hero.png" alt="สมาชิกพูดคุยในงานสัมมนา"></div></div></section>
+  <section class="sec tint"><div class="wrap mwrap"><h2 class="h2">สิทธิประโยชน์สำหรับสมาชิก</h2><p class="msub">ใช้สิทธิประโยชน์เพื่อพัฒนาทักษะและสร้างความน่าเชื่อถือในวิชาชีพ</p>
+  <div class="bcards mcards">${bcard('','สมัครรับรางวัล GAMA Awards','สมาชิกสามารถยื่นสมัครเพื่อรับการพิจารณารางวัล GAMA Awards','mem-card-mark.svg','mem-gold-emblem.svg')}${bcard('','ใช้ตรา GAMA บนนามบัตร','สมาชิกที่ได้รับรางวัลมีสิทธิ์ใช้ตรา GAMA บนนามบัตรของตน','mem-card-mark.svg','mem-gold-emblem.svg')}${bcard('','เข้าร่วมสัมมนาตลอดปี','สมัครเข้าร่วมสัมมนาของ GAMA Thailand ได้ตลอดปีสมาชิก','mem-card-mark.svg','mem-gold-emblem.svg')}</div></div></section>
+  <section class="sec"><div class="wrap mwrap"><h2 class="h2">สมัครสมาชิกอย่างไร</h2><ol class="steps"><li><b>เลือกแพ็กเกจรายปี</b><span>เลือกแพ็กเกจสมาชิกรายปี 6,300 บาท</span></li><li><b>กรอกข้อมูลและเลือกวิธีชำระเงิน</b><span>ระบุข้อมูลผู้สมัครและเลือกบัตรเครดิตหรือ QR PromptPay</span></li><li><b>ตรวจสอบและยืนยัน</b><span>ตรวจข้อมูลและยอดก่อนดำเนินการชำระเงิน</span></li></ol></div></section>
+  <section class="sec tint"><div class="wrap mwrap"><div class="price"><img class="wm" src="${A}mem-price-mark.svg" width="196" height="190" alt=""><div class="pl"><h3>ค่าบริการสมาชิกรายปี</h3><div class="amt"><b>6,300</b><span>บาท/ปี</span></div></div><div class="pr"><small>สมาชิกหมดอายุวันที่</small><strong>31 ธันวาคมของทุกปี</strong><a class="btn block" href="#register">เริ่มสมัครสมาชิก</a></div></div></div></section>`;
 }
 function stepper(n){
-  const L=['แพ็กเกจสมาชิก','ข้อมูลและชำระเงิน','ยืนยัน'];
-  return `<div class="stepper">${L.map((l,i)=>`<div class="${i+1<n?'done':i+1===n?'cur':''}"><i>${i+1}</i>${l}</div>`).join('')}</div>`;
+  const L=['แพ็กเกจสมาชิก','ข้อมูลและการชำระเงิน','ยืนยัน'];
+  return `<div class="stepper">${L.map((l,i)=>`<div class="${i+1<n?'done':i+1===n?'cur':''}"><i>${i+1}</i><span>${l}</span></div>`).join('')}</div>`;
 }
-const regHero=()=>mhero('APPLY FOR MEMBERSHIP','ร่วมเป็นสมาชิก<span>GAMA Thailand</span>','',true);
+const REG_SUB='เริ่มต้นเส้นทางสู่การเป็นผู้นำในวงการประกันชีวิตและที่ปรึกษาการเงินระดับสากล';
+const regHero=()=>mhero('APPLY FOR MEMBERSHIP','ร่วมเป็นสมาชิก<span>GAMA Thailand</span>',REG_SUB,true,crumbs('HOME','MEMBERSHIP'));
+const acts=(back,next)=>`<div class="ract">${back}${next}</div>`;
 function register(){
   return regHero()+`<div class="reg">${stepper(1)}<h2>เลือกแพ็กเกจสมาชิก</h2><p class="sub">เลือกสมาชิกแบบรายปีเพื่อเริ่มสมัครกับ GAMA Thailand</p>
-  <div class="pkg"><b>สมาชิก GAMA Thailand รายปี</b><span>สมาชิกหมดอายุวันที่ 31 ธันวาคมของทุกปี</span><strong>6,300 บาท/ปี</strong></div>
-  <div class="stack" style="margin-top:28px"><a class="btn block" href="#register-info">ถัดไป</a><a class="btn ghost block" href="#membership">ย้อนกลับ</a></div></div>`;
+  <label class="pkg"><i class="rad"></i><span class="pk-t"><b>สมาชิก GAMA Thailand รายปี</b><span>สมาชิกหมดอายุวันที่ 31 ธันวาคมของทุกปี</span><em></em></span><span class="pk-p"><strong>6,300 บาท/ปี</strong><small>ค่าบริการสมาชิกรายปี</small></span></label>
+  ${acts('<a class="btn ghost mob" href="#membership">ย้อนกลับ</a>','<a class="btn" href="#register-info">ถัดไป</a>')}</div>`;
 }
 const FIELDS=[['first','ชื่อจริง (ไทย) *','ชื่อจริง','text'],['last','นามสกุล (ไทย) *','นามสกุล','text'],['phone','หมายเลขโทรศัพท์ *','หมายเลขโทรศัพท์','tel'],['email','อีเมล *','อีเมล','email'],['pw','รหัสผ่าน *','รหัสผ่าน','password'],['pw2','ยืนยันรหัสผ่าน *','ยืนยันรหัสผ่าน','password']];
-const AGENT=[['license','เลขที่ใบอนุญาตตัวแทนประกันชีวิต *','เลขที่ใบอนุญาต','text'],['company','สังกัดบริษัท *','สังกัดบริษัท','text']];
+const AGENT=[['license','เลขที่ใบอนุญาตตัวแทน / นายหน้าประกันชีวิต *','เลขที่ใบอนุญาต','text'],['company','สังกัดบริษัท *','สังกัดบริษัท','text']];
 let errs={};
-const fld=([k,l,p,t])=>`<label class="fld ${errs[k]?'err':''}"><span>${l}</span><input id="f-${k}" data-f="${k}" type="${t}" placeholder="${p}" value="${esc(S.form[k])}" autocomplete="off">${errs[k]?`<em>${errs[k]}</em>`:''}</label>`;
+const fld=([k,l,p,t])=>`<label class="fld ${errs[k]?'err':''}"><span>${l.replace(' *',' <i>*</i>')}</span><input id="f-${k}" data-f="${k}" type="${t}" placeholder="${p}" value="${esc(S.form[k])}" autocomplete="off">${errs[k]?`<em>${errs[k]}</em>`:''}</label>`;
+const payOpt=(v,t,sub,logos)=>`<label class="pay"><input type="radio" name="pm" value="${v}" ${S.form.method===v?'checked':''}><span><b>${t}</b><small>${sub}</small></span>${logos}</label>`;
+const LOGO_CARD=`<img src="${A}pay-visa.png" alt="Visa" style="height:14px"><img src="${A}pay-mastercard.png" alt="Mastercard" style="height:26px">`;
+const LOGO_QR=`<img src="${A}pay-promptpay.png" alt="PromptPay" style="height:26px">`;
 function registerInfo(){
-  const m=S.form.method;
   return regHero()+`<div class="reg">${stepper(2)}<h2>กรอกข้อมูลและเลือกวิธีชำระเงิน</h2><p class="sub">ใช้ข้อมูลจริงในการสมัคร และเลือกวิธีชำระเงินที่สะดวก <button class="fill" data-fill>กรอกข้อมูลตัวอย่าง</button></p>
-  <form id="regform" novalidate><div class="box"><h3>ข้อมูลส่วนตัว</h3>${FIELDS.map(fld).join('')}<p class="hint">ใช้อักษรภาษาอังกฤษและตัวเลขรวมกัน อย่างน้อย 8 ตัวอักษร</p>
-  <div class="box blue" style="margin:4px -8px 0"><h3>ข้อมูลตัวแทนประกัน</h3>${AGENT.map(fld).join('')}</div></div>
-  <div class="box"><h3>วิธีการชำระเงิน</h3>
-  <label class="pay"><input type="radio" name="pm" value="card" ${m==='card'?'checked':''}><span>บัตรเครดิต</span><img src="${A}pay-visa.png" alt="Visa" style="height:13px"><img src="${A}pay-mastercard.png" alt="Mastercard" style="height:26px"></label>
-  <label class="pay"><input type="radio" name="pm" value="qr" ${m==='qr'?'checked':''}><span>QR PromptPay</span><img src="${A}pay-promptpay.png" alt="PromptPay" style="height:26px"></label>
-  <div class="total">ยอดชำระ <b>6,300 บาท</b></div></div>
-  <div class="stack"><button class="btn block" type="submit">ตรวจสอบข้อมูล</button><a class="btn ghost block" href="#register">ย้อนกลับ</a></div></form></div>`;
+  <form id="regform" novalidate><div class="rg"><div class="box pbox"><h3>ข้อมูลส่วนตัว</h3><div class="fg">${FIELDS.map(fld).join('')}</div><p class="hint">ใช้อักษรภาษาอังกฤษและตัวเลขรวมกัน อย่างน้อย 8 ตัวอักษร</p>
+  <div class="agent"><h3>ข้อมูลตัวแทนประกัน</h3><div class="fg">${AGENT.map(fld).join('')}</div></div></div>
+  <div class="box"><h3>วิธีการชำระเงิน</h3>${payOpt('card','บัตรเครดิต','ชำระผ่านบัตรเครดิต',LOGO_CARD)}${payOpt('qr','QR PromptPay','สแกนผ่านแอปธนาคาร',LOGO_QR)}<div class="total">ยอดชำระ <b>6,300 บาท</b></div></div></div>
+  ${acts('<a class="btn ghost" href="#register">ย้อนกลับ</a>','<button class="btn" type="submit">ตรวจสอบข้อมูล</button>')}</form></div>`;
 }
 function validate(){
   const f=S.form;errs={};
@@ -720,38 +856,41 @@ function validate(){
 }
 const val=(k)=>esc(S.form[k]||SAMPLE_FORM[k]);
 function registerConfirm(){
-  return regHero()+`<div class="reg">${stepper(3)}<h2>ตรวจสอบข้อมูลก่อนชำระเงิน</h2><p class="sub">ตรวจข้อมูลผู้สมัคร แพ็กเกจสมาชิก และวิธีชำระเงินก่อนดำเนินการต่อ</p>
-  <div class="box"><div class="box-h"><h3>ข้อมูลผู้สมัคร</h3><a class="btn" href="#register-info">แก้ไขข้อมูล</a></div>
+  return regHero()+`<div class="reg">${stepper(3)}<p class="steb">ขั้นตอนที่ 3</p><h2>ตรวจสอบข้อมูลก่อนชำระเงิน</h2><p class="sub">ตรวจข้อมูลผู้สมัคร แพ็กเกจสมาชิก และวิธีชำระเงินก่อนดำเนินการต่อ</p>
+  <div class="rg"><div><div class="box"><div class="box-h"><h3>ข้อมูลผู้สมัคร</h3><a class="btn" href="#register-info">แก้ไขข้อมูล</a></div>
   <div class="kv"><div><small>ชื่อ–นามสกุล</small><b>${val('first')} ${val('last')}</b></div><div><small>หมายเลขโทรศัพท์</small><b>${val('phone')}</b></div><div class="full"><small>อีเมล</small><b>${val('email')}</b></div></div></div>
-  <div class="box blue"><h3>ข้อมูลตัวแทนประกัน</h3><div class="kv" style="grid-template-columns:1fr"><div><small>เลขที่ใบอนุญาต</small><b>${val('license')}</b></div><div><small>สังกัดบริษัท</small><b>${val('company')}</b></div></div></div>
-  <div class="sum"><h3>สรุปการสมัคร</h3><small>แพ็กเกจสมาชิก</small><p>GAMA Thailand รายปี</p><div class="amt">ยอดชำระ <b>6,300 บาท</b></div>
-  <a class="btn ${S.form.method==='card'?'alt':'ghost'}" href="#pay-card">ชำระด้วยบัตรเครดิต</a><a class="btn ${S.form.method==='qr'?'alt':'ghost'}" href="#pay-qr">ชำระด้วย QR PromptPay</a></div></div>`;
+  <div class="box blue"><h3>ข้อมูลตัวแทนประกัน</h3><div class="kv"><div><small>เลขที่ใบอนุญาต</small><b>${val('license')}</b></div><div><small>สังกัดบริษัท</small><b>${val('company')}</b></div></div></div></div>
+  <div class="sum"><h3>สรุปการสมัคร</h3><small>แพ็กเกจสมาชิก</small><p>GAMA Thailand รายปี</p><small>วิธีชำระเงิน</small><p>เลือกวิธีชำระเงินด้านล่าง</p><div class="amt">ยอดชำระ <b>6,300 บาท</b></div><small class="exp">สมาชิกหมดอายุวันที่ 31 ธันวาคมของทุกปี</small>
+  <a class="btn ${S.form.method==='card'?'alt':'txt'}" href="#pay-card">ชำระด้วยบัตรเครดิต</a><a class="btn ${S.form.method==='qr'?'alt':'wht'}" href="#pay-qr">ชำระด้วย QR PromptPay</a></div></div></div>`;
 }
-const payHero=()=>mhero('MEMBERSHIP PAYMENT','ชำระค่าสมาชิก','',true);
-const paySum=(m)=>`<div class="sum"><h3>สรุปยอดชำระ</h3><small>แพ็กเกจสมาชิก</small><p>GAMA Thailand รายปี</p><small>วิธีชำระเงิน</small><p>${m}</p><div class="amt">ยอดชำระ <b>6,300 บาท</b></div></div>`;
+const payHero=()=>mhero('MEMBERSHIP PAYMENT','ชำระค่าสมาชิก<span>GAMA Thailand</span>','ชำระค่าสมาชิก GAMA Thailand รายปี',true,crumbs('HOME','MEMBERSHIP','PAYMENT'));
+const paySum=(m,logos)=>`<div class="sum"><h3>สรุปยอดชำระ</h3><small>แพ็กเกจสมาชิก</small><p>GAMA Thailand รายปี</p><div class="meth"><div><small>วิธีชำระเงิน</small><p>${m}</p></div><span class="lg2">${logos}</span></div><div class="amt">ยอดชำระ <b>6,300 บาท</b></div></div>`;
 function payCard(){
-  return payHero()+`<div class="reg" style="padding-top:22px"><h2>ชำระด้วยบัตรเครดิต</h2><p class="sub">กรอกข้อมูลตามหน้าบัตร แล้วตรวจยอดชำระก่อนดำเนินการ</p>
-  <div class="box"><div class="box-h"><h3>ข้อมูลบัตรเครดิต</h3><span style="display:flex;gap:8px;align-items:center"><img src="${A}pay-visa.png" alt="Visa" style="height:14px;width:auto"><img src="${A}pay-mastercard.png" alt="Mastercard" style="height:26px;width:auto"></span></div>
-  <label class="fld"><span>ชื่อบนบัตร</span><input placeholder="ชื่อบนบัตร" autocomplete="off"></label><label class="fld"><span>หมายเลขบัตร</span><input placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="off"></label>
-  <div class="two"><label class="fld"><span>วันหมดอายุ</span><input placeholder="MM/YY" autocomplete="off"></label><label class="fld"><span>รหัสความปลอดภัย</span><input placeholder="CVV" inputmode="numeric" autocomplete="off"></label></div></div>
-  ${paySum('บัตรเครดิต')}<p class="note">แบบฟอร์มตัวอย่างสำหรับ Prototype · ไม่ต้องกรอกข้อมูลบัตรจริง ไม่มีการตัดเงิน</p>
-  <div class="stack"><a class="btn block" href="#done-card">ชำระ 6,300 บาท</a><a class="btn ghost block" href="#register-confirm">กลับไปตรวจสอบข้อมูล</a></div></div>`;
+  return payHero()+`<div class="reg rp"><p class="steb">ชำระค่าสมาชิก</p><h2>ชำระด้วยบัตรเครดิต</h2><p class="sub">กรอกข้อมูลตามหน้าบัตร แล้วตรวจยอดชำระก่อนดำเนินการ</p>
+  <div class="rg"><div class="box"><div class="box-h"><h3>ข้อมูลบัตรเครดิต</h3><span class="lg2">${LOGO_CARD}</span></div>
+  <label class="fld"><span>ชื่อบนบัตร</span><input placeholder="ชื่อ–นามสกุลตามที่แสดงบนบัตร" autocomplete="off"></label><label class="fld"><span>หมายเลขบัตร</span><input placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="off"></label>
+  <div class="two"><label class="fld"><span>วันหมดอายุ</span><input placeholder="MM/YY" autocomplete="off"></label><label class="fld"><span>รหัสความปลอดภัย (CVV)</span><input placeholder="•••" inputmode="numeric" autocomplete="off"></label></div></div>
+  ${paySum('บัตรเครดิต',LOGO_CARD)}</div><p class="note">แบบฟอร์มตัวอย่างสำหรับ Prototype · ไม่ต้องกรอกข้อมูลบัตรจริง ไม่มีการตัดเงิน</p>
+  ${acts('<a class="btn ghost" href="#register-confirm">กลับไปตรวจสอบข้อมูล</a>','<a class="btn" href="#done-card">ชำระ 6,300 บาท</a>')}</div>`;
 }
 function payQr(){
-  return payHero()+`<div class="reg" style="padding-top:22px"><h2>ชำระผ่าน QR PromptPay</h2><p class="sub">ใช้แอปธนาคารสแกน QR และตรวจยอดก่อนยืนยันการชำระเงิน</p>
-  <div class="box blue"><div class="box-h"><h3>สแกนเพื่อชำระ</h3><img src="${A}pay-promptpay.png" alt="PromptPay" style="height:26px;width:auto"></div>
-  <div class="qr"><div class="code"><img src="${A}qr-demo.svg" width="167" height="167" alt="QR จำลอง"><span>ตัวอย่าง QR</span></div><small>QR ตัวอย่างสำหรับ Prototype</small></div></div>
-  ${paySum('QR PromptPay')}
-  <div class="stack"><a class="btn block" href="#done-qr">ยืนยันการชำระเงิน</a><a class="btn ghost block" href="#register-confirm">กลับไปตรวจสอบข้อมูล</a></div></div>`;
+  return payHero()+`<div class="reg rp"><p class="steb">ชำระค่าสมาชิก</p><h2>ชำระผ่าน QR PromptPay</h2><p class="sub">ใช้แอปธนาคารสแกน QR และตรวจยอดก่อนยืนยันการชำระเงิน</p>
+  <div class="rg"><div class="box blue"><div class="box-h"><h3>QR PromptPay</h3>${LOGO_QR}</div>
+  <div class="qrg"><div class="qtx"><b>สแกนเพื่อชำระ</b><span>เปิดแอปธนาคารแล้วเลือกเมนูสแกน QR</span><strong>6,300 บาท</strong><small>QR ตัวอย่างสำหรับ Prototype</small></div>
+  <div class="qr"><div class="code"><img src="${A}qr-demo.svg" width="167" height="167" alt="QR จำลอง"><span>ตัวอย่าง QR</span></div></div></div></div>
+  ${paySum('QR PromptPay',LOGO_QR)}</div>
+  ${acts('<a class="btn ghost" href="#register-info">กลับไปเลือกวิธีชำระเงิน</a>','<a class="btn" href="#done-qr">จำลองการชำระสำเร็จ</a>')}</div>`;
 }
-function done(m){
+const receiptHTML=(m)=>{
   const d=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
   const logos=m==='card'?`<img src="${A}pay-visa.png" alt="Visa" style="height:13px"><img src="${A}pay-mastercard.png" alt="Mastercard" style="height:24px">`:`<img src="${A}pay-promptpay.png" alt="PromptPay" style="height:26px">`;
-  return `<div class="reg done"><img src="${A}ic-success.svg" width="54" height="54" alt=""><h2>ชำระเงินสำเร็จ</h2><p class="sub" style="margin-bottom:0">ขอบคุณที่ชำระค่าสมาชิกรายปี GAMA Thailand</p>
-  <div class="receipt"><div class="r"><div><span class="t">GAMA Thailand</span><small>ค่าสมาชิกรายปี</small></div><div class="rt"><small>ยอดที่ชำระ</small><b class="big">6,300 บาท</b></div></div>
+  return `<div class="receipt"><div class="r"><div><span class="t">GAMA Thailand</span><small>ค่าสมาชิกรายปี</small></div><div class="rt"><small>ยอดที่ชำระ</small><b class="big">6,300 บาท</b></div></div>
   <div class="r"><div><small>วิธีที่ชำระ</small><b>${m==='card'?'บัตรเครดิต':'QR PromptPay'}</b></div><div class="logos2">${logos}</div></div>
-  <div class="r"><div><small>วันที่ชำระ</small><b>${d}</b></div><div class="rt"><small>เลขอ้างอิงรายการ</small><b>DEMO-${m==='card'?'CC':'QR'}-001</b></div></div></div>
-  <div class="stack" style="margin-top:0"><button class="btn block" data-soon="ดาวน์โหลดใบเสร็จ">ดาวน์โหลดใบเสร็จ</button><a class="btn ghost block" href="#home">กลับหน้าแรก</a></div></div>`;
+  <div class="r"><div><small>วันที่ชำระ</small><b>${d}</b></div><div class="rt"><small>เลขอ้างอิงรายการ</small><b>DEMO-${m==='card'?'CC':'QR'}-001</b></div></div></div>`;
+};
+function done(m){
+  return crumbs('HOME','MEMBERSHIP','SUCCESS')+`<div class="reg done"><img src="${A}ic-success.svg" width="54" height="54" alt=""><h2>ชำระเงินสำเร็จ</h2><p class="sub" style="margin-bottom:0">ขอบคุณที่ชำระค่าสมาชิกรายปี GAMA Thailand</p>
+  ${receiptHTML(m)}<div class="dact"><a class="btn ghost" href="#home">กลับ</a><button class="btn" data-receipt="${m}">ดาวน์โหลดใบเสร็จ</button></div></div>`;
 }
 const PAGES={home,about,awards,membership,register,'register-info':registerInfo,'register-confirm':registerConfirm,'pay-card':payCard,'pay-qr':payQr,'done-card':()=>done('card'),'done-qr':()=>done('qr')};
 
@@ -773,10 +912,12 @@ let tt;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-full],[data-picker],[data-soon],[data-menu],[data-slide],[data-scroll],[data-aw],[data-year],[data-fill],[data-mode],a[href^="#"]');
+  const el=e.target.closest('[data-receipt],[data-rclose],[data-full],[data-picker],[data-soon],[data-menu],[data-slide],[data-scroll],[data-aw],[data-year],[data-fill],[data-mode],a[href^="#"]');
   if(!el)return;
   if(el.dataset.mode){setMode(el.dataset.mode);return}
   if(el.hasAttribute('data-full')){toggleFull();return}
+  if(el.dataset.receipt){const r=$('#rmod');r.innerHTML=`<div class="rbox" role="dialog" aria-modal="true" aria-label="ตัวอย่างใบเสร็จ"><h2>ตัวอย่างใบเสร็จ</h2><p>ข้อมูลจำลองสำหรับ Prototype</p>${receiptHTML(el.dataset.receipt)}<button class="btn" data-rclose>ปิด</button></div>`;r.hidden=false;return}
+  if(el.hasAttribute('data-rclose')){$('#rmod').hidden=true;return}
   if(el.hasAttribute('data-picker')){showPicker(true);return}
   if(el.hasAttribute('data-soon')){e.preventDefault();const n=el.dataset.soon||el.textContent.trim();toast(`“${n}” ยังไม่อยู่ในต้นแบบนี้`);return}
   if(el.hasAttribute('data-menu')){S.menu=!S.menu;menu.hidden=!S.menu;if(S.menu)menu.innerHTML=menuHTML();return}
