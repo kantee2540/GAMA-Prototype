@@ -388,13 +388,20 @@ a{color:inherit;text-decoration:none}
 .cta p{margin:8px 0 0;color:var(--muted);font-size:clamp(16px,1cqi,20px)}
 .cta .btn{min-width:249px}
 @container site (max-width:900px){
-.awh{min-height:0}.awh>img{position:relative;height:240px;object-position:85% center}.awh::after{display:none}.awh .wrap{padding-bottom:36px}.awh .eb{margin-top:20px}
-.msg{grid-template-columns:1fr}.msg .ph{width:min(260px,70%)}
-.arch{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:200px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.acard{scroll-snap-align:start}
-.yearbar{flex-wrap:wrap;gap:10px;padding:14px 16px}.yearbar>span{flex-basis:100%;font-size:17px}.yearbar button{width:auto;flex:1 1 60px;height:40px;font-size:15px}
-.sbody{padding:16px}.srow{grid-template-columns:1fr}.frow{grid-template-columns:1fr;gap:8px}.chips{flex-wrap:nowrap}
-.tr-h{display:none}.tr-r{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;padding:12px 4px}.tr-r span{grid-column:1}.tr-r .lvl{grid-column:1;grid-row:3}.tr-r .go{grid-column:2;grid-row:1/4}
-.cta .btn{width:100%}}
+.awh{min-height:430px;display:flex;align-items:center}.awh>img{inset:0 -26% 0 auto;width:auto;height:100%;max-width:none}.awh::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 38%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 72%)}.awh::after{z-index:1;background:linear-gradient(rgba(255,255,255,0),#fff)}.awh .wrap{padding:40px 0 56px}.awh .crumb{display:none}
+.awh .eb{margin-top:0;font-size:12px;letter-spacing:.04em}.awh .eb::before{display:none}.awh h1{margin-top:8px;font-size:44px;line-height:1.2}.awh h2{font-size:21px}.awh p{max-width:330px;margin:10px 0 22px;font-size:15px;line-height:1.5}.awh .btns{gap:12px}.awh .btn{min-height:46px;font-size:15px;padding:0 22px}
+.msg{grid-template-columns:185px minmax(0,1fr);gap:28px;align-items:start}.msg .ph{border-radius:14px}.msg .eb{margin-top:0;font-size:12px;letter-spacing:.04em}.msg .eb::before{width:42px;margin-bottom:14px}.msg p{font-size:15px;line-height:1.55;margin-bottom:14px}.msg .sig b{font-size:18px}.msg .sig span{font-size:14px}.msg .sig::before{content:"";display:block;width:42px;height:2px;background:var(--gold2);margin-bottom:14px}
+.arch{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.acard .lb small{font-size:13px}.acard .lb b{font-size:30px}
+.yearbar{flex-wrap:wrap;gap:10px;padding:14px 12px}.yearbar>span{flex-basis:100%;min-width:0;font-size:16px}.yearbar button{width:auto;flex:1 1 0;height:44px;border:0;background:#1b3654;font-size:15px}
+.sbody{padding:14px 12px 20px}.srow{grid-template-columns:1fr;gap:12px}.srow .btn{justify-self:start;min-height:46px;font-size:15px}.frow{grid-template-columns:1fr;gap:8px}.chips{flex-wrap:wrap;overflow:visible}
+.tr-h{display:none}.tr-r{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;margin-top:10px;padding:14px 16px;border:0;border-radius:10px;background:var(--bg2)}.tr-r span{grid-column:1}.tr-r .lvl{grid-column:1;grid-row:3;margin-top:4px}.tr-r .go{grid-column:2;grid-row:1/4;background:none}
+.cta{display:block;background:none;border-radius:0;padding:0}.cta h3{font-size:30px}.cta .btn{min-width:0;margin-top:18px}}
+@container site (max-width:640px){
+.awh{display:block;min-height:0;background:#fff}.awh>img{position:relative;inset:auto;width:100%;max-width:100%;height:310px;object-position:78% center}.awh::before{display:none}.awh::after{top:230px;bottom:auto;height:80px}.awh .wrap{padding:6px 0 36px}.awh h1{font-size:38px}.awh h2{font-size:19px}.awh p{max-width:none}.awh .btns{flex-direction:column}.awh .btn{width:100%}
+.msg{grid-template-columns:1fr;gap:0}.msg>div:last-child{display:contents}.msg .eb{order:1}.msg .h2{order:2}.msg .ph{order:3;width:160px;justify-self:center;margin:8px 0 22px}.msg p,.msg .sig{order:4}
+.arch{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.acard .lb b{font-size:26px}
+.yearbar button{font-size:14px}.srow .btn{justify-self:stretch}
+.cta h3{font-size:26px}.cta .btn{width:100%}}
 /* ---------- membership & register ---------- */
 .mhero{position:relative;overflow:hidden;background:linear-gradient(90deg,#fff 0%,#fff 48%,#f9fbfd 76%,#f9f7f3 100%);text-align:center}
 .mhero .wm{position:absolute;left:-103px;top:-61px;width:230px;height:auto;pointer-events:none}
