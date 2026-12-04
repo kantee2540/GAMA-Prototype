@@ -199,7 +199,11 @@ a{color:inherit;text-decoration:none}
 .news-head .h-en{font-family:var(--th);font-size:clamp(34px,3cqi,58px);line-height:1.1}
 .news-nav{display:flex;gap:13px;margin-top:clamp(40px,7cqi,130px)}
 .news-nav button{border:0;background:none;padding:0;width:46px;height:46px;border-radius:50%}
-.news-nav button:hover{background:#eef4fa}
+.news-nav button:not(:disabled):hover{background:#eef4fa}
+.news-nav svg{display:block;width:46px;height:46px}
+.news-nav .ring{stroke:#102a43}.news-nav .ar{stroke:#035aa4}
+.news-nav button:disabled{cursor:default}
+.news-nav button:disabled .ring,.news-nav button:disabled .ar{stroke:#a7bcd1}
 .news-nav img{width:46px;height:46px}
 .news-all.mob,.news-nav.m{display:none}
 .news-all{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-right:max(24px,5cqi);color:var(--blue);font-weight:600;font-size:16px;margin-bottom:14px}
@@ -830,6 +834,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ROUTES=[['home','หน้าแรก'],['about','เกี่ยวกับเรา'],['awards','GAMA Awards'],['membership','สมาชิก'],['news','ข่าวสาร'],['learning','ศูนย์การเรียนรู้'],['contact','ติดต่อเรา'],['register','สมัคร · 1 เลือกแพ็กเกจ'],['register-info','สมัคร · 2 ข้อมูลและชำระเงิน'],['register-confirm','สมัคร · 3 ยืนยันข้อมูล'],['pay-card','ชำระด้วยบัตรเครดิต'],['pay-qr','ชำระด้วย QR PromptPay'],['done-card','ชำระสำเร็จ · บัตรเครดิต'],['done-qr','ชำระสำเร็จ · QR PromptPay']];
 const NAV=[['home','หน้าแรก'],['about','เกี่ยวกับเรา'],['membership','สมาชิก'],['awards','GAMA Awards'],[null,'กิจกรรม'],['news','ข่าวสาร'],['learning','ศูนย์การเรียนรู้'],['contact','ติดต่อเรา']];
 const NEWS=[['news-227','GAMA Thailand และอลิอันซ์ อยุธยา หารือแผนพัฒนาผู้นำปี 2570','18 พ.ย. 2569'],['news-224','GAMA Thailand พบชับบ์ ไลฟ์ เดินหน้าพัฒนาผู้นำรุ่นใหม่','12 พ.ย. 2569'],['news-225','สัมมนาภาคเหนือ Challenging Leaders เสริมทักษะผู้นำ','8 พ.ย. 2569'],['news-223','ผู้นำไทยถ่ายทอดกลยุทธ์การสร้างทีมบนเวที LAMP Asia 2026','4 ต.ค. 2569']];
+const ARW=d=>`<svg viewBox="0 0 46 46" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="ring" cx="23" cy="23" r="22.4" fill="#fff" stroke-width="1.25"/><path class="ar" d="${d<0?'M15 23H31M22.4 30.4 15 23l7.4-7.4':'M15 23H31M23.6 30.4 31 23l-7.4-7.4'}"/></svg>`;
 const BOARD=[['คุณวรวรรณ รักษ์แก้ว','รองนายกสมาคมฯ และอุปนายกฝ่ายต่างประเทศ'],['คุณประภัสรา ราชวัตร์','เลขาธิการ และอุปนายกฝ่ายวิจัยและพัฒนา'],['คุณวิทยา นพศิริวงศ์','เหรัญญิก และอุปนายกฝ่ายกิจการทั่วไป'],['คุณณรังสรรค์ สุรเจริญชัยกุล','อุปนายกฝ่ายกิจกรรม'],['คุณอนิรุทธิ์ ไชยอินทร์','อุปนายกฝ่ายดิจิตอล ไอที'],['คุณรวิ ศรีสโมสร','อุปนายกฝ่ายสื่อสารและภาพลักษณ์องค์กร'],['คุณกรัณยพร ถนอมทรัพย์','อุปนายกฝ่ายวิชาการ'],['คุณวัชระ อินทรชาติ','อุปนายกฝ่ายสมาชิก'],['คุณนิธิโรจน์ บวรสิทธิรักษ์','อุปนายกฝ่ายภูมิภาค'],['คุณสุรเชษฐ์ ชลตระกูล','รองอุปนายกฝ่ายวิจัยและพัฒนา']];
 const YEARS=['2026','2025','2024','2023','2022'];
 const TYPES=['COE','MAA','MFA','MMA','IMA','FLA','ERA'];
@@ -883,10 +888,10 @@ function home(){
   <div class="hero-cta"><a class="y" href="#about">รู้จัก GAMA Thailand</a><a class="o" href="#membership">สมัครสมาชิก</a></div></div></section>
 
   <section class="sec news"><div class="news-g">
-  <div class="news-head"><div class="rule" style="width:44px"></div><h2 class="h-en">GAMA<br>NEWS</h2><a class="news-all mob" href="#news">ดูข่าวทั้งหมด ↗</a><div class="news-nav d"><button data-slide="-1" aria-label="ข่าวก่อนหน้า"><img src="${A}btn-prev.svg" width="46" height="46" alt=""></button><button data-slide="1" aria-label="ข่าวถัดไป"><img src="${A}btn-next.svg" width="46" height="46" alt=""></button></div></div>
-  <div><a class="news-all desk" href="#news">ดูข่าวทั้งหมด <img src="${A}circle-arrow.svg" width="23" height="23" alt=""></a>
+  <div class="news-head"><div class="rule" style="width:44px"></div><h2 class="h-en">GAMA<br>NEWS</h2><a class="news-all mob" href="#news">ดูข่าวทั้งหมด ↗</a><div class="news-nav d"><button data-slide="-1" aria-label="ข่าวก่อนหน้า" disabled>${ARW(-1)}</button><button data-slide="1" aria-label="ข่าวถัดไป">${ARW(1)}</button></div></div>
+  <div><a class="news-all desk" href="#news">ดูข่าวทั้งหมด</a>
   <div class="track" id="track">${NEWS.map(([im,t,d])=>`<a class="card-n" href="#" data-soon="รายละเอียดข่าว"><div class="ph"><img src="${A}${im}.png" alt="" loading="lazy"></div><h3>${t}</h3><time>${d}</time></a>`).join('')}</div></div>
-  </div><div class="news-nav m"><button data-slide="-1" aria-label="ข่าวก่อนหน้า"><img src="${A}btn-prev.svg" width="46" height="46" alt=""></button><button data-slide="1" aria-label="ข่าวถัดไป"><img src="${A}btn-next.svg" width="46" height="46" alt=""></button></div></section>
+  </div><div class="news-nav m"><button data-slide="-1" aria-label="ข่าวก่อนหน้า" disabled>${ARW(-1)}</button><button data-slide="1" aria-label="ข่าวถัดไป">${ARW(1)}</button></div></section>
 
   <section class="sec who"><img class="mark" src="${A}who-mark.svg" width="564" height="548" alt=""><div class="wrap" style="position:relative">
   <div class="rule"></div><h2 class="h-en">WHO WE ARE</h2><p class="h-th">เพราะเราเชื่อว่า คุณอยากก้าวสู่ความสำเร็จ</p>
@@ -1153,7 +1158,7 @@ const sc=$('#scroller'),menu=$('#menu');
 function render(keepScroll){
   sc.innerHTML=header()+`<main class="page">${PAGES[S.route]()}</main>`+footer();
   menu.hidden=!S.menu;if(S.menu)menu.innerHTML=menuHTML();
-  onScroll();
+  onScroll();navState();requestAnimationFrame(navState);
   if(!keepScroll){sc.style.scrollBehavior='auto';sc.scrollTop=0;sc.style.scrollBehavior=''}
 }
 function go(){
@@ -1162,6 +1167,9 @@ function go(){
   if(S.awBack&&S.route==='awards'){const t=sc.querySelector('#aw-search');if(t){sc.style.scrollBehavior='auto';sc.scrollTop=t.offsetTop-70;sc.style.scrollBehavior=''}}
   S.awBack=false;
 }
+function navState(){const tr=sc.querySelector('#track');if(!tr)return;const st=tr.scrollLeft<=2,en=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-2;sc.querySelectorAll('[data-slide]').forEach(b=>b.disabled=+b.dataset.slide<0?st:en)}
+document.addEventListener('scroll',e=>{if(e.target.id==='track')navState()},{capture:true,passive:true});
+addEventListener('resize',navState);
 function onScroll(){const h=sc.querySelector('.hdr.dark');if(h)h.classList.toggle('solid',sc.scrollTop>40)}
 sc.addEventListener('scroll',onScroll,{passive:true});
 let tt;
