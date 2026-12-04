@@ -44,6 +44,28 @@ img{display:block}
 .sbar i{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000}
 .hbar{display:none;position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:91;pointer-events:none;opacity:.85}
 .device.phone .hbar{display:block}
+.awd{position:relative;overflow:hidden;background:#fff}
+.awd>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.awd::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.25) 40%,rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,0) 78%,#fff 100%);pointer-events:none}
+.awd .wrap{position:relative;z-index:2}
+.awd-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4cqi,80px);align-items:center;padding:clamp(20px,2cqi,40px) 0 clamp(64px,6cqi,120px)}
+.awd-back{display:inline-flex;align-items:center;gap:10px;color:var(--blue);font-weight:600;font-size:15px;margin-bottom:clamp(28px,3.4cqi,64px)}
+.awd-back:hover{text-decoration:underline}
+.awd-eb{display:flex;align-items:center;gap:14px;color:var(--gtext);font-weight:700;font-size:13px;letter-spacing:.06em}
+.awd-eb::before{content:"";width:37px;height:2px;background:var(--gold2)}
+.awd-sub{margin:14px 0 4px;color:var(--muted2);font-size:clamp(16px,1.05cqi,20px)}
+.awd h1{margin:0 0 18px;font-size:clamp(28px,2.3cqi,44px);line-height:1.3;color:var(--navy)}
+.awd-dl{max-width:520px;border-top:1px solid #e9dec6}
+.awd-dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:12px;min-height:54px;padding:10px 0;border-bottom:1px solid var(--line)}
+.awd-dl small{color:var(--muted2);font-size:14px}
+.awd-dl b{font-size:clamp(16px,1.05cqi,20px);color:var(--navy);font-weight:700}
+.awd-dl .lvl{font-size:14px}
+.awd-vis{display:grid;justify-items:center;gap:12px;text-align:center}
+.awd-vis>img,.awd-vis>svg{width:clamp(220px,18cqi,340px);height:auto}
+.awd-vis small{color:var(--muted2);font-size:13px}
+.awd .awd-btm{display:none}
+@container site (max-width:900px){.awd>img.bg,.awd::before,.awd .crumb,.awd .crumbs,.awd-back{display:none}.awd .wrap{width:100%}.awd-g{display:flex;flex-direction:column;align-items:stretch;padding:0 0 40px}.awd-vis{order:-1}.awd-eb::before{display:none}.awd-vis{position:relative;justify-content:center;align-content:end;min-height:clamp(330px,52cqi,400px);padding:36px 20px 26px;background:linear-gradient(180deg,rgba(255,255,255,0) 62%,#fff 100%),url(assets/award-detail-stage.png) 50% 30%/cover no-repeat}.awd-vis>img,.awd-vis>svg{width:auto;max-width:60%;height:clamp(200px,34cqi,270px);object-fit:contain}.awd-txt{width:min(560px,100% - 40px);margin:16px auto 0}.awd-dl>div{grid-template-columns:120px minmax(0,1fr)}.awd-dl .lvl{background:none;padding:0;color:#89601c;font-size:17px;font-weight:700}.awd .awd-btm{display:inline-flex;margin-top:24px}}
+@container site (max-width:640px){.awd-eb::before{display:none}.awd h1{font-size:24px}.awd-dl>div{grid-template-columns:104px minmax(0,1fr)}.awd .awd-btm{display:flex;width:100%}}
 /* ---------- site primitives ---------- */
 .wrap{width:min(1288px,100% - 48px);margin-inline:auto}
 @container site (max-width:640px){.wrap{width:calc(100% - 40px)}}
@@ -678,7 +700,7 @@ const SAMPLE_FORM={first:'สมชาย',last:'ใจดี',phone:'080-000-00
 let S={route:'home',mode:null,form:{first:'',last:'',phone:'',email:'',pw:'',pw2:'',license:'',company:'',method:'card'},aw:{year:'2026',type:'',level:'',q:''},menu:false};
 
 /* ---------- shared parts ---------- */
-const group=r=>r==='home'?'home':r==='about'?'about':r==='awards'?'awards':'membership';
+const group=r=>r==='home'?'home':r==='about'?'about':r==='awards'||r==='award'?'awards':'membership';
 function header(){
   const g=group(S.route);
   return `<header class="hdr"><div class="hdr-in">
@@ -780,8 +802,41 @@ function awardRows(){
   const {year,type,level,q}=S.aw;
   const rows=SAMPLE.filter(r=>r.year===year&&(!type||r.type===type)&&(!level||r.level===level)&&(!q||r.name.includes(q.trim())));
   if(!rows.length)return `<div class="empty">ไม่พบผู้ได้รับรางวัลตามเงื่อนไขนี้ในข้อมูลตัวอย่าง ลองเลือก “ทั้งหมด” หรือ “ทุกระดับ”</div>`;
-  return rows.map(r=>`<div class="tr-r"><b>${esc(r.name)}</b><span>${TYPE_NAME[r.type]||r.type}</span><span class="lvl">${r.level}</span><button class="go" data-soon="รายละเอียดผู้ได้รับรางวัล" aria-label="เปิดรายละเอียด">→</button></div>`).join('');
+  return rows.map(r=>`<div class="tr-r"><b>${esc(r.name)}</b><span>${TYPE_NAME[r.type]||r.type}</span><span class="lvl">${r.level}</span><button class="go" data-awd="${SAMPLE.indexOf(r)}" aria-label="เปิดรายละเอียด ${esc(r.name)}">→</button></div>`).join('');
 }
+    function badge(year) {
+      const leaves = side => Array.from({ length: 9 }, (_, i) => {
+        const d = 235 - i * 12.5, a = d * Math.PI / 180;
+        const x = (120 + side * Math.cos(a) * 100).toFixed(1), y = (140 - Math.sin(a) * 100).toFixed(1);
+        const rot = side * (135 - d);
+        return `<ellipse cx="${x}" cy="${y}" rx="6" ry="15" transform="rotate(${rot} ${x} ${y})" fill="url(#bgL)"/>`;
+      }).join('');
+      return `<svg viewBox="0 0 240 260" role="img" aria-label="ตรารางวัล GAMA Awards ${year}"><defs>
+  <linearGradient id="bgO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e7b0"/><stop offset=".45" stop-color="#d4af5f"/><stop offset="1" stop-color="#8a5e1f"/></linearGradient>
+  <linearGradient id="bgI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e7ec"/></linearGradient>
+  <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d98f"/><stop offset="1" stop-color="#a97a2c"/></linearGradient></defs>
+  ${leaves(1)}${leaves(-1)}
+  ${[96,108,120,132,144].map((x,i)=>{const y=i===2?6:i%2?8:12;return `<path d="M${x} ${y-5}l1.5 3.4 3.7.4-2.8 2.5.8 3.6-3.2-1.9-3.2 1.9.8-3.6-2.8-2.5 3.7-.4z" fill="#e8c56a"/>`}).join("")}<path d="M120 18l86 30v84c0 58-38 96-86 116-48-20-86-58-86-116V48z" fill="url(#bgO)"/>
+  <path d="M120 32l72 25v75c0 49-32 82-72 99-40-17-72-50-72-99V57z" fill="url(#bgI)"/>
+  <g transform="translate(120 92)"><path d="M0-30l9 13-9 13-9-13z" fill="#f5d000"/><path d="M-11-14l9 13-9 13-9-13zM11-14l9 13-9 13-9-13zM0 2l9 13-9 13-9-13zM-22 2l9 13-9 13-9-13zM22 2l9 13-9 13-9-13z" fill="#035aa4"/></g>
+  <text x="120" y="146" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="15" fill="#0b2545" letter-spacing="1">GAMA</text>
+  <text x="120" y="172" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="27" fill="#0b2545">AWARDS</text>
+  <text x="120" y="204" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="32" fill="#0b2545">${year}</text></svg>`;
+    }
+    function award() {
+      const r = SAMPLE[S.awSel] || SAMPLE[0];
+      const isBadge = r.type === 'FLA';
+      const vis = isBadge ? (r.year === '2026' ? `<img src="${A}award-badge-fla-2026.png" alt="ตรารางวัล FLA ${r.year}">` : badge(r.year)) : `<img src="${A}${r.year === '2026' ? 'award-trophy-2026' : 'trophy-' + r.year}.png" alt="ถ้วยรางวัล GAMA Awards ${r.year}">`;
+      const cap = isBadge ? `ตรารางวัล ${r.type} ${r.year}` : `ภาพตัวอย่างถ้วยประจำปี GAMA Awards ${r.year}`;
+      const back = `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H2M6 4L2 8l4 4"/></svg>`;
+      return `<section class="awd"><img class="bg" src="${A}award-detail-bg.png" alt=""><div class="wrap">
+  <div class="crumb" style="padding-top:28px"><a href="#home">HOME</a><span>›</span><a href="#awards">GAMA AWARDS</a><span>›</span><b>รายละเอียดผู้ได้รับรางวัล</b></div>
+  <div class="awd-g"><div class="awd-txt"><a class="awd-back" href="#awards" data-awback>${back}กลับไปยังรายชื่อผู้ได้รับรางวัล</a>
+  <div class="awd-eb">GAMA AWARDS / ${r.year}</div><p class="awd-sub">รายละเอียดผู้ได้รับรางวัล</p><h1>${esc(r.name)}</h1>
+  <div class="awd-dl"><div><small>ปีที่ได้รับรางวัล</small><b>${r.year}</b></div><div><small>ประเภทรางวัล</small><b>${TYPE_NAME[r.type] || r.type}</b></div><div><small>ระดับรางวัล</small><span><span class="lvl">${r.level}</span></span></div></div>
+  <a class="btn awd-btm" href="#awards" data-awback>← กลับไปยังรายชื่อผู้ได้รับรางวัล</a></div>
+  <div class="awd-vis">${vis}<small>${cap}</small></div></div></div></section>`;
+    }
 function awardsSearch(){
   const {year,type,level,q}=S.aw;
   const chip=(v,cur,key,label)=>`<button data-aw="${key}" data-v="${v}" aria-pressed="${cur===v}">${label||v}</button>`;
@@ -897,7 +952,7 @@ function done(m){
   return crumbs('HOME','MEMBERSHIP','SUCCESS')+`<div class="reg done"><img src="${A}ic-success.svg" width="54" height="54" alt=""><h2>ชำระเงินสำเร็จ</h2><p class="sub" style="margin-bottom:0">ขอบคุณที่ชำระค่าสมาชิกรายปี GAMA Thailand</p>
   ${receiptHTML(m)}<div class="dact"><a class="btn ghost" href="#home">กลับ</a><button class="btn" data-receipt="${m}">ดาวน์โหลดใบเสร็จ</button></div></div>`;
 }
-const PAGES={home,about,awards,membership,register,'register-info':registerInfo,'register-confirm':registerConfirm,'pay-card':payCard,'pay-qr':payQr,'done-card':()=>done('card'),'done-qr':()=>done('qr')};
+const PAGES={home,about,awards,award,membership,register,'register-info':registerInfo,'register-confirm':registerConfirm,'pay-card':payCard,'pay-qr':payQr,'done-card':()=>done('card'),'done-qr':()=>done('qr')};
 
 /* ---------- render ---------- */
 const sc=$('#scroller'),menu=$('#menu');
@@ -910,6 +965,8 @@ function render(keepScroll){
 function go(){
   const h=location.hash.slice(1);
   S.route=PAGES[h]?h:'home';S.menu=false;errs={};render();
+  if(S.awBack&&S.route==='awards'){const t=sc.querySelector('#aw-search');if(t){sc.style.scrollBehavior='auto';sc.scrollTop=t.offsetTop-70;sc.style.scrollBehavior=''}}
+  S.awBack=false;
 }
 function onScroll(){const h=sc.querySelector('.hdr.dark');if(h)h.classList.toggle('solid',sc.scrollTop>40)}
 sc.addEventListener('scroll',onScroll,{passive:true});
@@ -917,9 +974,10 @@ let tt;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-receipt],[data-rclose],[data-full],[data-picker],[data-soon],[data-menu],[data-slide],[data-scroll],[data-aw],[data-year],[data-fill],[data-mode],a[href^="#"]');
+  const el=e.target.closest('[data-receipt],[data-rclose],[data-full],[data-picker],[data-soon],[data-menu],[data-slide],[data-scroll],[data-aw],[data-year],[data-fill],[data-mode],[data-awd],[data-awback],a[href^="#"]');
   if(!el)return;
   if(el.dataset.mode){setMode(el.dataset.mode);return}
+  if(el.hasAttribute('data-awback')){e.preventDefault();S.awBack=true;location.hash='awards';return}
   if(el.hasAttribute('data-full')){toggleFull();return}
   if(el.dataset.receipt){const r=$('#rmod');r.innerHTML=`<div class="rbox" role="dialog" aria-modal="true" aria-label="ตัวอย่างใบเสร็จ"><h2>ตัวอย่างใบเสร็จ</h2><p>ข้อมูลจำลองสำหรับ Prototype</p>${receiptHTML(el.dataset.receipt)}<button class="btn" data-rclose>ปิด</button></div>`;r.hidden=false;return}
   if(el.hasAttribute('data-rclose')){$('#rmod').hidden=true;return}
