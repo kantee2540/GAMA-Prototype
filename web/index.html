@@ -861,8 +861,8 @@ function registerConfirm(){
   <div class="rg"><div><div class="box"><div class="box-h"><h3>ข้อมูลผู้สมัคร</h3><a class="btn" href="#register-info">แก้ไขข้อมูล</a></div>
   <div class="kv"><div><small>ชื่อ–นามสกุล</small><b>${val('first')} ${val('last')}</b></div><div><small>หมายเลขโทรศัพท์</small><b>${val('phone')}</b></div><div class="full"><small>อีเมล</small><b>${val('email')}</b></div></div></div>
   <div class="box blue"><h3>ข้อมูลตัวแทนประกัน</h3><div class="kv"><div><small>เลขที่ใบอนุญาต</small><b>${val('license')}</b></div><div><small>สังกัดบริษัท</small><b>${val('company')}</b></div></div></div></div>
-  <div class="sum"><h3>สรุปการสมัคร</h3><small>แพ็กเกจสมาชิก</small><p>GAMA Thailand รายปี</p><small>วิธีชำระเงิน</small><p>เลือกวิธีชำระเงินด้านล่าง</p><div class="amt">ยอดชำระ <b>6,300 บาท</b></div><small class="exp">สมาชิกหมดอายุวันที่ 31 ธันวาคมของทุกปี</small>
-  <a class="btn ${S.form.method==='card'?'alt':'txt'}" href="#pay-card">ชำระด้วยบัตรเครดิต</a><a class="btn ${S.form.method==='qr'?'alt':'wht'}" href="#pay-qr">ชำระด้วย QR PromptPay</a></div></div></div>`;
+  <div class="sum"><h3>สรุปการสมัคร</h3><small>แพ็กเกจสมาชิก</small><p>GAMA Thailand รายปี</p><small>วิธีชำระเงิน</small><p>${S.form.method==='qr'?'QR PromptPay':'บัตรเครดิต'}</p><div class="amt">ยอดชำระ <b>6,300 บาท</b></div><small class="exp">สมาชิกหมดอายุวันที่ 31 ธันวาคมของทุกปี</small>
+  ${S.form.method==='qr'?'<a class="btn alt" href="#pay-qr">ชำระด้วย QR PromptPay</a>':'<a class="btn alt" href="#pay-card">ชำระด้วยบัตรเครดิต</a>'}</div></div></div>`;
 }
 const payHero=()=>mhero('MEMBERSHIP PAYMENT','ชำระค่าสมาชิก<span>GAMA Thailand</span>','ชำระค่าสมาชิก GAMA Thailand รายปี',true,crumbs('HOME','MEMBERSHIP','PAYMENT'));
 const paySum=(m,logos)=>`<div class="sum"><h3>สรุปยอดชำระ</h3><small>แพ็กเกจสมาชิก</small><p>GAMA Thailand รายปี</p><div class="meth"><div><small>วิธีชำระเงิน</small><p>${m}</p></div><span class="lg2">${logos}</span></div><div class="amt">ยอดชำระ <b>6,300 บาท</b></div></div>`;
