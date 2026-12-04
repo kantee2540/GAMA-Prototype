@@ -512,8 +512,8 @@ a{color:inherit;text-decoration:none}
 .stepper div{display:grid;justify-items:center;gap:6px;font-weight:500;font-size:12px;color:var(--muted);position:relative;text-align:center}
 .stepper div+div::before{content:"";position:absolute;left:calc(-50% + 18px);right:calc(50% + 18px);top:14px;height:1px;background:var(--line2)}
 .stepper i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg2);border:.6px solid var(--line);font-weight:700;font-size:11px}
-.stepper .done{color:var(--blue)}
-.stepper .done i{background:#e5eef5;border-color:#e5eef5;color:var(--blue)}
+.stepper .ok{color:var(--blue)}
+.stepper .ok i{background:#e5eef5;border-color:#e5eef5;color:var(--blue)}
 .stepper .cur{color:var(--navy);font-weight:700}
 .stepper .cur i{background:var(--navy);border-color:var(--navy);color:#fff}
 .reg h2{margin:0;font-size:26px;line-height:1.3;color:var(--navy)}
@@ -1029,7 +1029,7 @@ function membership(){
 }
 function stepper(n){
   const L=['แพ็กเกจสมาชิก','ข้อมูลและการชำระเงิน','ยืนยัน'];
-  return `<div class="stepper">${L.map((l,i)=>`<div class="${i+1<n?'done':i+1===n?'cur':''}"><i>${i+1}</i><span>${l}</span></div>`).join('')}</div>`;
+  return `<div class="stepper">${L.map((l,i)=>`<div class="${i+1<n?'ok':i+1===n?'cur':''}"><i>${i+1}</i><span>${l}</span></div>`).join('')}</div>`;
 }
 const REG_SUB='เริ่มต้นเส้นทางสู่การเป็นผู้นำในวงการประกันชีวิตและที่ปรึกษาการเงินระดับสากล';
 const regHero=()=>mhero('APPLY FOR MEMBERSHIP','ร่วมเป็นสมาชิก<span>GAMA Thailand</span>',REG_SUB,true,crumbs('HOME','MEMBERSHIP'));
