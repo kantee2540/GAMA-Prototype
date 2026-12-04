@@ -44,6 +44,49 @@ img{display:block}
 .sbar i{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000}
 .hbar{display:none;position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111;z-index:91;pointer-events:none;opacity:.85}
 .device.phone .hbar{display:block}
+.liff,.lchat{display:none}
+.device.liffm .liff{display:grid;position:absolute;left:0;right:0;top:47px;z-index:70;height:53px;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 8px;background:#fff;border-bottom:1px solid #e6e8eb;font-family:var(--en);color:#111}
+.device.liffm .scroller,.device.liffm .menu{top:100px}
+.device.liffm .hdr,.device.liffm .foot{display:none}
+.liff button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#111;padding:0}
+.liff button svg{width:20px;height:20px}
+.liff-t{text-align:center;line-height:1.2;min-width:0}
+.liff-t b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.liff-t span{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#8a8f98}
+.liff-t span svg{width:9px;height:9px}
+.device.liffm.chat .lchat{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:47px;bottom:0;z-index:89;background:#fff;color:var(--navy)}
+.lc-hd{flex:none;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px 0 6px}
+.lc-hd button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;color:var(--navy);padding:0}
+.lc-hd button svg{width:24px;height:24px}
+.lc-av{flex:none;width:38px;height:38px;border-radius:50%;background:#e8f0fa;display:grid;place-items:center}
+.lc-av img{width:24px;height:auto}
+.lc-hd b{margin-right:auto;font-size:20px;font-weight:700}
+.lc-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:16px 14px 18px;overflow-y:auto;background:#dbe9f7}
+.lc-day{align-self:center;padding:2px 14px;border-radius:999px;background:#b9cde3;color:#2c4560;font-size:13px;font-weight:600}
+.lc-msg{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:end;gap:8px;animation:fade .35s ease}
+.lc-msg>img{align-self:start;width:26px;height:auto;margin-top:4px}
+.lc-bub{background:#fff;border-radius:18px;padding:14px 16px 16px;color:var(--navy);line-height:1.4}
+.lc-bub b{display:block;font-size:18px}
+.lc-bub strong{display:block;margin-top:2px;color:var(--blue);font-size:15px}
+.lc-bub p{margin:8px 0 0;font-size:15px;color:#243b53}
+.lc-bub small{display:block;margin-top:10px;font-size:13px;color:#4b6078}
+.lc-msg time{font-size:11px;color:#4b6078}
+.lc-rm{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:linear-gradient(160deg,#0b2545,#123a66)}
+.device.liffm.chat.rm-off .lc-rm{display:none}
+.lc-t{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;height:102px;padding:6px 4px 4px;border:2px solid var(--gold2);border-radius:6px;background:#fff;color:var(--navy);font-family:var(--th);line-height:1.15;text-align:center;transition:filter .15s,transform .15s}
+.lc-t:hover{filter:brightness(.95)}
+.lc-t:active{transform:scale(.97)}
+.lc-t>i{position:absolute;left:6px;top:3px;font:normal 700 12px var(--en)}
+.lc-t svg{width:38px;height:38px;margin-bottom:3px}
+.lc-t b{font-size:12px;font-weight:700;white-space:nowrap}
+.lc-t span{font-size:11px;font-weight:600}
+.lc-t small{font-size:9.5px;color:#4b6078}
+.lc-ft{flex:none;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;height:54px;margin-bottom:26px;border-top:1px solid #e6e8eb}
+.lc-ft button{height:54px;border:0;background:none;display:grid;place-items:center;color:var(--navy);padding:0}
+.lc-ft button svg{width:26px;height:26px}
+.lc-ft .rmt{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:600}
+.lc-ft .rmt svg{width:14px;height:14px;transition:transform .2s}
+.device.liffm.chat.rm-off .rmt svg{transform:rotate(180deg)}
 .awd{position:relative;overflow:hidden;background:#fff}
 .awd>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
 .awd::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.25) 40%,rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,0) 78%,#fff 100%);pointer-events:none}
@@ -126,7 +169,7 @@ a{color:inherit;text-decoration:none}
 .menu li a.on{color:var(--blue);background:linear-gradient(var(--gold2),var(--gold2)) 50% calc(100% - 9px)/22px 2px no-repeat}
 .menu .btn{margin-top:auto;width:min(310px,100%);min-height:48px;font-size:14px}
 /* ---------- toast ---------- */
-.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:80;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(11,37,69,.25);transition:.25s;pointer-events:none;width:max-content;max-width:calc(100% - 40px);text-align:center}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:100;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(11,37,69,.25);transition:.25s;pointer-events:none;width:max-content;max-width:calc(100% - 40px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* ---------- home: hero ---------- */
 .hero5{position:relative;height:clamp(560px,51cqi,979px);overflow:hidden;background:#0b1830;box-shadow:0 16px 37px rgba(23,57,88,.17)}
@@ -666,11 +709,34 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.page,.live-t img{animation:none}.scroller{scroll-behavior:auto}}
 </style>
 
-<div class="dock" id="dock"><button data-mode="desktop" title="Desktop">Desktop</button><button data-mode="tablet" title="Tablet">Tablet</button><button data-mode="mobile" title="Mobile">Mobile</button><button data-picker title="กลับหน้าเลือกระบบ"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="14" height="9" rx="1.5"/><path d="M5 14h6"/></svg>หน้าเลือก</button><button data-full title="เต็มจอ (F)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg>เต็มจอ</button></div>
+<div class="dock" id="dock"><button data-mode="desktop" title="Desktop">Desktop</button><button data-mode="tablet" title="Tablet">Tablet</button><button data-mode="mobile" title="Mobile">Mobile</button><button data-mode="liff" title="LINE LIFF">LINE LIFF</button><button data-picker title="กลับหน้าเลือกระบบ"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="14" height="9" rx="1.5"/><path d="M5 14h6"/></svg>หน้าเลือก</button><button data-full title="เต็มจอ (F)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg>เต็มจอ</button></div>
 <div class="stage" id="stage">
   <div class="holder" id="holder">
     <div class="device" id="device">
       <div class="sbar" aria-hidden="true"><b>9:41</b><i></i><img src="assets/status-icons.svg" width="65" height="20" alt=""></div>
+      <div class="liff" aria-hidden="false"><button data-liffx aria-label="ปิด LIFF กลับไปห้องแชท"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button><div class="liff-t"><b>GAMA Thailand</b><span><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 4.5V3a3 3 0 016 0v1.5h.5v5h-7v-5zM3.5 4.5h3V3a1.5 1.5 0 00-3 0z"/></svg>gamathailand.org</span></div><button data-soon="เมนู LIFF" aria-label="เมนู LIFF"><svg viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="16" cy="10" r="1.8"/></svg></button></div>
+      <div class="lchat">
+        <div class="lc-hd">
+          <button data-picker aria-label="กลับไปเลือก Platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8" /></svg></button>
+          <span class="lc-av"><img src="assets/footer-mark.svg" width="40" height="39" alt=""></span>
+          <b>GAMA Thailand</b>
+          <button data-soon="เมนูห้องแชท" aria-label="เมนูห้องแชท"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg></button>
+        </div>
+        <div class="lc-body" id="lcbody"></div>
+        <div class="lc-rm">
+          <button class="lc-t" data-liff="about"><i>1</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="17" r="7" stroke="#0b2545" /><path d="M11 38c1.5-7 6.5-11 13-11s11.5 4 13 11" stroke="#0b2545" /><path d="M6 30c0 7 4 12 9 14M42 30c0 7-4 12-9 14" stroke="#c9a961" /><circle cx="35" cy="34" r="5" fill="#035aa4" stroke="none" /><path d="M32.8 34l1.6 1.6 2.8-3" stroke="#fff" stroke-width="1.8" /></svg><b>รู้จักสมาคม</b><span>About Us</span><small>GAMA Association</small></button>
+          <button class="lc-t" data-liff="membership"><i>2</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="6" width="24" height="17" rx="3" stroke="#0b2545" /><circle cx="20" cy="13" r="3" stroke="#035aa4" /><path d="M26 12h7M26 17h5" stroke="#035aa4" /><circle cx="36" cy="7" r="3.5" fill="#c9a961" stroke="none" /><path d="M5 33l8-5c3-2 6-1 8 0l8 3c2 1 1 4-1 4h-8M5 42l7-3 13 2c3 0 6-1 8-3l10-9c1.5-1.5-.5-4-2.5-3L33 32" stroke="#0b2545" /></svg><b>สมัคร/ต่ออายุสมาชิก</b><span>Membership</span><small>New &amp; Renew</small></button>
+          <button class="lc-t" data-liff="awards"><i>3</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h18v9a9 9 0 01-18 0z" fill="#c9a961" stroke="#966b23" /><path d="M15 9H9c0 6 3 9 7 9M33 9h6c0 6-3 9-7 9" stroke="#966b23" /><path d="M24 24v8M17 40h14l-2-8H19z" stroke="#0b2545" /><rect x="14" y="40" width="20" height="4" rx="1" fill="#0b2545" stroke="none" /></svg><b>คุณวุฒิ GAMA Awards</b><span>GAMA Awards</span><small>Annual Recognition</small></button>
+          <button class="lc-t" data-soon="คลังความรู้ &amp; E-Journal"><i>4</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c6-2 13-2 19 2v26c-6-4-13-4-19-2zM44 12c-6-2-13-2-19 2v26c6-4 13-4 19-2z" stroke="#0b2545" /><rect x="9" y="17" width="9" height="11" rx="1.5" fill="#035aa4" stroke="none" /><circle cx="37" cy="36" r="7" fill="#fff" stroke="#035aa4" /><path d="M30 36h14M37 29c-3 4-3 10 0 14M37 29c3 4 3 10 0 14" stroke="#035aa4" stroke-width="1.6" /></svg><b>คลังความรู้ &amp; E-Journal</b><span>Knowledge</span><small>Resource Center</small></button>
+          <button class="lc-t" data-soon="ข่าวสารและสัมมนา"><i>5</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="30" height="30" rx="3" stroke="#0b2545" /><path d="M4 18h30M12 6v8M26 6v8" stroke="#0b2545" /><path d="M10 25h4M17 25h4M24 25h4M10 32h4M17 32h4" stroke="#035aa4" /><rect x="30" y="4" width="15" height="8" rx="4" fill="#c9a961" stroke="none" /><rect x="35" y="22" width="7" height="13" rx="3.5" stroke="#0b2545" /><path d="M32 31a6.5 6.5 0 0013 0M38.5 38v4" stroke="#0b2545" /></svg><b>ข่าวสารและสัมมนา</b><span>News &amp; Events</span><small>Workshops &amp; Live</small></button>
+          <button class="lc-t" data-soon="ติดต่อเรา / แจ้งปัญหา"><i>6</i><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28v-6a14 14 0 0128 0v6" stroke="#0b2545" /><rect x="5" y="26" width="7" height="11" rx="3" fill="#c9a961" stroke="none" /><rect x="32" y="26" width="7" height="11" rx="3" fill="#c9a961" stroke="none" /><path d="M35 37c0 4-4 6-9 6" stroke="#0b2545" /><rect x="28" y="4" width="17" height="11" rx="3" fill="#035aa4" stroke="none" /><path d="M32 9.5h.01M36.5 9.5h.01M41 9.5h.01" stroke="#fff" stroke-width="2.6" /></svg><b>ติดต่อเรา / แจ้งปัญหา</b><span>Contact Us</span><small>Live Chat</small></button>
+        </div>
+        <div class="lc-ft">
+          <button data-soon="พิมพ์ข้อความ" aria-label="พิมพ์ข้อความ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" stroke-width="2" /></svg></button>
+          <button class="rmt" data-rm aria-label="ซ่อน/แสดงเมนูหลัก">เมนูหลัก<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4" /></svg></button>
+          <span></span>
+        </div>
+      </div>
       <div class="scroller" id="scroller"></div>
       <div class="hbar" aria-hidden="true"></div>
       <div class="menu" id="menu" hidden></div>
@@ -697,7 +763,7 @@ const PATTERN=[['FLA','Gold'],['IMA','Diamond'],['MAA','Platinum'],['FLA','Silve
 const SAMPLE=YEARS.flatMap((y,yi)=>PATTERN.slice(0,8-yi).map((p,i)=>({year:y,name:'ผู้ได้รับรางวัลตัวอย่าง '+String(i+1).padStart(2,'0'),type:p[0],level:p[1]})));
 const SAMPLE_FORM={first:'สมชาย',last:'ใจดี',phone:'080-000-0000',email:'somchai@example.com',pw:'gama2026',pw2:'gama2026',license:'0000000000',company:'บริษัทประกันชีวิต (ตัวอย่าง)'};
 
-let S={route:'home',mode:null,form:{first:'',last:'',phone:'',email:'',pw:'',pw2:'',license:'',company:'',method:'card'},aw:{year:'2026',type:'',level:'',q:''},menu:false};
+let S={route:'home',mode:null,form:{first:'',last:'',phone:'',email:'',pw:'',pw2:'',license:'',company:'',method:'card'},aw:{year:'2026',type:'',level:'',q:''},menu:false,liff:'chat',rmOff:false};
 
 /* ---------- shared parts ---------- */
 const group=r=>r==='home'?'home':r==='about'?'about':r==='awards'||r==='award'?'awards':'membership';
@@ -950,7 +1016,7 @@ const receiptHTML=(m)=>{
 };
 function done(m){
   return crumbs('HOME','MEMBERSHIP','SUCCESS')+`<div class="reg done"><img src="${A}ic-success.svg" width="54" height="54" alt=""><h2>ชำระเงินสำเร็จ</h2><p class="sub" style="margin-bottom:0">ขอบคุณที่ชำระค่าสมาชิกรายปี GAMA Thailand</p>
-  ${receiptHTML(m)}<div class="dact"><a class="btn ghost" href="#home">กลับ</a><button class="btn" data-receipt="${m}">ดาวน์โหลดใบเสร็จ</button></div></div>`;
+  ${receiptHTML(m)}<div class="dact">${S.mode==='liff'?'<button class="btn ghost" data-liffdone>กลับ</button>':'<a class="btn ghost" href="#home">กลับ</a>'}<button class="btn" data-receipt="${m}">ดาวน์โหลดใบเสร็จ</button></div></div>`;
 }
 const PAGES={home,about,awards,award,membership,register,'register-info':registerInfo,'register-confirm':registerConfirm,'pay-card':payCard,'pay-qr':payQr,'done-card':()=>done('card'),'done-qr':()=>done('qr')};
 
@@ -974,9 +1040,18 @@ let tt;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-receipt],[data-rclose],[data-full],[data-picker],[data-soon],[data-menu],[data-slide],[data-scroll],[data-aw],[data-year],[data-fill],[data-mode],[data-awd],[data-awback],a[href^="#"]');
+  const el=e.target.closest('[data-receipt],[data-rclose],[data-full],[data-picker],[data-soon],[data-menu],[data-slide],[data-scroll],[data-aw],[data-year],[data-fill],[data-mode],[data-liff],[data-liffx],[data-liffdone],[data-rm],[data-awd],[data-awback],a[href^="#"]');
   if(!el)return;
   if(el.dataset.mode){setMode(el.dataset.mode);return}
+  if(el.dataset.liff){S.liff='web';layout();if(location.hash.slice(1)===el.dataset.liff)go();else location.hash=el.dataset.liff;return}
+  if(el.hasAttribute('data-liffx')){S.liff='chat';S.menu=false;menu.hidden=true;layout();return}
+  if(el.hasAttribute('data-liffdone')){
+    S.liff='chat';S.menu=false;menu.hidden=true;S.rmOff=false;
+    $('#lcbody').innerHTML=`<span class="lc-day">วันนี้</span><div class="lc-msg"><img src="${A}footer-mark.svg" width="40" height="39" alt=""><div class="lc-bub"><b>ยินดีต้อนรับสมาชิกใหม่</b><strong>คุณ ${S.form.first?esc(S.form.first+' '+S.form.last).trim():'GAMA MEMBER'}</strong><p>สมัครสมาชิกเรียบร้อยแล้ว<br>ขอบคุณที่ร่วมเป็นส่วนหนึ่งของ<br>GAMA Thailand</p><small>ดูสิทธิประโยชน์และข่าวสาร<br>ได้จากเมนูหลักด้านล่าง</small></div><time>9:41</time></div>`;
+    layout();return
+  }
+  if(el.hasAttribute('data-rm')){S.rmOff=!S.rmOff;layout();return}
+  if(el.dataset.awd){S.awSel=+el.dataset.awd;if(S.route==='award')go();else location.hash='award';return}
   if(el.hasAttribute('data-awback')){e.preventDefault();S.awBack=true;location.hash='awards';return}
   if(el.hasAttribute('data-full')){toggleFull();return}
   if(el.dataset.receipt){const r=$('#rmod');r.innerHTML=`<div class="rbox" role="dialog" aria-modal="true" aria-label="ตัวอย่างใบเสร็จ"><h2>ตัวอย่างใบเสร็จ</h2><p>ข้อมูลจำลองสำหรับ Prototype</p>${receiptHTML(el.dataset.receipt)}<button class="btn" data-rclose>ปิด</button></div>`;r.hidden=false;return}
@@ -1014,9 +1089,9 @@ function layout(){
   $('#stage').classList.toggle('framed',framed);
   let w,h,sc2=1;
   if(m==='desktop'){w=innerWidth;h=innerHeight}
-  else if(m==='mobile'){w=390;h=844;sc2=Math.min(1,(innerWidth-40)/w)}            /* iPhone 14 at 1:1, only shrinks if the window is narrower than the phone */
+  else if(m==='mobile'||m==='liff'){w=390;h=844;sc2=Math.min(1,(innerWidth-40)/w)}            /* iPhone 14 at 1:1, only shrinks if the window is narrower than the phone */
   else{w=768;h=1024;sc2=Math.min(1,(innerWidth-56)/w,(innerHeight-64)/h)}
-  dev.className='device '+(m==='desktop'?'desk':m==='tablet'?'tab':'phone');
+  dev.className='device '+(m==='desktop'?'desk':m==='tablet'?'tab':m==='liff'?'phone liffm'+(S.liff==='chat'?' chat':'')+(S.rmOff?' rm-off':''):'phone');
   dev.style.borderRadius=m==='desktop'?'0':'';
   Object.assign(dev.style,{width:w+'px',height:h+'px',transform:`scale(${sc2})`});
   Object.assign(holder.style,{width:w*sc2+'px',height:h*sc2+'px',flex:'none'});
@@ -1025,7 +1100,7 @@ function showPicker(on){
   if(on){location.href='../index.html';return}
   document.querySelectorAll('.dock [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
 }
-function setMode(m){S.mode=m;try{localStorage.setItem('gama-mode',m)}catch(_){}showPicker(false);layout()}
+function setMode(m){S.mode=m;if(m==='liff'){S.liff='chat';S.rmOff=false;$('#lcbody').innerHTML=''}render(true);try{localStorage.setItem('gama-mode',m)}catch(_){}showPicker(false);layout()}
 const ro=new ResizeObserver(layout);ro.observe(document.body);
 function toggleFull(){
   try{
@@ -1042,7 +1117,7 @@ document.addEventListener('keydown',e=>{
 function start(data){
   if(data&&data.form)Object.assign(S.form,data.form);
   if(data&&data.aw)Object.assign(S.aw,data.aw);
-  const ok=['desktop','tablet','mobile'];
+  const ok=['desktop','tablet','mobile','liff'];
   let m=new URLSearchParams(location.search).get('mode');
   if(!ok.includes(m))m=data&&data.mode;
   if(!ok.includes(m)){try{m=localStorage.getItem('gama-mode')}catch(_){}}
