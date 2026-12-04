@@ -632,7 +632,6 @@ a{color:inherit;text-decoration:none}
 .dact .btn{min-width:220px;min-height:54px;font-size:16px}
 .dact .btn.ghost{order:0}
 }
-@container site (min-width:1181px){.aw-cta{display:none}}
 .page{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.page,.live-t img{animation:none}.scroller{scroll-behavior:auto}}
@@ -804,9 +803,7 @@ function awards(){
   <div class="arch" id="arch">${YEARS.map(y=>`<button class="acard ${S.aw.year===y?'sel':''}" data-year="${y}" aria-label="GAMA Award ${y}"><img class="bg" src="${A}award-card-bg.png" alt=""><img class="wm" src="${A}award-card-mark.svg" width="176" height="171" alt=""><img class="sh" src="${A}trophy-shadow.svg" width="128" height="15" alt=""><img class="tr" src="${A}trophy-${y}.png" alt="ถ้วยรางวัล ${y}" loading="lazy"><span class="fd"></span><span class="lb"><small>GAMA Award</small><b>${y}</b></span></button>`).join('')}</div></div></section>
 
   <section class="sec tint" id="aw-search"><div class="wrap"><h2 class="h2">ค้นหาผู้ได้รับรางวัล</h2><p style="margin:2px 0 0;color:var(--muted);font-size:clamp(16px,1.1cqi,21px)">เลือกปี แล้วกรองตามประเภทรางวัลหรือระดับรางวัล</p>
-  <div class="search" id="awsearch">${awardsSearch()}</div></div></section>
-
-  <section class="sec aw-cta" style="padding-top:clamp(40px,3cqi,57px)"><div class="wrap"><div class="cta"><div><h3>สนใจสมัครรับรางวัล GAMA Awards?</h3><p>ดูสิทธิประโยชน์และขั้นตอนสมัครสมาชิก GAMA Thailand</p></div><a class="btn" href="#membership">ดูข้อมูลสมาชิก</a></div></div></section>`;
+  <div class="search" id="awsearch">${awardsSearch()}</div></div></section>`;
 }
 
 const crumbs=(...c)=>`<div class="wrap mcrumb"><div class="crumb">${c.map((x,i)=>i===c.length-1?`<b>${x}</b>`:`<a href="#${i?'membership':'home'}">${x}</a><span>›</span>`).join('')}</div></div>`;
